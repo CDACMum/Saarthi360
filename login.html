@@ -1225,6 +1225,384 @@ table tbody tr:hover{background:rgba(30,94,255,0.06)!important}
 .sa-score span{color:var(--saMuted);font-size:12px}
 .sa-empty{text-align:center;padding:48px;color:var(--saMuted);background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px}
 @media(max-width:760px){.sa-lang,.sa-ac{display:none}}
+
+/* ===== Arena v2: track sidebar + problem table ===== */
+.sa-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.sa-tracks{position:sticky;top:12px;background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 40px);overflow:auto}
+.sa-tg{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--saMuted);padding:12px 10px 6px}
+.sa-tg:first-child{padding-top:4px}
+.sa-track{display:grid;grid-template-columns:24px 1fr auto;grid-template-rows:auto auto;column-gap:8px;row-gap:5px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--saText);padding:9px 10px;border-radius:10px;cursor:pointer;font-family:inherit;transition:background .15s}
+.sa-track:hover{background:var(--saSurf2)}
+.sa-track .ti{font-size:15px;grid-row:1 / span 2;align-self:center;text-align:center}
+.sa-track .tl{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-track .tc{font-size:11.5px;font-weight:700;color:var(--saMuted);font-variant-numeric:tabular-nums}
+.sa-track .tb{grid-column:2 / span 2;height:4px;border-radius:99px;background:var(--saBorder);overflow:hidden}
+.sa-track .tb i{display:block;height:100%;background:var(--saEasy);border-radius:99px}
+.sa-track.active{background:linear-gradient(135deg,var(--saBlue,#5b5bf7),var(--saViolet,#8b5cf6));color:#fff;box-shadow:0 6px 16px rgba(91,91,247,.28)}
+.sa-track.active .tc{color:rgba(255,255,255,.85)}
+.sa-track.active .tb{background:rgba(255,255,255,.28)}.sa-track.active .tb i{background:#fff}
+.sa-main{min-width:0}
+.sa-th{display:flex;align-items:center;gap:16px;background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.sa-th-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--saSurf2);border:1px solid var(--saBorder)}
+.sa-th-t h3{font-size:19px;font-weight:800;margin:0;color:var(--saText)}
+.sa-th-t p{font-size:12.5px;color:var(--saMuted);margin:3px 0 0}
+.sa-th-p{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:170px}
+.sa-th-p span{font-size:12px;font-weight:700;color:var(--saText2)}
+.sa-th-bar{width:170px;height:8px;border-radius:99px;background:var(--saBorder);overflow:hidden}
+.sa-th-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--saEasy),#22d3ee)}
+.sa-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sa-dpills{display:flex;gap:6px;flex-wrap:wrap}
+.sa-dp{border:1px solid var(--saBorder);background:var(--saSurf);color:var(--saText2);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.sa-dp b{font-weight:800;color:var(--saMuted);margin-left:3px}
+.sa-dp.on{background:var(--saText);color:var(--saSurf);border-color:var(--saText)}.sa-dp.on b{color:inherit;opacity:.75}
+.sa-fr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.sa-sel{border:1px solid var(--saBorder);background:var(--saSurf);color:var(--saText);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.sa-fr .sa-search{margin-left:0;min-width:220px}
+.sa-tbl{background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;overflow:hidden}
+.sa-thd,.sa-tr{display:grid;grid-template-columns:34px minmax(0,1fr) 110px 60px 70px 92px;align-items:center;gap:12px;padding:0 18px}
+.sa-thd{height:40px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--saMuted);border-bottom:1px solid var(--saBorder);background:var(--saSurf2)}
+.sa-tr{min-height:56px;border-bottom:1px solid var(--saBorder);cursor:pointer;transition:background .12s}
+.sa-tr:last-child{border-bottom:0}
+.sa-tr:hover{background:var(--saSurf2)}
+.sa-tr:hover .sa-go{opacity:1}
+.sa-thd .r,.sa-tr .r{text-align:right}
+.sa-st{width:20px;height:20px;border-radius:50%;border:2px solid var(--saBorder2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
+.sa-st.done{background:var(--saEasy);border-color:var(--saEasy)}
+.sa-pt{display:flex;align-items:center;gap:8px;min-width:0}
+.sa-pn{color:var(--saMuted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:26px}
+.sa-pname{font-size:14.5px;font-weight:600;color:var(--saText);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-tr.solved .sa-pname{color:var(--saText2)}
+.sa-tag{flex-shrink:0;font-size:11px;font-weight:700;color:var(--saText2);background:var(--saSurf2);border:1px solid var(--saBorder);border-radius:6px;padding:2px 7px}
+.sa-dif{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:700px){.sa-dif{font-size:11px;padding:2px 7px}}
+.sa-dif.easy{color:var(--saEasy);background:rgba(14,163,113,.1)}
+.sa-dif.med{color:var(--saMed);background:rgba(214,138,0,.12)}
+.sa-dif.hard{color:var(--saHard);background:rgba(229,72,77,.1)}
+.sa-dp.easy.on{background:var(--saEasy);border-color:var(--saEasy);color:#fff}
+.sa-dp.med.on{background:var(--saMed);border-color:var(--saMed);color:#fff}
+.sa-dp.hard.on{background:var(--saHard);border-color:var(--saHard);color:#fff}
+.sa-mut{color:var(--saMuted);font-size:13px;font-variant-numeric:tabular-nums}
+.sa-xp{color:var(--saGold);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.sa-xp small{color:var(--saMuted);font-weight:600}
+.sa-go{display:inline-block;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:9px;background:linear-gradient(135deg,var(--saBlue,#5b5bf7),var(--saViolet,#8b5cf6));color:#fff;opacity:.92}
+.sa-go.again{background:transparent;color:var(--saText2);border:1px solid var(--saBorder2)}
+html.sp-dark #studentPage .sa-arena{--saSurf:#141a30;--saSurf2:#1a2140;--saBorder:#2b3456;--saBorder2:#3a4570;--saText:#eef0ff;--saText2:#c3c8e6;--saMuted:#8f96bd}
+@media(max-width:980px){
+  .sa-wrap{grid-template-columns:1fr}
+  .sa-tracks{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding:6px;gap:6px}
+  .sa-tg{display:none}
+  .sa-track{width:auto;flex-shrink:0;grid-template-columns:auto auto auto;grid-template-rows:auto}
+  .sa-track .ti{grid-row:auto}.sa-track .tb{display:none}
+  .sa-th-p{display:none}
+}
+@media(max-width:700px){
+  .sa-thd,.sa-tr{grid-template-columns:22px minmax(0,1fr) 78px 74px;gap:8px;padding:0 10px}
+  .sa-thd span:nth-child(4),.sa-tr>span:nth-child(4),.sa-thd span:nth-child(5),.sa-tr>span:nth-child(5){display:none}
+  .sa-tag{display:none}.sa-fr{margin-left:0;width:100%}.sa-fr .sa-search{flex:1;min-width:0}
+}
+
+/* ===== Arena v3: track cards + topic roadmap ===== */
+@keyframes saUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sa-body{margin-top:4px}
+.sa-grp{margin-bottom:26px}
+.sa-grp-h{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--saMuted);margin:0 0 12px 2px;display:flex;align-items:center;gap:10px}
+.sa-grp-h::after{content:'';flex:1;height:1px;background:var(--saBorder)}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.sa-tcard{position:relative;text-align:left;font-family:inherit;color:var(--saText);background:var(--saSurf);border:1px solid var(--saBorder);border-radius:18px;padding:18px 18px 16px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:6px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;animation:saUp .45s both;animation-delay:var(--d)}
+.sa-tcard::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--tc)}
+.sa-tcard::after{content:'';position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--tc);opacity:.07;transition:transform .4s,opacity .4s}
+.sa-tcard:hover{transform:translateY(-5px);border-color:var(--tc);box-shadow:0 16px 34px -14px var(--tc)}
+.sa-tcard:hover::after{transform:scale(1.6);opacity:.12}
+.sa-tcard:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+.sa-tc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sa-tc-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:color-mix(in srgb,var(--tc) 12%,transparent);transition:transform .3s}
+.sa-tcard:hover .sa-tc-ic{transform:rotate(-8deg) scale(1.08)}
+.sa-tc-ring,.sa-hero-ring{position:relative;display:flex;align-items:center;justify-content:center}
+.sa-tc-ring b,.sa-hero-ring b{position:absolute;font-size:12.5px;font-weight:800;color:var(--saText)}
+.sa-hero-ring b{font-size:16px}
+.sa-ring-v{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.sa-tc-nm{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.sa-tc-meta{font-size:12.5px;color:var(--saMuted);display:flex;gap:5px;flex-wrap:wrap}
+.sa-tc-meta b{color:var(--saText);font-weight:800}
+.sa-tc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1px dashed var(--saBorder)}
+.sa-tc-xp{font-size:12.5px;font-weight:800;color:var(--saGold)}
+.sa-tc-go{font-size:13px;font-weight:800;color:var(--tc)}
+.sa-tc-go i{display:inline-block;font-style:normal;transition:transform .25s}
+.sa-tcard:hover .sa-tc-go i{transform:translateX(4px)}
+.sa-track-v{animation:saUp .35s both}
+.sa-crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sa-back{border:1px solid var(--saBorder);background:var(--saSurf);color:var(--saText);font-family:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;transition:transform .2s,border-color .2s}
+.sa-back:hover{transform:translateX(-3px);border-color:var(--tc)}
+.sa-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:18px;margin-bottom:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 14%,var(--saSurf)),var(--saSurf) 70%);border:1px solid color-mix(in srgb,var(--tc) 30%,var(--saBorder))}
+.sa-hero-ic{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--saSurf);border:1px solid var(--saBorder);flex-shrink:0}
+.sa-hero-t{flex:1;min-width:0}
+.sa-hero-t h3{margin:0;font-size:22px;font-weight:800;color:var(--saText)}
+.sa-hero-t p{margin:4px 0 10px;font-size:13px;color:var(--saText2)}
+.sa-hero-bar{height:8px;max-width:420px;border-radius:99px;background:var(--saBorder);overflow:hidden}
+.sa-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--tc,var(--saEasy));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.sa-topics{display:flex;flex-direction:column;gap:10px}
+.sa-topic{background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;overflow:hidden;animation:saUp .4s both;animation-delay:var(--d);transition:border-color .2s,box-shadow .2s}
+.sa-topic.open{border-color:color-mix(in srgb,var(--tc) 40%,var(--saBorder));box-shadow:0 8px 24px -16px var(--tc)}
+.sa-tp-h{width:100%;display:flex;align-items:center;gap:12px;padding:14px 18px;border:0;background:transparent;color:var(--saText);font-family:inherit;cursor:pointer;text-align:left}
+.sa-tp-h:hover{background:var(--saSurf2)}
+.sa-tp-chev{font-size:20px;line-height:1;color:var(--saMuted);transition:transform .25s;width:14px}
+.sa-topic.open .sa-tp-chev{transform:rotate(90deg);color:var(--tc)}
+.sa-tp-no{font-size:12px;font-weight:800;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent);border-radius:8px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.sa-tp-nm{font-size:15px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-tp-ct{font-size:12.5px;font-weight:700;color:var(--saMuted);font-variant-numeric:tabular-nums}
+.sa-tp-bar{width:110px;height:6px;border-radius:99px;background:var(--saBorder);overflow:hidden;flex-shrink:0}
+.sa-tp-badge{font-size:11.5px;font-weight:800;color:var(--saEasy);background:color-mix(in srgb,var(--saEasy) 12%,transparent);padding:3px 9px;border-radius:99px}
+.sa-topic.done .sa-tp-bar .sa-fill{background:var(--saEasy)}
+.sa-tp-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.sa-topic.open .sa-tp-b{grid-template-rows:1fr}
+.sa-tp-in{overflow:hidden;border-top:1px solid transparent}
+.sa-topic.open .sa-tp-in{border-top-color:var(--saBorder)}
+.sa-topic .sa-tr{grid-template-columns:30px minmax(0,1fr) 104px 70px 70px 88px;padding:0 18px 0 22px;min-height:52px}
+.sa-topic .sa-tr:hover{background:color-mix(in srgb,var(--tc) 6%,var(--saSurf))}
+.sa-topic .sa-tr:hover .sa-pname{color:var(--tc)}
+.sa-topic .sa-go{background:var(--tc);transition:transform .2s}
+.sa-topic .sa-tr:hover .sa-go{transform:translateX(2px)}
+.sa-topic .sa-go.again{background:transparent}
+@media(prefers-reduced-motion:reduce){.sa-tcard,.sa-topic,.sa-track-v{animation:none}.sa-ring-v,.sa-fill,.sa-tp-b{transition:none}.sa-tcard:hover{transform:none}}
+@media(max-width:700px){
+  .sa-grid{grid-template-columns:1fr 1fr;gap:10px}.sa-tcard{padding:14px}.sa-tc-nm{font-size:15px}.sa-tc-ring{display:none}
+  .sa-hero{padding:14px}.sa-hero-ring{display:none}.sa-hero-ic{width:46px;height:46px;font-size:22px}
+  .sa-tp-bar,.sa-tp-no{display:none}
+  .sa-topic .sa-tr{grid-template-columns:22px minmax(0,1fr) 78px 74px;gap:8px;padding:0 10px}
+  .sa-topic .sa-tr>span:nth-child(4),.sa-topic .sa-tr>span:nth-child(5){display:none}
+}
+
+/* ===== Arena HUD v2 ===== */
+@keyframes saOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-14px) scale(1.12)}}
+@keyframes saShine{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes saFlick{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+@keyframes saFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes saGlow{0%,100%{box-shadow:0 10px 30px -10px rgba(124,58,237,.55)}50%{box-shadow:0 14px 40px -8px rgba(236,72,153,.6)}}
+@keyframes saGrad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.sa-hud2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-bottom:26px}
+.sa-lvc{position:relative;overflow:hidden;border-radius:22px;padding:24px 26px;display:flex;align-items:center;gap:24px;color:#fff;background:#0f1030;background-image:linear-gradient(135deg,#1e1b4b 0%,#312e81 45%,#0f172a 100%);box-shadow:0 22px 50px -22px rgba(49,46,129,.7)}
+.sa-lvc::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.sa-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:saOrb 9s ease-in-out infinite}
+.sa-orb.a{width:220px;height:220px;background:#7c3aed;right:-40px;top:-80px}
+.sa-orb.b{width:180px;height:180px;background:#06b6d4;right:180px;bottom:-110px;animation-delay:-3s}
+.sa-orb.c{width:120px;height:120px;background:#ec4899;left:-40px;top:-50px;opacity:.35;animation-delay:-6s}
+.sa-lvc>*:not(.sa-orb){position:relative;z-index:1}
+.sa-badge{position:relative;width:112px;height:112px;flex-shrink:0}
+.sa-hex{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(255,255,255,.06) 60%);border:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 20px rgba(167,139,250,.35)}
+.sa-hex .e{position:absolute;top:-6px;right:-4px;font-size:20px;animation:saFloat 3s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.sa-hex b{font-size:34px;font-weight:900;line-height:1;text-shadow:0 0 18px rgba(167,139,250,.9)}
+.sa-hex small{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:#c7d2fe;margin-top:3px}
+.sa-lvi{flex:1;min-width:0}
+.sa-kick{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#a5b4fc}
+.sa-lvn{font-size:28px;font-weight:900;letter-spacing:-.5px;margin:2px 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sa-lvn .g{background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa-nextchip{color:#e0e7ff;font-size:11.5px;font-weight:700;letter-spacing:0;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.sa-xp2{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.sa-xp2 .sa-fill{position:relative;overflow:hidden;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);box-shadow:0 0 16px rgba(167,139,250,.8)}
+.sa-xp2 .sa-fill::after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:saShine 2.4s ease-in-out infinite}
+.sa-xp2 span{position:absolute;top:3px;bottom:3px;width:1px;background:rgba(255,255,255,.25)}
+.sa-xp2 .t1{left:25%}.sa-xp2 .t2{left:50%}.sa-xp2 .t3{left:75%}
+.sa-xprow{display:flex;justify-content:space-between;font-size:12px;color:#c7d2fe;margin-top:8px;font-weight:600}
+.sa-xprow b{color:#fff;font-weight:900}
+.sa-lvs{display:flex;flex-direction:column;gap:8px;padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.sa-lvs div{display:flex;flex-direction:column;min-width:78px}
+.sa-lvs b{font-size:20px;font-weight:900;line-height:1.1}
+.sa-lvs small{font-size:10.5px;color:#a5b4fc;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sa-hs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sa-tile{border-radius:18px;padding:14px 16px;background:var(--saSurf);border:1px solid var(--saBorder);display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .25s,box-shadow .25s}
+.sa-tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px rgba(15,18,34,.35)}
+.sa-tile-h{display:flex;align-items:center;gap:12px}
+.sa-tile-h b{display:block;font-size:24px;font-weight:900;line-height:1;color:var(--saText)}
+.sa-tile-h small{font-size:11px;font-weight:700;color:var(--saMuted);text-transform:uppercase;letter-spacing:.06em}
+.sa-tile.st{background:linear-gradient(135deg,color-mix(in srgb,#fb923c 14%,var(--saSurf)),var(--saSurf))}
+.sa-tile.rk{background:linear-gradient(135deg,color-mix(in srgb,#6366f1 13%,var(--saSurf)),var(--saSurf))}
+.sa-flame,.sa-troph{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--saSurf);border:1px solid var(--saBorder)}
+.sa-flame{animation:saFlick 1.6s ease-in-out infinite}
+.sa-troph{animation:saFloat 3s ease-in-out infinite}
+.sa-week{display:flex;justify-content:space-between;gap:4px}
+.sa-wd{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sa-wd i{width:16px;height:16px;border-radius:6px;background:var(--saBorder);transition:transform .2s}
+.sa-wd.on i{background:linear-gradient(135deg,#fb923c,#f43f5e);box-shadow:0 3px 8px -2px rgba(244,63,94,.6)}
+.sa-wd.today i{outline:2px solid #fb923c;outline-offset:1px}
+.sa-wd small{font-size:9.5px;font-weight:800;color:var(--saMuted)}
+.sa-rk-sub{font-size:12px;font-weight:700;color:var(--saText2);background:var(--saSurf2);border:1px solid var(--saBorder);border-radius:10px;padding:7px 10px}
+.sa-nx{grid-column:1 / -1;position:relative;overflow:hidden;text-align:left;border:0;cursor:pointer;font-family:inherit;color:#fff;border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;background:linear-gradient(110deg,#6d28d9,#db2777,#7c3aed,#6d28d9);background-size:200% 100%;animation:saGrad 6s linear infinite,saGlow 3s ease-in-out infinite;transition:transform .2s}
+.sa-nx:hover{transform:translateY(-2px)}
+.sa-nx.done{cursor:default;animation:none;background:linear-gradient(110deg,#059669,#0d9488)}
+.sa-nx-k{grid-row:1 / span 2;font-size:10.5px;font-weight:900;letter-spacing:.12em;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.16);white-space:nowrap}
+.sa-nx-t{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-nx-m{grid-column:2;font-size:12px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nx-m .sa-dif{background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:11px;padding:1px 8px}
+.sa-nx-go{grid-column:3;grid-row:1 / span 2;background:#fff;color:#5b21b6;font-weight:900;font-size:13px;padding:9px 16px;border-radius:12px;white-space:nowrap}
+.sa-nx-go i{display:inline-block;font-style:normal;transition:transform .2s}
+.sa-nx:hover .sa-nx-go i{transform:translateX(3px)}
+#studentPage .sa-hud2 .sa-lvc{color:#fff}
+@media(prefers-reduced-motion:reduce){.sa-orb,.sa-flame,.sa-troph,.sa-hex .e,.sa-nx,.sa-xp2 .sa-fill::after{animation:none}}
+@media(max-width:1100px){.sa-hud2{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .sa-lvc{flex-wrap:wrap;padding:18px;gap:16px}.sa-badge{width:88px;height:88px}.sa-badge svg{width:88px;height:88px}.sa-hex{inset:13px}.sa-hex b{font-size:26px}
+  .sa-lvn{font-size:22px}.sa-lvs{flex-direction:row;border-left:0;padding-left:0;width:100%;justify-content:space-between;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+  .sa-nx{grid-template-columns:1fr auto}.sa-nx-k{grid-row:auto;justify-self:start}.sa-nx-t,.sa-nx-m{grid-column:1}.sa-nx-go{grid-column:2;grid-row:2 / span 2}
+}
+
+/* ===== Track cards: Saarthi theme ===== */
+.sa-home-h{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 2px 14px}
+.sa-home-h h3{margin:0;font-size:19px;font-weight:800;color:var(--saText);font-family:var(--disp,inherit)}
+.sa-home-h p{margin:2px 0 0;font-size:12.5px;color:var(--saMuted)}
+.sa-home .sa-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.sa-home .sa-tcard{background:linear-gradient(180deg,#ffffff,#fbfaff);border:1px solid #e6e4fb;border-radius:20px;padding:18px;gap:4px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -18px rgba(91,91,247,.35)}
+.sa-home .sa-tcard::before{height:0}
+.sa-home .sa-tcard::after{display:none}
+.sa-tc-glow{position:absolute;inset:-1px;border-radius:20px;padding:1px;background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;pointer-events:none}
+.sa-home .sa-tcard:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 22px 40px -20px rgba(91,91,247,.55)}
+.sa-home .sa-tcard:hover .sa-tc-glow{opacity:1}
+.sa-home .sa-tc-top{margin-bottom:12px}
+.sa-home .sa-tc-ic{width:50px;height:50px;border-radius:15px;font-size:24px;background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));box-shadow:0 10px 20px -8px rgba(91,91,247,.6)}
+.sa-tc-grp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b5bf7;background:#efeefe;border:1px solid #e0defd;padding:4px 9px;border-radius:99px}
+.sa-home .sa-tc-nm{font-size:18px}
+.sa-home .sa-tc-meta{font-size:12px}
+.sa-tc-mid{display:flex;align-items:center;gap:16px;margin:12px 0 2px;padding:12px;border-radius:14px;background:#f6f5ff;border:1px solid #eceafd}
+.sa-tc-nums{display:flex;gap:18px}
+.sa-tc-nums div{display:flex;flex-direction:column}
+.sa-tc-nums b{font-size:19px;font-weight:900;color:var(--saText);line-height:1.1}
+.sa-tc-nums small{font-size:10.5px;font-weight:700;color:var(--saMuted);text-transform:uppercase;letter-spacing:.06em}
+.sa-home .sa-tc-ring b{font-size:12.5px}
+.sa-home .sa-tc-foot{border-top:0;padding-top:10px;margin-top:8px}
+.sa-tc-st{font-size:12px;font-weight:700;color:var(--saMuted)}
+.sa-tcard.go .sa-tc-st{color:#5b5bf7}.sa-tcard.done .sa-tc-st{color:var(--saEasy)}
+.sa-home .sa-tc-go{color:#fff;background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));padding:7px 14px;border-radius:10px;font-size:12.5px;box-shadow:0 8px 16px -8px rgba(91,91,247,.7)}
+.sa-tcard.done .sa-tc-go{background:#fff;color:#5b5bf7;border:1px solid #e0defd;box-shadow:none}
+.sa-track-v .sa-hero{background:var(--pro-hero,#1e1b4b);border:0;color:#fff;box-shadow:0 20px 44px -22px rgba(49,46,129,.7)}
+.sa-track-v .sa-hero-t h3,#studentPage .sa-track-v .sa-hero-t h3{color:#fff!important;-webkit-text-fill-color:#fff}.sa-track-v .sa-hero-t p{color:#c7d2fe}
+.sa-track-v .sa-hero-ic{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.sa-track-v .sa-hero-bar{background:rgba(255,255,255,.15)}
+.sa-track-v .sa-hero .sa-fill{background:linear-gradient(90deg,#22d3ee,#a78bfa)}
+.sa-track-v .sa-hero-ring b{color:#fff}
+.sa-track-v .sa-hero-ring circle:first-child{stroke:rgba(255,255,255,.15)}
+.sa-topic .sa-go{background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6))}
+.sa-topic .sa-tp-bar .sa-fill{background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6))}
+html.sp-dark .sa-home .sa-tcard{background:linear-gradient(180deg,#161b35,#12172d);border-color:#2b3160}
+html.sp-dark .sa-tc-mid{background:#1b2142;border-color:#2b3160}
+html.sp-dark .sa-tc-grp{background:rgba(91,91,247,.18);border-color:rgba(139,92,246,.35);color:#c4b5fd}
+html.sp-dark .sa-tcard.done .sa-tc-go{background:transparent;color:#c4b5fd;border-color:#3b3f7a}
+@media(max-width:700px){.sa-home .sa-grid{grid-template-columns:1fr}.sa-tc-ring{display:flex}}
+
+/* ===== Gamified track page: stages + level tiles ===== */
+@keyframes saPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes saBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+.sa-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
+.sa-chip{flex-shrink:0;border:1px solid #e0defd;background:#fff;color:var(--saText2);font-family:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.sa-chip b{font-weight:800;color:var(--saMuted);margin-left:4px;font-size:11.5px}
+.sa-chip:hover{transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(91,91,247,.6)}
+.sa-chip.on{background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px rgba(91,91,247,.8)}
+.sa-chip.on b{color:rgba(255,255,255,.85)}
+.sa-chip.done:not(.on){border-color:color-mix(in srgb,var(--saEasy) 40%,#e0defd)}
+.sa-chip.done:not(.on)::before{content:'✓ ';color:var(--saEasy)}
+.sa-legend{display:flex;gap:6px;flex-wrap:wrap}
+.sa-legend span{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:8px;background:var(--saSurf);border:1px solid var(--saBorder);color:var(--saMuted)}
+.sa-stages{display:flex;flex-direction:column;gap:14px}
+.sa-stage{--sc:#10b981;--sc2:#84cc16;border-radius:20px;background:var(--saSurf);border:1px solid var(--saBorder);overflow:hidden;animation:saUp .45s both;animation-delay:var(--d)}
+.sa-stage.med{--sc:#f59e0b;--sc2:#f97316}
+.sa-stage.hard{--sc:#f43f5e;--sc2:#a855f7}
+.sa-stage.tier-very-easy{--sc:#22c55e;--sc2:#a3e635}
+.sa-stage.tier-easy{--sc:#14b8a6;--sc2:#22d3ee}
+.sa-stage.tier-basic{--sc:#3b82f6;--sc2:#6366f1}
+.sa-stage.tier-intermediate{--sc:#f59e0b;--sc2:#eab308}
+.sa-stage.tier-medium{--sc:#f97316;--sc2:#ef4444}
+.sa-stage.tier-hard{--sc:#e11d48;--sc2:#9333ea}
+.sa-stage-h{position:relative;width:100%;display:flex;align-items:center;gap:16px;padding:14px 18px;border:0;cursor:pointer;font-family:inherit;text-align:left;color:var(--saText);background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 14%,var(--saSurf)),var(--saSurf) 65%)}
+.sa-stage-badge{width:54px;height:54px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 10px 22px -10px var(--sc),inset 0 -3px 0 rgba(0,0,0,.15)}
+.sa-stage-badge span{animation:saBob 3s ease-in-out infinite;display:inline-block}
+.sa-stage-t{display:flex;flex-direction:column;min-width:0}
+.sa-stage-t small{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--saMuted)}
+.sa-stage-t b{font-size:20px;font-weight:900;letter-spacing:.02em;background:linear-gradient(90deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa-stage-p{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sa-stage-c{font-size:12px;font-weight:800;color:var(--saText2)}
+.sa-stage-bar{width:160px;height:8px;border-radius:99px;background:var(--saBorder);overflow:hidden}
+.sa-stage-bar .sa-fill{background:linear-gradient(90deg,var(--sc),var(--sc2))}
+.sa-stage-xp{font-size:12.5px;font-weight:900;color:var(--saGold);background:color-mix(in srgb,#f59e0b 12%,transparent);padding:6px 10px;border-radius:10px;white-space:nowrap}
+.sa-stage.cleared .sa-stage-xp{color:var(--saEasy);background:color-mix(in srgb,var(--saEasy) 12%,transparent)}
+.sa-stage-chev{font-size:22px;color:var(--saMuted);transition:transform .25s;width:14px}
+.sa-stage.open .sa-stage-chev{transform:rotate(90deg)}
+.sa-stage-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.sa-stage.open .sa-stage-b{grid-template-rows:1fr}
+.sa-stage-in{overflow:hidden}
+.sa-lvlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:16px 18px 18px}
+.sa-lv{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;font-family:inherit;color:var(--saText);background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:128px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+.sa-stage.open .sa-lv{animation:saPop .35s both;animation-delay:calc(var(--i) * 35ms)}
+.sa-lv::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--sc),var(--sc2));opacity:.75}
+.sa-lv:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--sc);box-shadow:0 16px 28px -18px var(--sc)}
+.sa-lv-top{display:flex;align-items:center;justify-content:space-between}
+.sa-lv-no{font-size:12px;font-weight:900;color:#fff;min-width:32px;height:26px;padding:0 6px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--sc),var(--sc2));font-variant-numeric:tabular-nums}
+.sa-lv-xp{font-size:12px;font-weight:900;color:var(--saGold)}
+.sa-lv-stars{font-size:13px;letter-spacing:1px;color:#f59e0b;text-shadow:0 1px 4px rgba(245,158,11,.5)}
+.sa-lv-nm{font-size:14px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sa-lv-tag{align-self:flex-start;font-size:10.5px;font-weight:800;color:#5b5bf7;background:#efeefe;padding:2px 8px;border-radius:7px}
+.sa-lv-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--saMuted);font-weight:700}
+.sa-lv-play{font-size:12px;font-weight:900;color:#fff;padding:5px 11px;border-radius:9px;background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));transition:transform .2s}
+.sa-lv:hover .sa-lv-play{transform:scale(1.06)}
+.sa-lv.won{background:linear-gradient(160deg,color-mix(in srgb,var(--saEasy) 9%,var(--saSurf)),var(--saSurf) 60%)}
+.sa-lv.won .sa-lv-play{background:transparent;color:var(--saEasy);border:1px solid color-mix(in srgb,var(--saEasy) 45%,transparent)}
+.sa-lv.won::after{content:'✓';position:absolute;right:-14px;bottom:-18px;font-size:70px;font-weight:900;color:var(--saEasy);opacity:.07}
+html.sp-dark .sa-chip{background:#141a30;border-color:#2b3160}
+html.sp-dark .sa-lv-tag{background:rgba(91,91,247,.18);color:#c4b5fd}
+@media(prefers-reduced-motion:reduce){.sa-stage,.sa-stage.open .sa-lv,.sa-stage-badge span{animation:none}.sa-lv:hover{transform:none}}
+@media(max-width:700px){
+  .sa-legend{display:none}
+  .sa-stage-h{flex-wrap:wrap;gap:10px}.sa-stage-badge{width:44px;height:44px;font-size:22px}.sa-stage-t b{font-size:17px}
+  .sa-stage-p{order:5;width:100%;margin-left:0;align-items:stretch}.sa-stage-bar{width:100%}
+  .sa-lvlgrid{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.sa-lv{min-height:118px;padding:10px}.sa-lv-nm{font-size:13px}
+}
+
+/* ===== Modern FX: spotlight, gradient-border reveal, 3D tilt, refreshed stage palette ===== */
+@property --saAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes saSpin{to{--saAng:360deg}}
+.sa-stage.tier-very-easy{--sc:#06b6d4;--sc2:#3b82f6}
+.sa-stage.tier-easy{--sc:#6366f1;--sc2:#8b5cf6}
+.sa-stage.tier-basic{--sc:#8b5cf6;--sc2:#d946ef}
+.sa-stage.tier-intermediate{--sc:#f59e0b;--sc2:#f97316}
+.sa-stage.tier-medium{--sc:#f97316;--sc2:#f43f5e}
+.sa-stage.tier-hard{--sc:#e11d48;--sc2:#7c3aed}
+.sa-stage{background:var(--saSurf);border:1px solid var(--saBorder);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sa-stage-h{background:transparent;position:relative;overflow:hidden}
+.sa-stage-h::before{content:'';position:absolute;left:-60px;top:-80px;width:260px;height:220px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc) 22%,transparent),transparent);pointer-events:none}
+.sa-stage-h>*{position:relative}
+.sa-stage-badge{border-radius:18px;background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 12px 24px -12px var(--sc),inset 0 1px 0 rgba(255,255,255,.35)}
+.sa-stage-xp{color:var(--saText2);background:var(--saSurf2);border:1px solid var(--saBorder)}
+.sa-stage.cleared .sa-stage-xp{color:#b45309;background:#fff7e6;border-color:#fde7b0}
+.sa-stage.cleared .sa-stage-c{color:#b45309}
+/* level card */
+.sa-lv{border:1px solid var(--saBorder);background:var(--saSurf);border-radius:18px;padding:14px 14px 12px;transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .18s ease-out,box-shadow .25s,border-color .25s;isolation:isolate}
+.sa-lv::before{display:none}
+.sa-lv::after{content:'';position:absolute;inset:0;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--saAng),var(--sc),var(--sc2),transparent 40%,transparent 60%,var(--sc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;animation:saSpin 3s linear infinite;font-size:0;right:0;bottom:0}
+.sa-lv:hover{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px);border-color:transparent;box-shadow:0 24px 40px -24px color-mix(in srgb,var(--sc) 70%,transparent),0 2px 6px rgba(16,24,40,.06)}
+.sa-lv:hover::after{opacity:1}
+.sa-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--sc,#5b5bf7) 16%,transparent),transparent 65%)}
+.sa-lv:hover .sa-spot,.sa-tcard:hover .sa-spot{opacity:1}
+.sa-lv-no{border-radius:10px;font-size:14px;min-width:30px;height:28px;background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 6px 14px -6px var(--sc),inset 0 1px 0 rgba(255,255,255,.3)}
+.sa-lv-xp{color:var(--saText2);background:var(--saSurf2);border:1px solid var(--saBorder);padding:2px 8px;border-radius:99px;font-size:11.5px}
+.sa-lv-tag{color:var(--saText2);background:var(--saSurf2);border:1px solid var(--saBorder)}
+.sa-lv-play{background:#0f1222;color:#fff;border-radius:99px;padding:6px 13px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 6px 14px -8px rgba(15,18,34,.6)}
+.sa-lv-play i{font-style:normal;transition:transform .2s}
+.sa-lv:hover .sa-lv-play{transform:none;background:linear-gradient(135deg,var(--sc),var(--sc2))}
+.sa-lv:hover .sa-lv-play i{transform:translateX(3px)}
+/* solved: subtle gold, no green wash */
+.sa-lv.won{background:var(--saSurf)}
+.sa-lv.won::after{content:'';font-size:0;inset:0;right:0;bottom:0;opacity:1;animation:none;background:linear-gradient(135deg,#f5c451,#e8a317 40%,transparent 70%);padding:1.5px}
+.sa-lv.won:hover::after{animation:saSpin 3s linear infinite;background:conic-gradient(from var(--saAng),#f5c451,#e8a317,transparent 40%,transparent 60%,#f5c451)}
+.sa-lv.won .sa-lv-play{background:#fff7e6;color:#92400e;border:1px solid #fde7b0;box-shadow:none}
+.sa-lv.won .sa-lv-play .ok{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5c451,#e8a317);color:#fff;font-size:10px}
+.sa-lv-stars{color:#e8a317;text-shadow:0 2px 8px rgba(232,163,23,.45)}
+/* track cards: same spotlight + tilt */
+.sa-home .sa-tcard{isolation:isolate;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .18s ease-out,box-shadow .25s}
+.sa-home .sa-tcard:hover{transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
+.sa-tcard .sa-spot{--sc:#5b5bf7}
+.sa-tc-glow{background:conic-gradient(from var(--saAng),#5b5bf7,#8b5cf6,#22d3ee,transparent 55%,#5b5bf7);animation:saSpin 4s linear infinite}
+.sa-tcard.done .sa-tc-st{color:#b45309}
+html.sp-dark .sa-lv-play{background-image:linear-gradient(135deg,var(--sc),var(--sc2));color:#fff}
+html.sp-dark .sa-lv.won .sa-lv-play{background:rgba(245,196,81,.12);color:#fcd34d;border-color:rgba(245,196,81,.3)}
+html.sp-dark .sa-stage.cleared .sa-stage-xp{background:rgba(245,196,81,.12);border-color:rgba(245,196,81,.3);color:#fcd34d}
+@media(prefers-reduced-motion:reduce){.sa-lv::after,.sa-tc-glow{animation:none}.sa-lv,.sa-home .sa-tcard{transform:none!important}}
 /* ===== SOLVE PAGE ===== */
 .sa-solve{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--saBg);color:var(--saText);font-family:'Inter',system-ui,sans-serif}
 .sa-solve::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 0%,rgba(59,130,246,.12),transparent 60%),radial-gradient(35% 30% at 95% 0%,rgba(139,92,246,.12),transparent 60%)}
@@ -13619,11 +13997,173 @@ function _calcStreak(subs){
   while (days.has(d.toISOString().slice(0,10))) { n++; d.setDate(d.getDate()-1); }
   return n;
 }
-function _setCodingSubject(l){
+function _saHudHTML(o){
+  const icons = ['🌱','🔰','🛠️','💻','🧭','⚔️','🧠','♟️','🏅','👑','🌟'];
+  const ic = icons[Math.min(o.level-1, icons.length-1)];
+  const pct = Math.round(o.inLvl/o.per*100);
+  const R = 46, C = +(2*Math.PI*R).toFixed(1), off = +(C*(1-o.inLvl/o.per)).toFixed(1);
+  // last 7 days of activity for the streak tile
+  const days = new Set((window._codingRawSubs||[]).map(s=>(s.submittedAt||'').slice(0,10)).filter(Boolean));
+  const wk = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate()-i); const k = d.toISOString().slice(0,10);
+    wk.push(`<span class="sa-wd ${days.has(k)?'on':''} ${i===0?'today':''}" title="${d.toDateString()}"><i></i><small>${'SMTWTFS'[d.getDay()]}</small></span>`); }
+  const dq = o.daily;
+  const dTrack = dq ? (_SA_SUBJ[_qTrack(dq)] || {icon:'📄',label:''}) : null;
+  const dTier = dq ? (window.SA_TIER_MAP[dq.difficulty||'medium'] || {sub:'Medium',cls:'med'}) : null;
+  const solvedPct = o.total ? Math.round(o.solved/o.total*100) : 0;
+  return `<div class="sa-hud2">
+    <div class="sa-lvc">
+      <span class="sa-orb a"></span><span class="sa-orb b"></span><span class="sa-orb c"></span>
+      <div class="sa-badge">
+        <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+          <defs><linearGradient id="saLvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+          <circle cx="56" cy="56" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/>
+          <circle class="sa-ring-v" cx="56" cy="56" r="${R}" fill="none" stroke="url(#saLvG)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${off}" transform="rotate(-90 56 56)"/>
+        </svg>
+        <div class="sa-hex"><span class="e">${ic}</span><b>${o.level}</b><small>LEVEL</small></div>
+      </div>
+      <div class="sa-lvi">
+        <div class="sa-kick">CODER RANK</div>
+        <div class="sa-lvn"><span class="g">${escHtml(o.lvlName)}</span><span class="sa-nextchip">Next: ${escHtml(o.nextName)} ${icons[Math.min(o.level, icons.length-1)]}</span></div>
+        <div class="sa-xp2"><i class="sa-fill" data-w="${pct}"></i><span class="t1"></span><span class="t2"></span><span class="t3"></span></div>
+        <div class="sa-xprow"><span><b data-count="${o.inLvl}">0</b> / ${o.per} XP</span><span>${o.toNext} XP to level ${o.level+1}</span></div>
+      </div>
+      <div class="sa-lvs">
+        <div><b data-count="${o.solved}">0</b><small>Solved</small></div>
+        <div><b data-count="${o.myScore}">0</b><small>Total XP</small></div>
+        <div><b>${solvedPct}%</b><small>Complete</small></div>
+      </div>
+    </div>
+    <div class="sa-hs">
+      <div class="sa-tile st">
+        <div class="sa-tile-h"><span class="sa-flame">🔥</span><div><b data-count="${o.streak}">0</b><small>day streak</small></div></div>
+        <div class="sa-week">${wk.join('')}</div>
+      </div>
+      <div class="sa-tile rk">
+        <div class="sa-tile-h"><span class="sa-troph">🏆</span><div><b>${o.rank}</b><small>coding rank</small></div></div>
+        <div class="sa-rk-sub">${o.rankTop ? escHtml(o.rankTop) : 'Solve a problem to get ranked'}</div>
+      </div>
+      ${dq ? `<button type="button" class="sa-nx" onclick="openCodingQuestion(${dq.id})">
+        <span class="sa-nx-k">⚡ NEXT UP</span>
+        <span class="sa-nx-t">${escHtml(dq.title)}</span>
+        <span class="sa-nx-m">${dTrack.icon} ${escHtml(dTrack.label)} · <span class="sa-dif ${dTier.cls}">${dTier.sub}</span> · +${dq.maxScore||10} XP</span>
+        <span class="sa-nx-go">Solve <i>▸</i></span>
+      </button>` : `<div class="sa-nx done"><span class="sa-nx-k">🎉 ALL DONE</span><span class="sa-nx-t">Every challenge solved</span><span class="sa-nx-m">New ones are coming soon</span></div>`}
+    </div>
+  </div>`;
+}
+function _setCodingSubject(l){ _saOpenTrack(l); }
+// ── Arena: home = track cards, track = topic-wise roadmap ──
+const _SA_GROUPS = [
+  ['Programming', ['python','java','cpp','dsa']],
+  ['Databases', ['sql','mongodb','cassandra']],
+  ['Systems', ['linux']],
+];
+const _SA_COL = { python:'#3776ab', java:'#e76f00', cpp:'#00599c', dsa:'#7c3aed', sql:'#0284c7', mongodb:'#059669', cassandra:'#1287b1', linux:'#d97706', pyspark:'#e25a1c', casestudy:'#ca8a04' };
+const _SA_PAL = ['#6366f1','#db2777','#0d9488','#ea580c','#2563eb','#9333ea','#16a34a','#dc2626'];
+function _saCol(l){ return '#5b5bf7'; if (_SA_COL[l]) return _SA_COL[l]; let h = 0; for (const c of String(l)) h = (h*31 + c.charCodeAt(0)) >>> 0; return _SA_PAL[h % _SA_PAL.length]; }
+const _SA_TOPIC_ORDER = ['C++ Basics','Number Systems','Bit Manipulation','Number Theory','Arrays','Strings','Hashing','Sorting','Searching','Two Pointers','Sliding Window','Linked List','Stack','Queue','Recursion','Backtracking','Trees','Graphs','Dynamic Programming'];
+function _saTopic(q){ const m = /Topic:\s*([^·\n]+?)\s*·/.exec(String(q.description||'')); return m ? m[1] : ''; }
+function _saReduced(){ try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } }
+function _saRing(pct, size, col){
+  const r = size/2 - 5, c = +(2*Math.PI*r).toFixed(1), off = +(c*(1-pct/100)).toFixed(1);
+  return `<svg class="sa-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--saBorder)" stroke-width="5"></circle><circle class="sa-ring-v" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col === '#5b5bf7' ? 'url(#saThemeG)' : col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}" transform="rotate(-90 ${size/2} ${size/2})"></circle></svg>`;
+}
+function _saAnimate(root){
+  if (!root) return;
+  const red = _saReduced();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.querySelectorAll('.sa-ring-v').forEach(c => c.style.strokeDashoffset = c.dataset.off);
+    root.querySelectorAll('.sa-fill').forEach(b => b.style.width = b.dataset.w + '%');
+  }));
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count || 0;
+    if (red || to < 2) { el.textContent = to; return; }
+    const t0 = performance.now(), d = 700;
+    const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function _saRenderHome(){
+  window._saView = 'home';
+  const body = document.getElementById('saArenaBody'); if (!body) return;
+  const qs = window._allCodingQuestions || [], smap = window._codingSubMap || {};
+  const subjects = window._saSubjects || [];
+  const groupOf = l => { for (const [g, ls] of _SA_GROUPS) if (ls.includes(l)) return g; return 'Big Data & ML'; };
+  const ordered = [];
+  _SA_GROUPS.forEach(([, ls]) => ls.forEach(l => { if (subjects.includes(l)) ordered.push(l); }));
+  subjects.forEach(l => { if (!ordered.includes(l)) ordered.push(l); });
+  let tq = 0, ts = 0;
+  const cards = ordered.map((l, i) => {
+    const m = _SA_SUBJ[l] || {icon:'📄', label:l};
+    const all = qs.filter(q => _qTrack(q) === l), sv = all.filter(q => smap[q.id]).length;
+    tq += all.length; ts += sv;
+    const pct = all.length ? Math.round(sv/all.length*100) : 0;
+    const xp = all.reduce((a,q)=>a+((smap[q.id]&&smap[q.id].score)||0),0);
+    const topics = new Set(all.map(_saTopic).filter(Boolean)).size;
+    const cta = sv === 0 ? 'Start' : sv === all.length ? 'Review' : 'Continue';
+    const state = sv === 0 ? 'new' : sv === all.length ? 'done' : 'go';
+    return `<button type="button" class="sa-tcard ${state}" style="--d:${i*45}ms" onclick="_saOpenTrack('${l}')">
+      <span class="sa-tc-glow"></span><span class="sa-spot"></span>
+      <div class="sa-tc-top"><span class="sa-tc-ic">${m.icon}</span><span class="sa-tc-grp">${escHtml(groupOf(l))}</span></div>
+      <div class="sa-tc-nm">${escHtml(m.label)}</div>
+      <div class="sa-tc-meta">${all.length} challenges${topics ? ` · ${topics} topics` : ''}</div>
+      <div class="sa-tc-mid">
+        <div class="sa-tc-ring">${_saRing(pct, 58, '#5b5bf7')}<b>${pct}%</b></div>
+        <div class="sa-tc-nums"><div><b data-count="${sv}">0</b><small>Solved</small></div><div><b data-count="${xp}">0</b><small>XP</small></div></div>
+      </div>
+      <div class="sa-tc-foot"><span class="sa-tc-st">${state==='done'?'✓ Completed':state==='go'?'● In progress':'○ Not started'}</span><span class="sa-tc-go">${cta} <i>→</i></span></div>
+    </button>`;
+  }).join('');
+  body.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="saThemeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf7"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+    <div class="sa-home">
+      <div class="sa-home-h"><div><h3>Choose a track</h3><p>${ordered.length} tracks · ${ts} of ${tq} challenges solved</p></div></div>
+      <div class="sa-grid">${cards}</div>
+    </div>`;
+  _saAnimate(body);
+}
+function _saOpenTrack(l, keep){
+  window._saView = 'track';
+  if (!keep || window._codingSubject !== l) { window._saDiff = 'all'; window._saTopicOpen = {}; window._saTopicSel = 'all'; }
   window._codingSubject = l;
-  document.querySelectorAll('.sa-subtabs button').forEach(b=>b.classList.remove('active'));
-  const b = document.getElementById('sasub_'+l); if (b) b.classList.add('active');
+  const body = document.getElementById('saArenaBody'); if (!body) return;
+  const qs = window._allCodingQuestions || [], smap = window._codingSubMap || {};
+  const m = _SA_SUBJ[l] || {icon:'📄', label:l}, col = _saCol(l);
+  const all = qs.filter(q => _qTrack(q) === l), sv = all.filter(q => smap[q.id]).length;
+  const pct = all.length ? Math.round(sv/all.length*100) : 0;
+  const xp = all.reduce((a,q)=>a+((smap[q.id]&&smap[q.id].score)||0),0), xpT = all.reduce((a,q)=>a+(q.maxScore||10),0);
+  const others = (window._saSubjects||[]).map(x => `<option value="${x}" ${x===l?'selected':''}>${escHtml((_SA_SUBJ[x]||{label:x}).label)}</option>`).join('');
+  body.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="saThemeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf7"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg><div class="sa-track-v" style="--tc:${col}">
+    <div class="sa-crumb"><button type="button" class="sa-back" onclick="_saRenderHome()">← All tracks</button>
+      <select class="sa-sel" onchange="_saOpenTrack(this.value)" aria-label="Switch track">${others}</select></div>
+    <div class="sa-hero">
+      <span class="sa-hero-ic">${m.icon}</span>
+      <div class="sa-hero-t"><h3>${escHtml(m.label)}</h3>
+        <p><b data-count="${sv}">0</b> of ${all.length} solved · ⚡ ${xp} / ${xpT} XP</p>
+        <div class="sa-hero-bar"><i class="sa-fill" data-w="${pct}"></i></div></div>
+      <div class="sa-hero-ring">${_saRing(pct, 76, col)}<b>${pct}%</b></div>
+    </div>
+    <div class="sa-chips" id="saDiffBar"></div>
+    <div class="sa-filters">
+      <div class="sa-legend">${window.SA_TIERS.map(t=>`<span class="${t.cls}">${t.ico} ${t.name}</span>`).join('')}</div>
+      <div class="sa-fr">
+        <select id="saStatus" class="sa-sel" onchange="_renderCodingList()"><option value="all">All status</option><option value="todo">To do</option><option value="done">Solved</option></select>
+        <div class="sa-search">🔍 <input id="saSearch" placeholder="Search ${escHtml(m.label)}…" oninput="_renderCodingList()"></div>
+      </div>
+    </div>
+    <div id="codingProblemList"></div>
+  </div>`;
+  _saAnimate(body);
   _renderCodingList();
+  if (!keep) { try { body.scrollIntoView({behavior: _saReduced() ? 'auto' : 'smooth', block:'start'}); } catch(e){} }
+}
+function _saSetDiff(k){ window._saDiff = k; _renderCodingList(); }
+function _saToggleTopic(id){
+  const el = document.getElementById(id); if (!el) return;
+  const open = !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  el.querySelector('.sa-tp-h').setAttribute('aria-expanded', open);
+  window._saTopicOpen = window._saTopicOpen || {}; window._saTopicOpen[el.dataset.k] = open;
 }
 
 // ── Saarthi Arena difficulty ladder (game-style names) ──
@@ -13848,39 +14388,80 @@ function _renderCodingList() {
   let list = qs.filter(q => _qTrack(q) === subj);
   if (term) list = list.filter(q => (q.title||'').toLowerCase().includes(term));
   if (subj === 'casestudy') { el.innerHTML = _caseListHTML(list, smap, term); return; }
-  let html = '';
-  window.SA_TIERS.forEach(function(t){
-    const items = list.filter(q => (q.difficulty||'medium') === t.key);
-    if (!items.length) return;
-    const sv = items.filter(q=>smap[q.id]).length;
-    const xpTot = items.reduce((a,q)=>a+(q.maxScore||10),0);
-    const pctW = items.length ? Math.round(sv/items.length*100) : 0;
-    const open = window._saLaneOpen[t.key] !== false;
-    html += `<div class="sa-lane ${t.cls} ${open?'':'collapsed'}"><div class="sa-lane-head" onclick="_toggleLane('${t.key}')">
-      <span class="sa-lane-chev">${open?'▾':'▸'}</span>
-      <span class="sa-lane-tag"><span class="ico">${t.ico}</span> ${t.name}</span>
-      <span class="sa-lane-sub">${t.sub}</span>
-      <div class="sa-lane-prog"><span class="txt">${sv} / ${items.length}</span><span class="bar"><i style="width:${pctW}%"></i></span></div>
-      <span class="sa-lane-xp">⚡ ${xpTot} XP up for grabs</span></div><div class="sa-list">`;
-    items.forEach(function(q){
-      const sub = smap[q.id]; const solved = !!sub;
-      const m = _SA_SUBJ[_qTrack(q)] || {icon:'📄',label:q.language};
-      const gi = qs.indexOf(q)+1;
-      let nT = 0; try { nT = _parseTestCases(q.testCases).length; } catch(e){}
-      html += `<div class="sa-row ${t.cls} ${solved?'solved':''}" onclick="openCodingQuestion(${q.id})"><span class="sa-ledge"></span>
-        <div class="sa-status ${solved?'done':'play'}">${solved?'✓':'▶'}</div>
-        <span class="sa-num">#${String(gi).padStart(2,'0')}</span>
-        <div class="sa-title">${escHtml(q.title)}</div>
-        <span class="sa-lang">${m.icon} ${m.label}</span>
-        <span class="sa-mxp">⚡${q.maxScore||10}</span>
-        <span class="sa-ac">${nT} test${nT!==1?'s':''}</span>
-        ${solved ? `<span class="sa-score">${sub.score||0}<span>/${q.maxScore||10}</span></span>` : `<span class="sa-cta">Solve →</span>`}
-      </div>`;
-    });
-    html += `</div></div>`;
+  const trackAll = qs.filter(q => _qTrack(q) === subj);
+  const m0 = _SA_SUBJ[subj] || {icon:'📄',label:subj};
+  const order = {}; window.SA_TIERS.forEach((t,i)=>order[t.key]=i);
+  // Topic chips (only for tracks whose problems carry a topic)
+  const topicsAll = [...new Set(trackAll.map(_saTopic).filter(Boolean))].sort((a,b) => {
+    const ia = _SA_TOPIC_ORDER.indexOf(a), ib = _SA_TOPIC_ORDER.indexOf(b);
+    return (ia<0?999:ia) - (ib<0?999:ib) || a.localeCompare(b);
   });
-  if (!html) html = `<div class="sa-empty">No ${_SA_SUBJ[subj]?_SA_SUBJ[subj].label:subj} problems${term?' match your search':' yet'}.</div>`;
-  el.innerHTML = html;
+  let tp = window._saTopicSel && topicsAll.includes(window._saTopicSel) ? window._saTopicSel : 'all';
+  const bar = document.getElementById('saDiffBar');
+  if (bar) bar.innerHTML = topicsAll.length ? (`<button type="button" class="sa-chip ${tp==='all'?'on':''}" onclick="_saSetTopic('all')">🗺️ All topics <b>${trackAll.length}</b></button>`
+    + topicsAll.map(t => { const tq = trackAll.filter(q => _saTopic(q) === t), tsv = tq.filter(q => smap[q.id]).length;
+        return `<button type="button" class="sa-chip ${tp===t?'on':''} ${tsv===tq.length?'done':''}" onclick="_saSetTopic('${escHtml(t).replace(/'/g,"\\'")}')">${escHtml(t)} <b>${tsv}/${tq.length}</b></button>`; }).join('')) : '';
+  const st = (document.getElementById('saStatus')||{}).value || 'all';
+  const rows = list.filter(q => tp === 'all' || _saTopic(q) === tp)
+                   .filter(q => st === 'all' || (st === 'done' ? !!smap[q.id] : !smap[q.id]));
+  const filtering = !!term || st !== 'all';
+  window._saStageOpen = window._saStageOpen || {};
+  let html = '', si = 0, n = 0;
+  window.SA_TIERS.forEach(t => {
+    const pool = trackAll.filter(q => (q.difficulty||'medium') === t.key && (tp === 'all' || _saTopic(q) === tp));
+    const items = rows.filter(q => (q.difficulty||'medium') === t.key);
+    if (!items.length) return;
+    si++;
+    const sv = pool.filter(q => smap[q.id]).length, pp = pool.length ? Math.round(sv/pool.length*100) : 0;
+    const xpLeft = pool.filter(q => !smap[q.id]).reduce((a,q)=>a+(q.maxScore||10),0);
+    const key = subj + '|' + t.key;
+    const open = filtering || window._saStageOpen[key] !== false;
+    const cleared = sv === pool.length;
+    items.sort((a,b) => trackAll.indexOf(a) - trackAll.indexOf(b));
+    html += `<section class="sa-stage ${t.cls} tier-${t.key} ${open?'open':''} ${cleared?'cleared':''}" style="--d:${si*60}ms" data-k="${escHtml(key)}">
+      <button type="button" class="sa-stage-h" onclick="_saToggleStage(this)" aria-expanded="${open}">
+        <span class="sa-stage-badge"><span>${t.ico}</span></span>
+        <span class="sa-stage-t"><small>STAGE ${si} · ${t.sub.toUpperCase()}</small><b>${t.name}</b></span>
+        <span class="sa-stage-p"><span class="sa-stage-c">${cleared ? '🏆 Stage cleared' : `${sv} / ${pool.length} cleared`}</span><span class="sa-stage-bar"><i class="sa-fill" data-w="${pp}"></i></span></span>
+        <span class="sa-stage-xp">${cleared ? '✓' : `⚡ ${xpLeft} XP`}</span>
+        <span class="sa-stage-chev">›</span>
+      </button>
+      <div class="sa-stage-b"><div class="sa-stage-in"><div class="sa-lvlgrid">` + items.map((q, i) => {
+        n++;
+        const sub = smap[q.id], solved = !!sub, full = solved && (sub.score||0) >= (q.maxScore||10);
+        let nT = 0; try { nT = _parseTestCases(q.testCases).length; } catch(e){}
+        const topic = _saTopic(q), no = trackAll.indexOf(q) + 1;
+        return `<button type="button" class="sa-lv ${solved?'won':''}" style="--i:${Math.min(i,12)}" onclick="openCodingQuestion(${q.id})" title="${escHtml(q.title)}">
+          <span class="sa-spot"></span><span class="sa-lv-top"><span class="sa-lv-no" aria-hidden="true">${t.ico}</span>${solved ? `<span class="sa-lv-stars">${full?'★★★':'★★☆'}</span>` : `<span class="sa-lv-xp">⚡${q.maxScore||10}</span>`}</span>
+          <span class="sa-lv-nm">${escHtml(q.title)}</span>
+          ${topic && tp === 'all' ? `<span class="sa-lv-tag">${escHtml(topic)}</span>` : ''}
+          <span class="sa-lv-foot"><span>🧪 ${nT} tests</span><span class="sa-lv-play">${solved ? `<span class="ok">✓</span> ${sub.score||0}/${q.maxScore||10}` : 'Play <i>→</i>'}</span></span>
+        </button>`;
+      }).join('') + `</div></div></div></section>`;
+  });
+  if (!html) html = `<div class="sa-empty">No ${escHtml(m0.label)} challenges ${filtering || tp!=='all' ? 'match these filters' : 'yet'}.</div>`;
+  el.innerHTML = `<div class="sa-stages">${html}</div>`;
+  _saAnimate(el);
+}
+(function _saPointerFx(){
+  if (window._saFxOn) return; window._saFxOn = true;
+  const SEL = '.sa-lv, .sa-tcard';
+  let cur = null;
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest && e.target.closest(SEL);
+    if (cur && cur !== el) { cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); cur = null; }
+    if (!el || e.pointerType !== 'mouse') return;
+    cur = el;
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', (x*100).toFixed(1) + '%'); el.style.setProperty('--my', (y*100).toFixed(1) + '%');
+    if (!_saReduced()) { el.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg'); el.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg'); }
+  }, { passive: true });
+})();
+function _saSetTopic(t){ window._saTopicSel = t; _renderCodingList(); }
+function _saToggleStage(btn){
+  const sec = btn.closest('.sa-stage'); const open = !sec.classList.contains('open');
+  sec.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+  window._saStageOpen = window._saStageOpen || {}; window._saStageOpen[sec.dataset.k] = open;
 }
 
 async function renderStudentCodingTests() {
@@ -13916,11 +14497,12 @@ async function renderStudentCodingTests() {
   const ringLen = 251, ringOff = Math.round(ringLen*(1 - inLvl/per));
   const streak = _calcStreak(window._codingRawSubs);
 
-  let rank = '—';
+  let rank = '—', rankTop = '';
   try {
     const { map } = await lbFetchCoding();
     const arr = Object.entries(map||{}).map(e=>({id:e[0],sc:(e[1].totalScore||0)})).sort((a,b)=>b.sc-a.sc);
     const idx = arr.findIndex(x=>x.id===currentUser.id); if (idx>=0) rank = '#'+(idx+1);
+    if (idx >= 0 && arr.length > 1) rankTop = 'Top ' + Math.max(1, Math.ceil((idx+1)/arr.length*100)) + '% of ' + arr.length;
   } catch(e){}
 
   // Only sections that have problems for this student's program (no empty tabs).
@@ -13940,43 +14522,19 @@ async function renderStudentCodingTests() {
   el.innerHTML = `
   <div class="sa-arena">
     <div class="sa-head">
-      <div><h2>💻 Practice Arena</h2><p>Level up through auto-graded ${subjects.length ? escHtml(subjects.map(l => (_SA_SUBJ[l]||{label:l}).label).join(', ').replace(/, ([^,]*)$/, ' & $1')) : 'coding'} challenges</p></div>
+      <div><h2>💻 Practice Arena</h2><p>${total} auto-graded challenges across ${subjects.length} track${subjects.length===1?'':'s'} · solve, earn XP and climb the leaderboard</p></div>
       <div class="sa-hr"><span class="sa-coin">🪙 ${myScore} pts</span></div>
     </div>
     ${total === 0 ? `<div class="sa-empty"><div style="font-size:44px;margin-bottom:10px">💻</div><h3>No Problems Yet</h3><p>Your instructor will add challenges soon.</p></div>` : `
-    <div class="sa-hud">
-      <div class="sa-xpcard">
-        <div class="sa-lvl">
-          <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"></circle><circle cx="46" cy="46" r="40" fill="none" stroke="url(#saxg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${ringLen}" stroke-dashoffset="${ringOff}" transform="rotate(-90 46 46)"></circle><defs><linearGradient id="saxg"><stop offset="0" stop-color="#3b82f6"></stop><stop offset=".5" stop-color="#22d3ee"></stop><stop offset="1" stop-color="#a3e635"></stop></linearGradient></defs></svg>
-          <div class="n"><b>${level}</b><small>LEVEL</small></div>
-        </div>
-        <div class="sa-xpi">
-          <div class="nm">${lvlName}</div>
-          <div class="sub">${toNext} XP to <b>Level ${level+1} · ${nextName}</b></div>
-          <div class="sa-xpbar"><i style="width:${Math.round(inLvl/per*100)}%"></i></div>
-          <div class="xn"><span>${myScore} XP</span><span>${level*per} XP</span></div>
-        </div>
-      </div>
-      <div class="sa-side">
-        <div class="sa-gstat streak"><div class="big">🔥 ${streak}</div><div class="lbl">DAY STREAK</div></div>
-        <div class="sa-gstat rank"><div class="big">${rank}</div><div class="lbl">CODING RANK</div></div>
-        ${daily ? `<div class="sa-daily" onclick="openCodingQuestion(${daily.id})">
-          <span class="flag">⚡ NEXT UP</span>
-          <div class="t">${escHtml(daily.title)} <small>${solved}/${total} solved · keep your streak alive</small></div>
-          <span class="dxp">+${daily.maxScore||10} XP</span>
-          <button class="go">Solve ▸</button>
-        </div>` : `<div class="sa-daily" style="cursor:default"><span class="flag">🎉 DONE</span><div class="t">All challenges solved! <small>New ones coming soon</small></div></div>`}
-      </div>
-    </div>
-    <div class="sa-toolbar">
-      <div class="sa-subtabs">${subjTab}</div>
-      <div class="sa-search">🔍 <input id="saSearch" placeholder="Search challenges…" oninput="_renderCodingList()"></div>
-    </div>
-    <div id="codingProblemList"></div>`}
+    ${_saHudHTML({ myScore, level, inLvl, toNext, per, lvlName, nextName, streak, rank, rankTop, solved, total, daily, titles })}
+    <div id="saArenaBody" class="sa-body"></div>`}
   </div>`;
 
+  window._saSubjects = subjects;
+  _saAnimate(el.querySelector('.sa-hud2'));
   if (total > 0) {
-    _renderCodingList();
+    if (window._saView === 'track' && subjects.includes(window._codingSubject)) _saOpenTrack(window._codingSubject, true);
+    else _saRenderHome();
     if (!_pyWorker) setTimeout(()=>_getPyWorker(), 500);
   }
 }
