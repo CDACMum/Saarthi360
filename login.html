@@ -1603,6 +1603,23 @@ html.sp-dark .sa-lv-play{background-image:linear-gradient(135deg,var(--sc),var(-
 html.sp-dark .sa-lv.won .sa-lv-play{background:rgba(245,196,81,.12);color:#fcd34d;border-color:rgba(245,196,81,.3)}
 html.sp-dark .sa-stage.cleared .sa-stage-xp{background:rgba(245,196,81,.12);border-color:rgba(245,196,81,.3);color:#fcd34d}
 @media(prefers-reduced-motion:reduce){.sa-lv::after,.sa-tc-glow{animation:none}.sa-lv,.sa-home .sa-tcard{transform:none!important}}
+
+/* ===== Search + status controls ===== */
+.sa-track-v .sa-fr{gap:10px}
+.sa-search2{position:relative;display:flex;align-items:center;gap:8px;height:42px;min-width:280px;padding:0 10px 0 14px;border-radius:12px;background:var(--saSurf);border:1px solid var(--saBorder);color:var(--saMuted);cursor:text;transition:border-color .2s,box-shadow .2s,background .2s}
+.sa-search2:hover{border-color:var(--saBorder2)}
+#studentPage .sa-search2 input[type="search"]:focus,.sa-search2 input:focus{box-shadow:none!important;border:0!important}
+.sa-search2:focus-within{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.14);color:#6d28d9}
+.sa-search2 input,#studentPage .sa-search2 input,#studentPage .sa-search2 input[type="search"]{flex:1;min-width:0;height:100%;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0;border-radius:0!important;font-size:13.5px;font-weight:600;font-family:inherit;color:var(--saText)!important}
+.sa-search2 input::placeholder{color:var(--saMuted);font-weight:500}
+.sa-search2 input::-webkit-search-cancel-button{display:none}
+.sa-sx{display:none;width:22px;height:22px;border:0;border-radius:7px;background:var(--saSurf2);color:var(--saMuted);font-size:11px;cursor:pointer;align-items:center;justify-content:center}
+.sa-search2.has .sa-sx{display:inline-flex}
+.sa-sx:hover{background:#ede9fe;color:#6d28d9}
+.sa-track-v .sa-sel,#studentPage .sa-track-v select.sa-sel{height:42px;padding:0 34px 0 14px;border-radius:12px;border:1px solid var(--saBorder)!important;background:var(--saSurf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a8099' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center!important;-webkit-appearance:none;appearance:none;font-size:13.5px;font-weight:600;font-family:inherit;color:var(--saText);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sa-track-v .sa-sel:focus,#studentPage .sa-track-v select.sa-sel:focus{outline:0;border-color:#8b5cf6!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)}
+.sa-crumb .sa-sel{height:38px!important}
+@media(max-width:700px){.sa-search2{min-width:0;flex:1}}
 /* ===== SOLVE PAGE ===== */
 .sa-solve{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--saBg);color:var(--saText);font-family:'Inter',system-ui,sans-serif}
 .sa-solve::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 0%,rgba(59,130,246,.12),transparent 60%),radial-gradient(35% 30% at 95% 0%,rgba(139,92,246,.12),transparent 60%)}
@@ -14148,7 +14165,7 @@ function _saOpenTrack(l, keep){
       <div class="sa-legend">${window.SA_TIERS.map(t=>`<span class="${t.cls}">${t.ico} ${t.name}</span>`).join('')}</div>
       <div class="sa-fr">
         <select id="saStatus" class="sa-sel" onchange="_renderCodingList()"><option value="all">All status</option><option value="todo">To do</option><option value="done">Solved</option></select>
-        <div class="sa-search">🔍 <input id="saSearch" placeholder="Search ${escHtml(m.label)}…" oninput="_renderCodingList()"></div>
+        <label class="sa-search2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="saSearch" type="search" autocomplete="off" placeholder="Search ${escHtml(m.label)} challenges" aria-label="Search ${escHtml(m.label)} challenges" oninput="this.parentNode.classList.toggle('has',!!this.value);_renderCodingList()"><button type="button" class="sa-sx" aria-label="Clear search" onclick="const i=document.getElementById('saSearch');i.value='';this.parentNode.classList.remove('has');_renderCodingList();i.focus()">✕</button></label>
       </div>
     </div>
     <div id="codingProblemList"></div>
