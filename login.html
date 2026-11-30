@@ -1524,12 +1524,12 @@ html.sp-dark .sa-tcard.done .sa-tc-go{background:transparent;color:#c4b5fd;borde
 .sa-stage.cleared .sa-stage-xp{color:var(--saEasy);background:color-mix(in srgb,var(--saEasy) 12%,transparent)}
 .sa-stage-chev{font-size:22px;color:var(--saMuted);transition:transform .25s;width:14px}
 .sa-stage.open .sa-stage-chev{transform:rotate(90deg)}
-.sa-stage-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
-.sa-stage.open .sa-stage-b{grid-template-rows:1fr}
+.sa-stage-b{display:none;overflow:hidden}
+.sa-stage.open .sa-stage-b{display:block}
 .sa-stage-in{overflow:hidden}
 .sa-lvlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:16px 18px 18px}
 .sa-lv{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;font-family:inherit;color:var(--saText);background:var(--saSurf);border:1px solid var(--saBorder);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:128px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
-.sa-stage.open .sa-lv{animation:saPop .35s both;animation-delay:calc(var(--i) * 35ms)}
+.sa-lv{contain:layout paint}
 .sa-lv::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--sc),var(--sc2));opacity:.75}
 .sa-lv:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--sc);box-shadow:0 16px 28px -18px var(--sc)}
 .sa-lv-top{display:flex;align-items:center;justify-content:space-between}
@@ -1574,9 +1574,9 @@ html.sp-dark .sa-lv-tag{background:rgba(91,91,247,.18);color:#c4b5fd}
 /* level card */
 .sa-lv{border:1px solid var(--saBorder);background:var(--saSurf);border-radius:18px;padding:14px 14px 12px;transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .18s ease-out,box-shadow .25s,border-color .25s;isolation:isolate}
 .sa-lv::before{display:none}
-.sa-lv::after{content:'';position:absolute;inset:0;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--saAng),var(--sc),var(--sc2),transparent 40%,transparent 60%,var(--sc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;animation:saSpin 3s linear infinite;font-size:0;right:0;bottom:0}
+.sa-lv::after{content:'';position:absolute;inset:0;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--saAng),var(--sc),var(--sc2),transparent 40%,transparent 60%,var(--sc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;font-size:0;right:0;bottom:0}
 .sa-lv:hover{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px);border-color:transparent;box-shadow:0 24px 40px -24px color-mix(in srgb,var(--sc) 70%,transparent),0 2px 6px rgba(16,24,40,.06)}
-.sa-lv:hover::after{opacity:1}
+.sa-lv:hover::after{opacity:1;animation:saSpin 3s linear infinite}
 .sa-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--sc,#5b5bf7) 16%,transparent),transparent 65%)}
 .sa-lv:hover .sa-spot,.sa-tcard:hover .sa-spot{opacity:1}
 .sa-lv-no{border-radius:10px;font-size:14px;min-width:30px;height:28px;background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 6px 14px -6px var(--sc),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -1597,7 +1597,8 @@ html.sp-dark .sa-lv-tag{background:rgba(91,91,247,.18);color:#c4b5fd}
 .sa-home .sa-tcard{isolation:isolate;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .18s ease-out,box-shadow .25s}
 .sa-home .sa-tcard:hover{transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
 .sa-tcard .sa-spot{--sc:#5b5bf7}
-.sa-tc-glow{background:conic-gradient(from var(--saAng),#5b5bf7,#8b5cf6,#22d3ee,transparent 55%,#5b5bf7);animation:saSpin 4s linear infinite}
+.sa-tc-glow{background:conic-gradient(from var(--saAng),#5b5bf7,#8b5cf6,#22d3ee,transparent 55%,#5b5bf7)}
+.sa-tcard:hover .sa-tc-glow{animation:saSpin 4s linear infinite}
 .sa-tcard.done .sa-tc-st{color:#b45309}
 html.sp-dark .sa-lv-play{background-image:linear-gradient(135deg,var(--sc),var(--sc2));color:#fff}
 html.sp-dark .sa-lv.won .sa-lv-play{background:rgba(245,196,81,.12);color:#fcd34d;border-color:rgba(245,196,81,.3)}
@@ -1620,6 +1621,8 @@ html.sp-dark .sa-stage.cleared .sa-stage-xp{background:rgba(245,196,81,.12);bord
 .sa-track-v .sa-sel:focus,#studentPage .sa-track-v select.sa-sel:focus{outline:0;border-color:#8b5cf6!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)}
 .sa-crumb .sa-sel{height:38px!important}
 @media(max-width:700px){.sa-search2{min-width:0;flex:1}}
+@keyframes saSpinR{to{transform:rotate(360deg)}}
+.sa-spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:saSpinR .7s linear infinite;vertical-align:-2px;margin-right:4px}
 /* ===== SOLVE PAGE ===== */
 .sa-solve{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--saBg);color:var(--saText);font-family:'Inter',system-ui,sans-serif}
 .sa-solve::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 0%,rgba(59,130,246,.12),transparent 60%),radial-gradient(35% 30% at 95% 0%,rgba(139,92,246,.12),transparent 60%)}
@@ -8935,6 +8938,7 @@ async function saveTest(publish) {
 
 // Human-readable labels for anti-cheat flag kinds.
 const VIOLATION_LABELS = {
+  'faculty-end': 'Test ended by faculty',
   'paste':'Paste attempt', 'paste-key':'Paste attempt', 'copy':'Copy', 'cut':'Cut',
   'tab-switch':'Tab / window switch', 'fullscreen-exit':'Left fullscreen',
   'right-click':'Right-click', 'shortcut':'Blocked shortcut',
@@ -9151,6 +9155,7 @@ async function startExam(testId) {
 
 function examLogViolation(kind, detail) {
   if (!examState) return;
+  if (Date.now() < _exGraceUntil && /^(tab-switch|window-blur|fullscreen-exit|mouse-out)$/.test(kind)) return;
   examState.violations.push({ kind, detail: detail||'', round: examState.round||'', at: new Date().toISOString() });
   _exOnViolation(kind);
 }
@@ -9184,6 +9189,12 @@ async function _exHeartbeat(){
       if (r.attemptId && r.attemptId !== examState.attemptId) examState.attemptId = r.attemptId;
       if (r.locked) { _exSync.locked = true; _exShowLocked(); }
       else _exSync.sent = upto;
+      if (r.ended && !_examFinishing && examState) {
+        _exGrace(20000);
+        toast('🛑 Your invigilator has ended this test. Submitting your answers now…', 'error');
+        if (!examState.mcqSubmittedAt) examState.mcqSubmittedAt = new Date().toISOString();
+        setTimeout(() => { if (examState && !_examFinishing) _examSubmitAll(); }, 300);
+      }
     }
     return r;
   } catch(e) { return null; }
@@ -9561,7 +9572,28 @@ function examMcqSelect(i){ examState.mcq.answers[examState.mcq.current]=i; _exam
 function examMcqNav(d){ const m=examState.mcq; m.current=Math.min(m.questions.length-1,Math.max(0,m.current+d)); _examSave(); _examRenderMcqQ(); }
 function examMcqGoto(i){ examState.mcq.current=i; _examSave(); _examRenderMcqQ(); }
 function examMcqSubmit(){ const m=examState.mcq; if(m.answers[m.current]===null){ toast('Select an option first','error'); return; } m.submitted[m.current]=true; _examSave(); toast(`✓ Answer submitted for Q${m.current+1} — you can still change it`,'success'); if(m.current<m.questions.length-1){ m.current++; } _examRenderMcqQ(); }
-function examConfirmFinishMcq(){ const m=examState.mcq; const un=m.submitted.filter(x=>!x).length; if(confirm(`Finish the MCQ round?${un?` ${un} question(s) not submitted yet — your selected answers still count.`:''}`)) _examSubmitMcq(false); }
+// In-page confirm for tests: a native confirm() leaves fullscreen and takes focus,
+// which used to be logged as a violation.
+function _exConfirm(msg, okText){
+  return new Promise(res => {
+    _exGrace(1500);
+    const o = document.createElement('div');
+    o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(5,8,20,.72);display:flex;align-items:center;justify-content:center;padding:20px';
+    o.innerHTML = `<div style="background:#fff;color:#0f1222;max-width:440px;width:100%;border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:inherit">
+      <div style="font-size:17px;font-weight:800;margin-bottom:8px">Please confirm</div>
+      <div style="font-size:14px;color:#454b66;line-height:1.5;margin-bottom:20px;white-space:pre-line"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-outline" data-a="0">Cancel</button><button type="button" class="btn btn-accent" data-a="1"></button></div></div>`;
+    o.querySelector('div > div:nth-child(2)').textContent = msg;
+    o.querySelector('[data-a="1"]').textContent = okText || 'Yes, continue';
+    o.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; o.remove(); _exGrace(1500); res(b.dataset.a === '1'); });
+    document.body.appendChild(o);
+    setTimeout(() => { const b = o.querySelector('[data-a="1"]'); if (b) b.focus(); }, 30);
+  });
+}
+// Ignore focus/fullscreen events caused by the test itself (round change, dialogs, editor loading).
+let _exGraceUntil = 0;
+function _exGrace(ms){ _exGraceUntil = Math.max(_exGraceUntil, Date.now() + (ms || 2500)); }
+function examConfirmFinishMcq(){ const m=examState.mcq; const un=m.submitted.filter(x=>!x).length; _exConfirm(`Finish the MCQ round?${un?` ${un} question(s) not submitted yet — your selected answers still count.`:''}`, 'Finish MCQ round').then(ok => { if (ok) _examSubmitMcq(false); }); }
 function _examSubmitMcq(auto) {
   if (examState.mcq.timer) clearInterval(examState.mcq.timer);
   const m = examState.mcq;
@@ -9586,11 +9618,14 @@ async function _ensureCodeMirror() {
 }
 let _examCm = null;
 async function _examStartCoding() {
+  _exGrace(6000);
   examState.round = 'coding';
   examState.coding.endAt = examState.coding.endAt || (Date.now() + (examState.test.codingDuration||45)*60000);
   _examSave();
   await _ensureCodeMirror();
   _examRenderCodeQ();
+  _exGrace(3000);
+  if (!document.fullscreenElement) { try { requestTestFullscreen(); } catch(e) {} }
   examState.coding.timer = _startRoundTimer(examState.coding.endAt, 'examCodeTimer', () => { clearInterval(examState.coding.timer); toast('⏱ Coding time up — submitting','error'); _examSubmitAll(); });
 }
 function _examSaveCurrentCode(){ if(_examCm) examState.coding.answers[examState.coding.index] = _examCm.getValue(); _examSave(); }
@@ -9769,7 +9804,7 @@ async function examCodeSubmitOne(){
   _examSubmittingOne = true;
   const btn=document.getElementById('exSubmitOneBtn'); if(btn){ btn.disabled=true; btn.textContent='⏳ Submitting…'; }
   try {
-    if (q.refId) await serverGrade('exam_grade', q, code, { attemptId: examState.attemptId, studentId: currentUser.id, refId: q.refId });
+    if (q.refId) await serverGrade('exam_grade', q, code, { attemptId: examState.attemptId, studentId: currentUser.id, refId: q.refId, lang: _isDsa(q) ? _dsaLang(q) : q.language });
     if (!c.gradedCode) c.gradedCode = {};
     c.gradedCode[i] = code;
     c.submitted[i]=true; _examSave();
@@ -9781,7 +9816,7 @@ async function examCodeSubmitOne(){
     if(btn){ btn.disabled=false; btn.textContent='✓ Submit answer'; }
   } finally { _examSubmittingOne = false; }
 }
-function examConfirmFinish(){ _examSaveCurrentCode(); const c=examState.coding; const un=c.submitted.filter(x=>!x).length; if(confirm(`Submit the WHOLE test now? This is final — you cannot change anything after.${un?`\n\n${un} coding question(s) not individually submitted, but whatever you typed will still be graded.`:''}`)) _examSubmitAll(); }
+function examConfirmFinish(){ _examSaveCurrentCode(); const c=examState.coding; const un=c.submitted.filter(x=>!x).length; _exConfirm(`Submit the WHOLE test now? This is final — you cannot change anything after.${un?`\n\n${un} coding question(s) not individually submitted, but whatever you typed will still be graded.`:''}`, 'Submit test').then(ok => { if (ok) { _exGrace(8000); _examSubmitAll(); } }); }
 
 // Show the table structure + sample data for a SQL question during a test
 // (same look as the Coding Lab's Database tab).
@@ -9866,7 +9901,7 @@ async function _examSubmitAll() {
     const q=c.questions[i]; const code=c.answers[i]||'';
     if (!q.refId) continue;
     if (c.gradedCode && c.gradedCode[i] === code && c.submitted[i]) continue;   // already graded with this exact code
-    const _grade = () => serverGrade('exam_grade', q, code, { attemptId: examState.attemptId, studentId: currentUser.id, refId: q.refId });
+    const _grade = () => serverGrade('exam_grade', q, code, { attemptId: examState.attemptId, studentId: currentUser.id, refId: q.refId, lang: _isDsa(q) ? _dsaLang(q) : q.language });
     try { await _grade(); }
     catch(e){
       if (e && e.status === 409) break;   // already submitted
@@ -9882,6 +9917,7 @@ async function _examSubmitAll() {
 
 // ── Finish ──────────────────────────────────────────────────────
 async function _examFinish() {
+  _exGrace(15000);
   if (examState.mcq.timer) clearInterval(examState.mcq.timer);
   if (examState.coding.timer) clearInterval(examState.coding.timer);
   _examStopAutosave();
@@ -9974,6 +10010,7 @@ async function renderAdminIntegrity(testId) {
       <div class="hd-right">
         <select onchange="renderAdminIntegrity(this.value)" style="min-width:260px">${tests.map(t => `<option value="${escHtml(t.id)}" ${t.id===_intTest?'selected':''}>${escHtml(t.name)}</option>`).join('') || '<option>No tests</option>'}</select>
         <button class="btn btn-outline btn-sm" onclick="renderAdminIntegrity()">🔄 Refresh</button>
+        <button class="btn btn-outline btn-sm" onclick="examSimilarity()" title="Compare the code students wrote for the same question in this test">🧬 Code similarity</button>
         ${isAdmin ? '<button class="btn btn-outline btn-sm" onclick="openExamRules()">⚙️ Exam rules</button>' : ''}
       </div>
     </div>
@@ -9997,7 +10034,8 @@ async function renderAdminIntegrity(testId) {
           <td>${other || '<span style="color:var(--text3)">0</span>'}</td>
           <td style="font-size:11px">${s.devices.length} · ${escHtml(s.ips.join(', ') || '—')}</td>
           <td><span class="badge ${a.status==='submitted'?'badge-green':'badge-yellow'}">${escHtml(a.status||'')}</span></td>
-          <td>${s.needsDevice ? `<button class="btn btn-accent btn-sm" onclick="event.stopPropagation();examAllowDevice('${escHtml(a.id)}')" title="The student's first computer failed? Let them continue on the new one.">Allow new device</button>` : ''}</td>
+          <td style="white-space:nowrap">${s.needsDevice ? `<button class="btn btn-accent btn-sm" onclick="event.stopPropagation();examAllowDevice('${escHtml(a.id)}')" title="The student's first computer failed? Let them continue on the new one.">Allow new device</button>` : ''}
+            ${a.status !== 'submitted' ? (s.c['faculty-end'] ? '<span class="badge badge-red">Ending…</span>' : `<button class="btn btn-sm" style="background:#e5484d;color:#fff;border:0" onclick="event.stopPropagation();examEndAttempt('${escHtml(a.id)}','${escHtml(String(a.studentName||a.studentId).replace(/'/g,''))}')" title="Stop this student's test now — their answers are submitted as they are">⏹ End test</button>`) : ''}</td>
         </tr>
         <tr id="${tid}" style="display:none;background:rgba(255,255,255,0.02)"><td colspan="11" style="padding:10px 18px;font-size:12px;line-height:1.8">
           ${s.all.length ? s.all.map(x => `<div><span style="font-family:'JetBrains Mono',monospace;color:var(--text3)">${x.at ? new Date(x.at).toLocaleTimeString('en-IN') : ''}</span>
@@ -10008,6 +10046,30 @@ async function renderAdminIntegrity(testId) {
       </tbody></table></div></div>
     <p style="font-size:11px;color:var(--text3);margin-top:10px">A browser cannot see mirrored/duplicate screens, cables, remote-control apps (AnyDesk etc.) or virtual machines — use Safe Exam Browser and a lab check for those. Flags are evidence for review, not proof.</p>`;
   _intTimer = setInterval(() => { if (document.querySelector('#adminContent h2')?.textContent.includes('Exam Integrity') && !document.querySelector('#adminContent tr[id^="int_"][style*="table-row"]')) renderAdminIntegrity(); else if (!document.querySelector('#adminContent h2')?.textContent.includes('Exam Integrity')) { clearInterval(_intTimer); _intTimer = null; } }, 30000);
+}
+async function examEndAttempt(attemptId, name){
+  const reason = prompt(`End the test for ${name}?\nTheir answers so far will be submitted within about 20 seconds.\n\nReason (recorded, optional):`, 'Malpractice observed');
+  if (reason === null) return;
+  try { await CGstaff('exam_end', { attemptId, reason }); toast('Test will end for ' + name + ' within ~20 s.', 'success'); renderAdminIntegrity(); }
+  catch(e){ toast(e.message || String(e), 'error'); }
+}
+async function examSimilarity(){
+  if (!_intTest) return;
+  const d = document.createElement('div'); d.className = 'modal-overlay open'; d.id = 'modalSim';
+  d.innerHTML = `<div class="modal" style="max-width:760px"><div class="modal-header"><h3>🧬 Code similarity</h3><div class="modal-close" onclick="document.getElementById('modalSim').remove()">✕</div></div><div class="modal-body" id="simBody"><div class="spinner"></div><p style="text-align:center;color:var(--text3);font-size:12px">Comparing every pair of answers to the same question…</p></div></div>`;
+  document.body.appendChild(d);
+  try {
+    const r = await CGstaff('exam_similarity', { testId: _intTest, minPct: 80 });
+    const pairs = r.pairs || [];
+    document.getElementById('simBody').innerHTML = `
+      <p style="font-size:12.5px;color:var(--text2);margin-bottom:12px">Answers are compared after removing comments, spacing and variable names, so renamed copies still match.
+      ${r.checked} pair(s) checked · <b>${pairs.length}</b> pair(s) at 80% or more. Short answers (under ~25 tokens) are skipped — they look alike naturally.</p>
+      ${pairs.length ? `<div class="tbl-wrap"><table><thead><tr><th>Question</th><th>Student A</th><th>Student B</th><th>Similarity</th></tr></thead><tbody>${pairs.map(p => `
+        <tr><td style="font-size:12px">#${escHtml(String(p.refId))}</td><td>${escHtml(p.a)}<div style="font-size:11px;color:var(--text3)">${escHtml(p.aId)}</div></td><td>${escHtml(p.b)}<div style="font-size:11px;color:var(--text3)">${escHtml(p.bId)}</div></td>
+        <td><span class="badge ${p.pct>=95?'badge-red':'badge-yellow'}">${p.pct}%</span></td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="empty-state"><div class="icon">✅</div><h3>No suspicious pairs</h3><p>No two students wrote near-identical code for the same question.</p></div>'}
+      <p style="font-size:11px;color:var(--text3);margin-top:10px">High similarity is evidence for review, not proof — short or standard solutions can match. Only answers graded after this update are included.</p>`;
+  } catch(e) { document.getElementById('simBody').innerHTML = `<p style="color:var(--red)">${escHtml(e.message || String(e))}</p>`; }
 }
 async function examAllowDevice(attemptId){
   if (!confirm('Allow this student to continue the test on a new computer? Use this only if their first computer stopped working. It will be recorded.')) return;
@@ -10021,7 +10083,7 @@ async function openExamRules(){
   document.getElementById('modalGenericTitle') && (document.getElementById('modalGenericTitle').textContent = 'Exam rules');
   const host = document.getElementById('modalGenericBody') || null;
   const html = `<div style="font-size:13px">
-    <div class="fgroup"><label>Auto-submit after this many strikes (0 = never)</label><input type="number" id="er_maxStrikes" min="0" max="20" value="${+r.maxStrikes||0}"></div>
+    <div class="fgroup"><label>Auto-submit after this many strikes (0 = never — faculty decides with “End test”)</label><input type="number" id="er_maxStrikes" min="0" max="20" value="${+r.maxStrikes||0}"></div>
     <div style="font-size:11px;color:var(--text3);margin:-4px 0 8px">Strikes: tab switch, other window, leaving fullscreen, second monitor. One action within 3 seconds = one strike.</div>
     ${chk('blockExtended','Block a second (extended) monitor','Chrome / Edge only — other browsers are asked to switch. Re-checked every 10 s.')}
     ${chk('askScreens','Ask permission to count screens','Chrome / Edge show a permission prompt. Refusing is recorded.')}
@@ -10964,7 +11026,7 @@ async function runCppTests(code, testCases, onProgress) {
 // ── DSA questions: one problem, the student picks Python, Java or C++ ──────
 // Stored as an output-checked (language 'python') question whose schema starts
 // with "#@dsa"; the rest of the schema may hold {"python":…,"java":…,"cpp":…} starters.
-const DSA_LANGS = { python:{ label:'Python 3', icon:'🐍', mode:'python' }, java:{ label:'Java', icon:'☕', mode:'text/x-java' }, cpp:{ label:'C++', icon:'➕', mode:'text/x-c++src' } };
+const DSA_LANGS = { python:{ label:'Python 3', icon:'🐍', mode:'python', file:'solution.py', rt:'Python 3' }, java:{ label:'Java', icon:'☕', mode:'text/x-java', file:'Main.java', rt:'Java 17' }, cpp:{ label:'C++', icon:'➕', mode:'text/x-c++src', file:'solution.cpp', rt:'C++ (GCC)' } };
 const DSA_DEFAULT = {
   python: '# Read the input with input() and print the answer\n\n',
   java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your solution here\n    }\n}\n',
@@ -10996,6 +11058,8 @@ function _dsaSwitchLang(lang){
   if (!_isCppSec(q)) { try { localStorage.setItem('saarthi_dsa_lang', lang); } catch(e) {} }
   window._saDefaultCode = _dsaStarter(q, lang);
   if (_cmEditor) { _cmEditor.setOption('mode', DSA_LANGS[lang].mode); _cmEditor.setValue(window._dsaCode[lang] || window._saDefaultCode); _cmEditor.focus(); }
+  const ft = document.getElementById('saFileTab'); if (ft) ft.textContent = ((_SA_SUBJ[_qTrack(q)]||{}).icon || '') + ' ' + DSA_LANGS[lang].file;
+  const rl = document.getElementById('saRtLbl'); if (rl) rl.textContent = DSA_LANGS[lang].rt;
   toast(DSA_LANGS[lang].icon + ' ' + DSA_LANGS[lang].label + ' selected', 'success');
 }
 
@@ -13563,9 +13627,10 @@ async function openCodingQuestion(qId) {
   if (isLnx) { try { await _lnxPrepareEditor(); } catch(e) { toast('Could not load the Linux engine: '+e.message, 'error'); } }
   const sm = _SA_SUBJ[_qTrack(q)] || {icon:'📄',label:q.language};
   const tm = isSpk ? (_TRACK_META[_qTrack(q)] || _TRACK_META.pyspark) : null;
-  const diffMeta = q.difficulty==='easy' ? {bg:'linear-gradient(135deg,#22c55e,#a3e635)',fg:'#04250f',ico:'🌱',t:'Easy'}
-                 : q.difficulty==='hard' ? {bg:'rgba(244,63,94,.16)',fg:'#fda4af',ico:'🔥',t:'Hard'}
-                 : {bg:'rgba(245,158,11,.16)',fg:'#fbbf24',ico:'⚔️',t:'Medium'};
+  const _tier = (window.SA_TIER_MAP || {})[q.difficulty || 'medium'] || { ico:'⚔️', sub:'Medium', cls:'med' };
+  const diffMeta = _tier.cls === 'easy' ? {bg:'rgba(6,182,212,.14)',fg:'#0891b2',ico:_tier.ico,t:_tier.sub}
+                 : _tier.cls === 'hard' ? {bg:'rgba(244,63,94,.16)',fg:'#e11d48',ico:_tier.ico,t:_tier.sub}
+                 : {bg:'rgba(245,158,11,.16)',fg:'#b45309',ico:_tier.ico,t:_tier.sub};
   const best = (window._codingSubMap||{})[q.id];
 
   const examplesHTML = isSpk ? visibleTests.map(function(tc,i){ return `
@@ -13633,7 +13698,7 @@ async function openCodingQuestion(qId) {
           ${isSpk && _qTrack(q) === 'casestudy' ? _caseNavHTML(q) : ''}
           <div class="sa-eglabel">Examples</div>
           ${examplesHTML}
-          ${hiddenCount>0?`<div class="sa-hidden-note">🔒 ${hiddenCount} more hidden test case${hiddenCount>1?'s':''} · revealed after Submit</div>`:''}
+          ${hiddenCount>0?`<div class="sa-hidden-note">🔒 ${hiddenCount} more hidden test case${hiddenCount>1?'s':''} · their input, expected and your output are shown after you Submit</div>`:''}
         </div>
         <div id="saPanelSubs" class="sa-pbody" style="display:none">
           ${best?`<div class="sa-eg"><div class="lbl">Your best submission</div>
@@ -13649,10 +13714,10 @@ async function openCodingQuestion(qId) {
       </div>
       <div class="sa-epane">
         <div class="sa-ehead">
-          <span class="sa-filetab">${sm.icon} ${q.language==='python'?'solution.py':q.language==='java'?'Solution.java':isSpk?tm.file:isLnx?'script.sh':isMongo?'query.mongodb.js':isCql?'query.cql':'query.sql'}</span>
+          <span class="sa-filetab" id="saFileTab">${sm.icon} ${_isDsa(q) ? DSA_LANGS[_dsaLang(q)].file : q.language==='python'?'solution.py':q.language==='java'?'Solution.java':isSpk?tm.file:isLnx?'script.sh':isMongo?'query.mongodb.js':isCql?'query.cql':'query.sql'}</span>
           <div class="sa-etool">
             ${_isDsa(q) ? _dsaPickerHTML(q) : ''}<button onclick="if(_cmEditor){_cmEditor.setValue(window._saDefaultCode||'');toast('Code reset','success')}">↻ Reset</button>
-            <span style="font-size:11.5px;color:#9089bd">${q.language==='python'?'Python 3':q.language==='java'?'Java':isSpk?tm.rt:isLnx?'bash 5.2':isMongo?'MongoDB shell':isCql?'CQL (cqlsh)':'SQL'}</span>
+            <span id="saRtLbl" style="font-size:11.5px;color:#9089bd">${_isDsa(q) ? DSA_LANGS[_dsaLang(q)].rt : q.language==='python'?'Python 3':q.language==='java'?'Java':isSpk?tm.rt:isLnx?'bash 5.2':isMongo?'MongoDB shell':isCql?'CQL (cqlsh)':'SQL'}</span>
           </div>
         </div>
         <div class="sa-ewrap"><div id="cmContainer"></div></div>
@@ -13807,6 +13872,56 @@ async function _runCustomCore(q, code, outEl, metaEl, inEl){
   }
 }
 
+function _cgResultsHTML(q, results, opts){
+  opts = opts || {};
+  const passed = results.filter(r => r.passed).length, allPass = passed === results.length;
+  const isSQL = q.language === 'sql';
+  return (
+        `<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+           <span style="font-size:11px;font-weight:700;color:#6272a4;letter-spacing:.1em">TEST RESULTS</span>
+           <span style="margin-left:auto;font-size:12px;font-weight:700;color:${allPass?'#50fa7b':'#ffb86c'}">${passed}/${results.length} passed</span>
+         </div>` +
+        results.map((r, i) => {
+          const caseLabel = `<span>${r.passed?'✅':'❌'}</span><span style="color:#cdd6f4">Case ${i+1}${r.description?' — <span style="font-weight:400;color:#a6adc8">'+escHtml(r.description)+'</span>':''}</span>`;
+          if (q.language === 'mongodb') return _mongoCaseResultHTML(r, caseLabel);
+          if (q.language === 'cassandra') return _cqlCaseResultHTML(r, caseLabel);
+          if (q.language === 'linux') return _lnxCaseResultHTML(r, caseLabel);
+          if (q.language === 'pyspark') return _spkCaseResultHTML(r, caseLabel);
+          if (isSQL) {
+            // SQL: show result table + expected table side by side
+            if (r.error) return `
+              <div style="background:rgba(255,85,85,0.07);border:1px solid rgba(255,85,85,0.25);border-radius:8px;padding:10px 12px;margin-bottom:8px">
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:8px">${caseLabel}</div>
+                <code style="background:rgba(255,85,85,0.1);color:#ff8080;padding:6px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;display:block;word-break:break-all">${escHtml(r.output||'SQL Error')}</code>
+              </div>`;
+            return `
+              <div style="background:${r.passed?'rgba(80,250,123,0.07)':'rgba(255,85,85,0.07)'};border:1px solid ${r.passed?'rgba(80,250,123,0.25)':'rgba(255,85,85,0.25)'};border-radius:8px;padding:10px 12px;margin-bottom:8px">
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:10px">${caseLabel}</div>
+                <div style="font-size:10px;color:#6272a4;font-weight:700;letter-spacing:.08em;margin-bottom:5px">YOUR RESULT <span style="font-weight:400">(${r.actualResult?.rows?.length??0} rows)</span></div>
+                ${r.actualResult ? renderSQLTable(r.actualResult.columns, r.actualResult.rows, null, 6) : '<div style="color:#6272a4;font-size:12px">No result</div>'}
+                ${!r.passed && r.expectedResult ? `
+                  <div style="font-size:10px;color:#50fa7b;font-weight:700;letter-spacing:.08em;margin:10px 0 5px">EXPECTED <span style="font-weight:400">(${r.expectedResult.rows.length} rows)</span></div>
+                  ${renderSQLTable(r.expectedResult.columns, r.expectedResult.rows, null, 6)}` : (!r.passed && r.hidden ? _CG_HIDDEN_NOTE : '')}
+              </div>`;
+          }
+          // Python / Java
+          const errText = r.error ? cleanCodeError(r.output) : String(r.output).slice(0, 600);
+          return `
+          <div style="background:${r.passed?'rgba(80,250,123,0.07)':'rgba(255,85,85,0.07)'};border:1px solid ${r.passed?'rgba(80,250,123,0.25)':'rgba(255,85,85,0.25)'};border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:${r.passed?'0':'8px'}">${caseLabel}</div>
+            ${!r.passed ? `
+            <div style="font-size:11px;margin-bottom:4px">
+              <span style="color:#6272a4">Got: </span>
+              <code style="background:rgba(255,85,85,0.15);color:#ff8080;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;word-break:break-all;white-space:pre-wrap">${escHtml(errText)}</code>
+            </div>
+            ${r.stdin != null && String(r.stdin) !== '' ? `<div style="font-size:11px;margin-bottom:4px"><span style="color:#6272a4">Input: </span><code style="background:rgba(139,233,253,0.1);color:#8be9fd;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-all;display:inline-block;max-height:120px;overflow:auto;vertical-align:top">${escHtml(String(r.stdin).slice(0,1500))}${String(r.stdin).length>1500?'…':''}</code></div>` : ''}
+            ${r.expected === undefined ? _CG_HIDDEN_NOTE : `<div style="font-size:11px">
+              <span style="color:#6272a4">Expected: </span>
+              <code style="background:rgba(80,250,123,0.12);color:#a6e3a1;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;white-space:pre-wrap">${escHtml(String(r.expected))}</code>
+            </div>`}` : ''}
+          </div>`;
+        }).join(''));
+}
 async function runCodingTests() {
   const q = _activeCodeQuestion;
   if (!q) return;
@@ -13866,53 +13981,7 @@ async function runCodingTests() {
     const allPass = passed === results.length;
     if (statusEl) statusEl.innerHTML = `<span style="color:${allPass?'#50fa7b':'#ffb86c'};font-weight:700">${passed}/${results.length} passed</span>`;
 
-    if (resultsEl) {
-      const isSQL = q.language === 'sql';
-      resultsEl.innerHTML =
-        `<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-           <span style="font-size:11px;font-weight:700;color:#6272a4;letter-spacing:.1em">TEST RESULTS</span>
-           <span style="margin-left:auto;font-size:12px;font-weight:700;color:${allPass?'#50fa7b':'#ffb86c'}">${passed}/${results.length} passed</span>
-         </div>` +
-        results.map((r, i) => {
-          const caseLabel = `<span>${r.passed?'✅':'❌'}</span><span style="color:#cdd6f4">Case ${i+1}${r.description?' — <span style="font-weight:400;color:#a6adc8">'+escHtml(r.description)+'</span>':''}</span>`;
-          if (q.language === 'mongodb') return _mongoCaseResultHTML(r, caseLabel);
-          if (q.language === 'cassandra') return _cqlCaseResultHTML(r, caseLabel);
-          if (q.language === 'linux') return _lnxCaseResultHTML(r, caseLabel);
-          if (q.language === 'pyspark') return _spkCaseResultHTML(r, caseLabel);
-          if (isSQL) {
-            // SQL: show result table + expected table side by side
-            if (r.error) return `
-              <div style="background:rgba(255,85,85,0.07);border:1px solid rgba(255,85,85,0.25);border-radius:8px;padding:10px 12px;margin-bottom:8px">
-                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:8px">${caseLabel}</div>
-                <code style="background:rgba(255,85,85,0.1);color:#ff8080;padding:6px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;display:block;word-break:break-all">${escHtml(r.output||'SQL Error')}</code>
-              </div>`;
-            return `
-              <div style="background:${r.passed?'rgba(80,250,123,0.07)':'rgba(255,85,85,0.07)'};border:1px solid ${r.passed?'rgba(80,250,123,0.25)':'rgba(255,85,85,0.25)'};border-radius:8px;padding:10px 12px;margin-bottom:8px">
-                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:10px">${caseLabel}</div>
-                <div style="font-size:10px;color:#6272a4;font-weight:700;letter-spacing:.08em;margin-bottom:5px">YOUR RESULT <span style="font-weight:400">(${r.actualResult?.rows?.length??0} rows)</span></div>
-                ${r.actualResult ? renderSQLTable(r.actualResult.columns, r.actualResult.rows, null, 6) : '<div style="color:#6272a4;font-size:12px">No result</div>'}
-                ${!r.passed && r.expectedResult ? `
-                  <div style="font-size:10px;color:#50fa7b;font-weight:700;letter-spacing:.08em;margin:10px 0 5px">EXPECTED <span style="font-weight:400">(${r.expectedResult.rows.length} rows)</span></div>
-                  ${renderSQLTable(r.expectedResult.columns, r.expectedResult.rows, null, 6)}` : (!r.passed && r.hidden ? _CG_HIDDEN_NOTE : '')}
-              </div>`;
-          }
-          // Python / Java
-          const errText = r.error ? cleanCodeError(r.output) : String(r.output).slice(0, 200);
-          return `
-          <div style="background:${r.passed?'rgba(80,250,123,0.07)':'rgba(255,85,85,0.07)'};border:1px solid ${r.passed?'rgba(80,250,123,0.25)':'rgba(255,85,85,0.25)'};border-radius:8px;padding:10px 12px;margin-bottom:8px">
-            <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:${r.passed?'0':'8px'}">${caseLabel}</div>
-            ${!r.passed ? `
-            <div style="font-size:11px;margin-bottom:4px">
-              <span style="color:#6272a4">Got: </span>
-              <code style="background:rgba(255,85,85,0.15);color:#ff8080;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;word-break:break-all;white-space:pre-wrap">${escHtml(errText)}</code>
-            </div>
-            ${r.hidden || r.expected === undefined ? _CG_HIDDEN_NOTE : `<div style="font-size:11px">
-              <span style="color:#6272a4">Expected: </span>
-              <code style="background:rgba(80,250,123,0.12);color:#a6e3a1;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;white-space:pre-wrap">${escHtml(String(r.expected))}</code>
-            </div>`}` : ''}
-          </div>`;
-        }).join('');
-    }
+    if (resultsEl) resultsEl.innerHTML = _cgResultsHTML(q, results);
   } catch(e) {
     const isTimeout = String(e.message).includes('timed out');
     if (statusEl) statusEl.innerHTML = `<span style="color:#ff5555">${isTimeout?'⏱ Timeout':'❌ Error'}</span>`;
@@ -13933,18 +14002,30 @@ async function submitCodingQuestion() {
   const code = _cmEditor ? _cmEditor.getValue() : '';
   const testCases = _parseTestCases(q.testCases);
 
-  document.getElementById('codingSubmitBtn').disabled = true;
+  const sBtn = document.getElementById('codingSubmitBtn');
+  const sBtnHtml = sBtn ? sBtn.innerHTML : '';
+  if (sBtn) { sBtn.disabled = true; sBtn.innerHTML = '<span class="sa-spin"></span> Submitting…'; }
+  const rp0 = document.getElementById('testResultsPanel');
+  if (rp0) rp0.innerHTML = `<div style="text-align:center;padding:40px 20px">
+      <div style="display:inline-block;width:38px;height:38px;border:3px solid rgba(189,147,249,0.2);border-top-color:#bd93f9;border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:14px"></div>
+      <div style="color:#a6adc8;font-size:14px;font-weight:700">Submitting and grading all ${testCases.length} test cases…</div>
+      <div style="color:#6272a4;font-size:11.5px;margin-top:6px">Please wait — this can take a few seconds for Java and C++.</div></div>`;
+  if (typeof _switchCodingTab === 'function') _switchCodingTab('results');
   const ac = _codingAC || {};
   // Graded and saved by the server — the browser cannot set its own score.
   let passed = 0, score = 0, error = null;
   try {
     const r = await serverGrade('submit', q, code, { questionId: q.id, studentId: currentUser.id,
       ac: { tabSwitches: ac.tabSwitches || 0, pasteAttempts: ac.pasteAttempts || 0, aiFlags: ac.aiFlags || 0, violations: ac.violations || [] } });
-    passed = r.passed; score = r.score;
+    passed = r.passed; score = r.score; var subResults = Array.isArray(r.results) ? r.results : [];
   } catch (e) { error = e; }
-  if (error) { document.getElementById('codingSubmitBtn').disabled = false; toast('Submit error: ' + error.message, 'error'); return; }
+  if (sBtn) { sBtn.disabled = false; sBtn.innerHTML = sBtnHtml; }
+  if (error) {
+    toast('Submit error: ' + error.message, 'error');
+    if (rp0) rp0.innerHTML = `<div style="background:rgba(255,85,85,0.1);border:1px solid rgba(255,85,85,0.3);border-radius:10px;padding:16px;text-align:center;color:#ff8080;font-weight:700">Could not submit: ${escHtml(cleanCodeError(error.message))}</div>`;
+    return;
+  }
   teardownCodingAntiCheat();
-  document.getElementById('codingSubmitBtn').disabled = false;
 
   const flagged = (ac.pasteAttempts||0) + (ac.aiFlags||0) + (ac.tabSwitches||0);
   toast(`✅ Submitted! Score: ${score}/${q.maxScore||10} (${passed}/${testCases.length} tests passed)` + (flagged ? ` · ${flagged} integrity flag(s) logged` : ''), 'success');
@@ -13972,7 +14053,7 @@ async function submitCodingQuestion() {
           <button class="btn btn-outline" onclick="teardownCodingAntiCheat();showPage('studentPage');_saBackFromSolve()">Back to list</button>
         </div>
         <div style="color:#6272a4;font-size:11px;margin-top:8px">${next ? 'Next: '+escHtml(String(next.title)) : `🎉 All ${escHtml(((_SA_SUBJ[_qTrack(q)]||{}).label||q.language).toUpperCase())} questions attempted!`}</div>
-      </div>`;
+      </div>` + (subResults && subResults.length ? `<div style="margin-top:16px">${_cgResultsHTML(q, subResults)}</div>` : '');
   }
   if (typeof _switchCodingTab === 'function') _switchCodingTab('results');
 }
@@ -14476,9 +14557,21 @@ function _renderCodingList() {
 })();
 function _saSetTopic(t){ window._saTopicSel = t; _renderCodingList(); }
 function _saToggleStage(btn){
-  const sec = btn.closest('.sa-stage'); const open = !sec.classList.contains('open');
-  sec.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+  const sec = btn.closest('.sa-stage'), body = sec.querySelector('.sa-stage-b');
+  const open = !sec.classList.contains('open');
+  btn.setAttribute('aria-expanded', open);
   window._saStageOpen = window._saStageOpen || {}; window._saStageOpen[sec.dataset.k] = open;
+  if (body._anim) { body._anim.cancel(); body._anim = null; }
+  if (_saReduced() || !body.animate) { sec.classList.toggle('open', open); return; }
+  if (open) {
+    sec.classList.add('open');
+    const h = body.scrollHeight;
+    body._anim = body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: Math.min(420, 180 + h / 6), easing: 'cubic-bezier(.2,.8,.2,1)' });
+  } else {
+    const h = body.scrollHeight;
+    body._anim = body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: Math.min(320, 150 + h / 8), easing: 'cubic-bezier(.4,0,.6,1)' });
+    body._anim.onfinish = () => { sec.classList.remove('open'); body._anim = null; };
+  }
 }
 
 async function renderStudentCodingTests() {
