@@ -1646,6 +1646,59 @@ html.sp-dark #studentPage .sa-coin{background:rgba(245,196,81,.12)!important;bor
 
 @keyframes saSk{0%{background-position:-400px 0}100%{background-position:400px 0}}
 .sa-sk{border-radius:16px;background:linear-gradient(90deg,var(--saSurf2,#eef0f6) 0%,var(--saBorder,#e3e6ef) 50%,var(--saSurf2,#eef0f6) 100%);background-size:800px 100%;animation:saSk 1.2s linear infinite}
+
+/* ===== Stage rail (2026-12-01): stages on the left, levels on the right; no height animation ===== */
+.sa-arena .sa-legend{visibility:hidden}
+.sa-quest{display:grid;grid-template-columns:264px minmax(0,1fr);gap:18px;align-items:start}
+.sa-rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:22px;background:var(--saSurf);border:1px solid var(--saBorder);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sa-rail-line{position:absolute;left:41px;top:36px;bottom:36px;width:2px;border-radius:2px;background:linear-gradient(var(--saBorder),var(--saBorder));opacity:.9}
+.sa-rs.tier-very-easy,.sa-pane-in.tier-very-easy{--sc:#06b6d4;--sc2:#3b82f6}
+.sa-rs.tier-easy,.sa-pane-in.tier-easy{--sc:#6366f1;--sc2:#8b5cf6}
+.sa-rs.tier-basic,.sa-pane-in.tier-basic{--sc:#8b5cf6;--sc2:#d946ef}
+.sa-rs.tier-intermediate,.sa-pane-in.tier-intermediate{--sc:#f59e0b;--sc2:#f97316}
+.sa-rs.tier-medium,.sa-pane-in.tier-medium{--sc:#f97316;--sc2:#f43f5e}
+.sa-rs.tier-hard,.sa-pane-in.tier-hard{--sc:#e11d48;--sc2:#7c3aed}
+.sa-rs{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:16px;background:transparent;color:var(--saText);font-family:inherit;text-align:left;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.sa-rs:hover{background:color-mix(in srgb,var(--sc) 8%,transparent);transform:translateX(3px)}
+.sa-rs:focus-visible{outline:2px solid var(--sc);outline-offset:2px}
+.sa-rs.on{background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 16%,var(--saSurf)),color-mix(in srgb,var(--sc2) 8%,var(--saSurf)));border-color:color-mix(in srgb,var(--sc) 45%,transparent);box-shadow:0 10px 24px -16px var(--sc)}
+.sa-rs.on::before{content:"";position:absolute;left:-11px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--sc),var(--sc2))}
+.sa-rs.dim{opacity:.45}
+.sa-rs-ring{--p:0;flex-shrink:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sc) calc(var(--p)*1%),color-mix(in srgb,var(--sc) 16%,var(--saSurf)) 0)}
+.sa-rs-ring>span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--saSurf)}
+.sa-rs.on .sa-rs-ring>span{background:linear-gradient(135deg,var(--sc),var(--sc2))}
+.sa-rs-t{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+.sa-rs-t small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saMuted,#6b7280)}
+.sa-rs-t b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-rs-t em{font-style:normal;font-size:11.5px;color:var(--saMuted,#6b7280)}
+.sa-rs.cleared .sa-rs-t em{color:#b45309;font-weight:700}
+.sa-rs-go{font-size:20px;color:var(--saMuted,#9ca3af);transition:transform .16s ease,color .16s}
+.sa-rs.on .sa-rs-go{color:var(--sc);transform:translateX(2px)}
+.sa-pane{min-width:0}
+@keyframes saPaneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes saCardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.sa-pane-in{border-radius:22px;background:var(--saSurf);border:1px solid var(--saBorder);overflow:hidden;animation:saPaneIn .22s cubic-bezier(.2,.8,.2,1) both}
+.sa-pane-in .sa-lv{animation:saCardIn .28s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+.sa-pane-h{position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 16%,var(--saSurf)),color-mix(in srgb,var(--sc2) 6%,var(--saSurf)) 70%);border-bottom:1px solid var(--saBorder)}
+.sa-pane-badge{width:56px;height:56px;flex-shrink:0;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--sc),var(--sc2));box-shadow:0 12px 24px -12px var(--sc),inset 0 1px 0 rgba(255,255,255,.35)}
+.sa-pane-t{display:flex;flex-direction:column;min-width:140px;flex:1}
+.sa-pane-t small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--saMuted,#6b7280)}
+.sa-pane-t b{font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa-pane-p{display:flex;flex-direction:column;gap:6px;min-width:180px;font-size:12.5px;font-weight:600;color:var(--saMuted,#6b7280)}
+.sa-pane-p .sa-stage-bar{display:block;width:100%;height:8px;border-radius:8px;background:color-mix(in srgb,var(--sc) 14%,var(--saSurf));overflow:hidden}
+.sa-pane-p .sa-fill{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--sc),var(--sc2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sa-pane-xp{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sc),var(--sc2))}
+.sa-pane-in .sa-empty{margin:18px}
+html.sp-dark .sa-rs-ring>span{background:var(--saSurf)}
+@media(max-width:900px){
+  .sa-quest{grid-template-columns:1fr}
+  .sa-rail{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px}
+  .sa-rail-line{display:none}
+  .sa-rs{flex:0 0 auto;width:auto;scroll-snap-align:start}.sa-rs:hover{transform:none}
+  .sa-rs.on::before{left:14px;right:14px;top:auto;bottom:-9px;width:auto;height:4px;border-radius:4px 4px 0 0}
+  .sa-rs-go{display:none}
+}
+@media(prefers-reduced-motion:reduce){.sa-pane-in,.sa-pane-in .sa-lv{animation:none}.sa-rs{transition:none}}
 /* ===== SOLVE PAGE ===== */
 .sa-solve{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--saBg);color:var(--saText);font-family:'Inter',system-ui,sans-serif}
 .sa-solve::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 0%,rgba(59,130,246,.12),transparent 60%),radial-gradient(35% 30% at 95% 0%,rgba(139,92,246,.12),transparent 60%)}
@@ -14537,36 +14590,57 @@ function _renderCodingList() {
   const rows = list.filter(q => tp === 'all' || _saTopic(q) === tp)
                    .filter(q => st === 'all' || (st === 'done' ? !!smap[q.id] : !smap[q.id]));
   const filtering = !!term || st !== 'all';
-  window._saStageOpen = window._saStageOpen || {};
-  window._saFirstOpenDone = false; window._saStageItems = {};
-  let html = '', si = 0, n = 0;
+  window._saStageSel = window._saStageSel || {};
+  window._saStageItems = {};
+  const stages = [];
   window.SA_TIERS.forEach(t => {
     const pool = trackAll.filter(q => (q.difficulty||'medium') === t.key && (tp === 'all' || _saTopic(q) === tp));
+    if (!pool.length) return;
     const items = rows.filter(q => (q.difficulty||'medium') === t.key);
-    if (!items.length) return;
-    si++;
-    const sv = pool.filter(q => smap[q.id]).length, pp = pool.length ? Math.round(sv/pool.length*100) : 0;
-    const xpLeft = pool.filter(q => !smap[q.id]).reduce((a,q)=>a+(q.maxScore||10),0);
-    const key = subj + '|' + t.key;
-    const firstTodo = !window._saFirstOpenDone && !(sv === pool.length);
-    if (firstTodo) window._saFirstOpenDone = true;
-    const open = filtering || (window._saStageOpen[key] !== undefined ? window._saStageOpen[key] : firstTodo);
-    window._saStageItems = window._saStageItems || {}; window._saStageItems[key] = { items, tp, t };
-    const cleared = sv === pool.length;
     items.sort((a,b) => trackAll.indexOf(a) - trackAll.indexOf(b));
-    html += `<section class="sa-stage ${t.cls} tier-${t.key} ${open?'open':''} ${cleared?'cleared':''}" style="--d:${si*60}ms" data-k="${escHtml(key)}">
-      <button type="button" class="sa-stage-h" onclick="_saToggleStage(this)" aria-expanded="${open}">
-        <span class="sa-stage-badge"><span>${t.ico}</span></span>
-        <span class="sa-stage-t"><small>STAGE ${si} · ${t.sub.toUpperCase()}</small><b>${t.name}</b></span>
-        <span class="sa-stage-p"><span class="sa-stage-c">${cleared ? '🏆 Stage cleared' : `${sv} / ${pool.length} cleared`}</span><span class="sa-stage-bar"><i class="sa-fill" data-w="${pp}"></i></span></span>
-        <span class="sa-stage-xp">${cleared ? '✓' : `⚡ ${xpLeft} XP`}</span>
-        <span class="sa-stage-chev">›</span>
-      </button>
-      <div class="sa-stage-b"><div class="sa-stage-in"><div class="sa-lvlgrid">${open ? _saStageCards(key) : ''}</div></div></div></section>`;
+    const sv = pool.filter(q => smap[q.id]).length;
+    const key = subj + '|' + t.key;
+    window._saStageItems[key] = { items, tp, t };
+    stages.push({ key, t, pool, items, sv, pp: Math.round(sv/pool.length*100), cleared: sv === pool.length,
+      xpLeft: pool.filter(q => !smap[q.id]).reduce((a,q)=>a+(q.maxScore||10),0) });
   });
-  if (!html) html = `<div class="sa-empty">No ${escHtml(m0.label)} challenges ${filtering || tp!=='all' ? 'match these filters' : 'yet'}.</div>`;
-  el.innerHTML = `<div class="sa-stages">${html}</div>`;
+  if (!stages.length) { el.innerHTML = `<div class="sa-empty">No ${escHtml(m0.label)} challenges ${filtering || tp!=='all' ? 'match these filters' : 'yet'}.</div>`; return; }
+  // which stage is showing: the one picked before, else the first unfinished one
+  let sel = stages.find(x => x.key === window._saStageSel[subj]);
+  if (!sel || (filtering && !sel.items.length)) sel = (filtering ? stages.find(x => x.items.length) : null) || stages.find(x => !x.cleared) || stages[0];
+  window._saStageSel[subj] = sel.key;
+  window._saStageList = stages;
+  const rail = stages.map((x, i) => {
+    const locked = false;
+    return `<button type="button" class="sa-rs tier-${x.t.key} ${x.key===sel.key?'on':''} ${x.cleared?'cleared':''} ${filtering && !x.items.length?'dim':''}" data-k="${escHtml(x.key)}" onclick="_saPickStage(this.dataset.k)" aria-pressed="${x.key===sel.key}">
+      <span class="sa-rs-ring" style="--p:${x.pp}"><span>${x.cleared ? '🏆' : x.t.ico}</span></span>
+      <span class="sa-rs-t"><small>Stage ${i+1}${filtering ? ` · ${x.items.length} match` : ''}</small><b>${x.t.name}</b><em>${x.sv}/${x.pool.length} cleared</em></span>
+      ${locked ? '' : `<span class="sa-rs-go">›</span>`}
+    </button>`; }).join('');
+  el.innerHTML = `<div class="sa-quest"><nav class="sa-rail" aria-label="Stages"><div class="sa-rail-line"></div>${rail}</nav><div class="sa-pane" id="saPane">${_saPaneHTML(sel, stages.indexOf(sel))}</div></div>`;
   _saAnimate(el);
+}
+function _saPaneHTML(x, i){
+  const t = x.t;
+  return `<div class="sa-pane-in tier-${t.key}">
+    <div class="sa-pane-h">
+      <span class="sa-pane-badge">${t.ico}</span>
+      <span class="sa-pane-t"><small>STAGE ${i+1} · ${escHtml(t.sub).toUpperCase()}</small><b>${t.name}</b></span>
+      <span class="sa-pane-p"><span>${x.cleared ? '🏆 Stage cleared' : `${x.sv} / ${x.pool.length} cleared`}</span><span class="sa-stage-bar"><i class="sa-fill" data-w="${x.pp}"></i></span></span>
+      <span class="sa-pane-xp">${x.cleared ? '✓ Done' : `⚡ ${x.xpLeft} XP left`}</span>
+    </div>
+    ${x.items.length ? `<div class="sa-lvlgrid">${_saStageCards(x.key)}</div>` : `<div class="sa-empty">Nothing here matches your search or filter.</div>`}
+  </div>`;
+}
+function _saPickStage(key){
+  const subj = window._codingSubject;
+  const x = (window._saStageList || []).find(s => s.key === key), pane = document.getElementById('saPane');
+  if (!x || !pane) return;
+  window._saStageSel = window._saStageSel || {}; window._saStageSel[subj] = key;
+  document.querySelectorAll('.sa-rail .sa-rs').forEach(b => { const on = b.dataset.k === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  pane.innerHTML = _saPaneHTML(x, window._saStageList.indexOf(x));
+  _saAnimate(pane);
+  if (window.innerWidth < 900) { const r = pane.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * .6) pane.scrollIntoView({ behavior: _saReduced() ? 'auto' : 'smooth', block: 'start' }); }
 }
 (function _saPointerFx(){
   if (window._saFxOn) return; window._saFxOn = true;
