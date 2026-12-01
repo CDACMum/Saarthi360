@@ -8313,9 +8313,14 @@ async function renderAdminTests() {
             <td style="text-align:center">${subCount(t.id)}</td>
             <td><span class="badge ${t.status==='published'?'badge-green':t.status==='closed'?'badge-red':'badge-yellow'}">${t.status}</span></td>
             <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-sm" onclick="_intTest='${t.id}';adminNav('integrity')" title="Live view of who is writing, flags, and close for a student">🛡️ Monitor</button>
               <button class="btn btn-outline btn-sm" onclick="renderTestResults('${t.id}')">📊 Results</button>
               <button class="btn btn-outline btn-sm" onclick="openTestBuilder('${t.id}')">✏️</button>
-              <button class="btn btn-outline btn-sm" onclick="toggleTestStatus('${t.id}','${t.status}')">${t.status==='published'?'⏸ Unpublish':'▶ Publish'}</button>
+              ${t.status==='published'
+                ? `<button class="btn btn-sm" style="background:#e5484d;color:#fff;border:0" onclick="examCloseAll('${t.id}',true)" title="Submit everyone still writing and stop new starts">⏹ Close exam</button>`
+                : t.status==='closed'
+                  ? `<button class="btn btn-sm" style="background:#16a34a;color:#fff;border:0" onclick="examReopen('${t.id}',true)">▶ Reopen</button>`
+                  : `<button class="btn btn-outline btn-sm" onclick="toggleTestStatus('${t.id}','${t.status}')">▶ Publish</button>`}
               <button class="btn btn-danger btn-sm" onclick="deleteTest('${t.id}')">🗑</button>
             </div></td>
           </tr>`;
@@ -9128,12 +9133,15 @@ async function renderStudentTests() {
   const el = document.getElementById('studentContent');
   el.innerHTML = '<div class="spinner"></div>';
   let tests = [], attempts = [];
-  try { const { data } = await SB.from('tests').select('*').eq('status','published'); tests = data || []; } catch(e) {}
+  try { const { data } = await SB.from('tests').select('*').in('status',['published','closed']); tests = data || []; } catch(e) {}
+  const closedMap = await _exClosedMap();
   // Marks come from the server and only for tests whose results were released.
   try { const r = await CG('my_results', { token: currentUser.token || '', studentId: currentUser.id }); attempts = r.attempts || []; }
   catch(e) { try { const { data } = await SB.from('test_attempts').select('id,testId,status,submittedAt').eq('studentId', currentUser.id); attempts = data || []; } catch(_) {} }
-  const mine = tests.filter(t => _pj(t.assignedTo, []).map(String).includes(String(currentUser.id)));
   const attemptOf = id => attempts.find(a => a.testId === id);
+  // a closed exam stays listed only for students who took it (to see their result)
+  const mine = tests.filter(t => _pj(t.assignedTo, []).map(String).includes(String(currentUser.id)) && (t.status === 'published' || attemptOf(t.id)));
+  const closedForMe = t => t.status === 'closed' || !!(closedMap[t.id] && closedMap[t.id][String(currentUser.id)]);
 
   el.innerHTML = `
     <div class="section-header"><div><h2>📄 My Tests</h2><p>Assigned placement tests — one attempt each</p></div></div>
@@ -9150,7 +9158,9 @@ async function renderStudentTests() {
           ${done ? _studentTestResultHTML(at) : ''}
           ${done
             ? `<button class="btn btn-outline" style="width:100%" disabled>✅ Completed</button>`
-            : `<button class="btn btn-accent" style="width:100%" onclick="startExam('${t.id}')">▶ Start Test</button>`}
+            : closedForMe(t)
+              ? `<button class="btn btn-outline" style="width:100%" disabled title="Your coordinator closed this exam">⛔ Exam closed</button>`
+              : `<button class="btn btn-accent" style="width:100%" onclick="startExam('${t.id}')">▶ Start Test</button>`}
         </div>`;
       }).join('')}
     </div>`}`;
@@ -9187,6 +9197,8 @@ async function startExam(testId) {
   let test = null;
   try { const { data } = await SB.from('tests').select('*').eq('id', testId).single(); test = data; } catch(e) {}
   if (!test) { toast('Test not available', 'error'); return; }
+  { const cm = await _exClosedMap();
+    if (test.status !== 'published' || (cm[test.id] && cm[test.id][String(currentUser.id)])) { toast('This exam has been closed by your coordinator.', 'error'); renderStudentTests(); return; } }
 
   // Shuffle question order per student (anti-cheating — everyone gets a different order)
   const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
@@ -9509,6 +9521,8 @@ function setupExamAntiCheat() {
     if ((gapW > 200 || gapH > 260) && Date.now() - lastDev > 60000) { lastDev = Date.now(); examLogViolation('devtools-suspected', gapW + 'x' + gapH); }
   }, 10000);
   _exSync.beat = setInterval(_exHeartbeat, 20000);
+  if (_exPauseIv) clearInterval(_exPauseIv);
+  _exPauseIv = setInterval(_exCheckPause, 5000); _exCheckPause();
   _exScr();
   _exWatermark(_exRules.watermark !== false);
 }
@@ -9539,6 +9553,8 @@ function teardownExamAntiCheat() {
   if(_exKeyUp) document.removeEventListener('keyup',_exKeyUp,true);
   if(_exTick) clearInterval(_exTick);
   if(_exSync.beat) clearInterval(_exSync.beat);
+  if(_exPauseIv) { clearInterval(_exPauseIv); _exPauseIv = null; }
+  const po=document.getElementById('exPauseOverlay'); if(po) po.remove();
   if(_exSync.timer) clearTimeout(_exSync.timer);
   _exScr=_exBlur=_exMouseOut=_exMouseIn=_exKeyUp=_exTick=null; _exSync.beat=_exSync.timer=null;
   _exWatermark(false);
@@ -9548,9 +9564,11 @@ function teardownExamAntiCheat() {
 }
 
 function _examTimerHTML(id){ return `<span id="${id}" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent2)">--:--</span>`; }
-function _startRoundTimer(endAt, displayId, onExpire) {
+function _startRoundTimer(endAt, displayId, onExpire, round) {
   const tick = () => {
-    const left = Math.max(0, Math.round((endAt - Date.now())/1000));
+    if (_exPausedAt) { const elx = document.getElementById(displayId); if (elx) elx.textContent = '⏸ paused'; return; }
+    const e = (round && examState && examState[round] && examState[round].endAt) || endAt;
+    const left = Math.max(0, Math.round((e - Date.now())/1000));
     const elx = document.getElementById(displayId);
     if (elx) { const m=Math.floor(left/60), s=left%60; elx.textContent = `${m}:${String(s).padStart(2,'0')}`; if(left<=30) elx.style.color='var(--red)'; }
     if (left <= 0) { onExpire(); return; }
@@ -9565,7 +9583,7 @@ function _examStartMcq() {
   examState.mcq.endAt = examState.mcq.endAt || (Date.now() + (examState.test.mcqDuration||30)*60000);
   _examSave();
   _examRenderMcqQ();
-  examState.mcq.timer = _startRoundTimer(examState.mcq.endAt, 'examMcqTimer', () => { clearInterval(examState.mcq.timer); toast('⏱ MCQ time up — submitting','error'); _examSubmitMcq(true); });
+  examState.mcq.timer = _startRoundTimer(examState.mcq.endAt, 'examMcqTimer', () => { clearInterval(examState.mcq.timer); toast('⏱ MCQ time up — submitting','error'); _examSubmitMcq(true); }, 'mcq');
 }
 // Renders the exam's MCQ round using the exact same q-card / opt-item
 // markup and classes as the Sets practice-set runner (renderTestQuestion),
@@ -9672,6 +9690,40 @@ function _exConfirm(msg, okText){
 }
 // Ignore focus/fullscreen events caused by the test itself (round change, dialogs, editor loading).
 let _exGraceUntil = 0;
+// Faculty pause: config 'exam_paused' = {attemptId:{at,by}}. The student's timer stops and the screen is blocked; the time is given back on resume.
+let _exPausedAt = 0, _exPauseIv = null;
+async function _exCheckPause(){
+  if (!examState || !examState.attemptId || _examFinishing) return;
+  let m = {};
+  try { const { data } = await SB.from('config').select('value').eq('key','exam_paused').maybeSingle(); m = data && data.value ? JSON.parse(data.value) : {}; } catch(e) { return; }
+  const lk = 'vns_pause_' + examState.attemptId;
+  if (!_exPausedAt) { const saved = +localStorage.getItem(lk) || 0; if (saved && m[examState.attemptId]) _exPausedAt = saved; }
+  if (m[examState.attemptId]) {
+    if (!_exPausedAt) { _exPausedAt = Date.now(); try { localStorage.setItem(lk, String(_exPausedAt)); } catch(e) {} }
+    _exGraceUntil = Infinity;
+    _exPauseOverlay(true);
+  } else if (_exPausedAt) {
+    const shift = Date.now() - _exPausedAt;
+    if (examState.mcq && examState.mcq.endAt && !examState.mcqSubmittedAt) examState.mcq.endAt += shift;
+    if (examState.coding && examState.coding.endAt) examState.coding.endAt += shift;
+    _exPausedAt = 0; try { localStorage.removeItem(lk); } catch(e) {}
+    try { _examSave(); } catch(e) {}
+    _exGraceUntil = Date.now() + 8000;
+    _exPauseOverlay(false);
+  }
+}
+function _exPauseOverlay(paused){
+  let o = document.getElementById('exPauseOverlay');
+  if (!o) { o = document.createElement('div'); o.id = 'exPauseOverlay';
+    o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(5,8,16,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff';
+    document.body.appendChild(o); }
+  o.innerHTML = paused
+    ? `<div style="font-size:60px;margin-bottom:12px">⏸</div><h2 style="margin-bottom:8px">Test paused by your invigilator</h2>
+       <p style="color:#a0a8c8;max-width:480px">Please wait at your seat. Your answers are saved and <b>your timer is stopped</b> — you will get this time back.</p>`
+    : `<div style="font-size:60px;margin-bottom:12px">▶️</div><h2 style="margin-bottom:8px">You can continue</h2>
+       <p style="color:#a0a8c8;max-width:480px;margin-bottom:20px">Your invigilator resumed the test. Your timer starts again from where it stopped.</p>
+       <button class="btn btn-accent" style="padding:12px 24px" onclick="_exGrace(4000);try{requestTestFullscreen()}catch(e){};document.getElementById('exPauseOverlay')?.remove()">▶ Continue test</button>`;
+}
 function _exGrace(ms){ _exGraceUntil = Math.max(_exGraceUntil, Date.now() + (ms || 2500)); }
 function examConfirmFinishMcq(){ const m=examState.mcq; const un=m.submitted.filter(x=>!x).length; _exConfirm(`Finish the MCQ round?${un?` ${un} question(s) not submitted yet — your selected answers still count.`:''}`, 'Finish MCQ round').then(ok => { if (ok) _examSubmitMcq(false); }); }
 function _examSubmitMcq(auto) {
@@ -9706,7 +9758,7 @@ async function _examStartCoding() {
   _examRenderCodeQ();
   _exGrace(3000);
   if (!document.fullscreenElement) { try { requestTestFullscreen(); } catch(e) {} }
-  examState.coding.timer = _startRoundTimer(examState.coding.endAt, 'examCodeTimer', () => { clearInterval(examState.coding.timer); toast('⏱ Coding time up — submitting','error'); _examSubmitAll(); });
+  examState.coding.timer = _startRoundTimer(examState.coding.endAt, 'examCodeTimer', () => { clearInterval(examState.coding.timer); toast('⏱ Coding time up — submitting','error'); _examSubmitAll(); }, 'coding');
 }
 function _examSaveCurrentCode(){ if(_examCm) examState.coding.answers[examState.coding.index] = _examCm.getValue(); _examSave(); }
 // Pre-warms the server grader for a language so the first Run/Submit is fast.
@@ -10071,6 +10123,9 @@ async function renderAdminIntegrity(testId) {
   if (testId !== undefined) _intTest = testId;
   let tests = [];
   try { const { data } = await ADB('tests').select('id,name,assignedTo,createdAt,status').order('createdAt', { ascending:false }); tests = data || []; } catch(e) {}
+  if (!cache.students) { try { await loadStudentsCache(); } catch(e) {} }
+  const closedMap = await _exClosedMap();
+  let pausedMap = {}; try { const { data } = await SB.from('config').select('value').eq('key','exam_paused').maybeSingle(); pausedMap = data && data.value ? JSON.parse(data.value) : {}; } catch(e) {}
   if (currentUser?.role === 'coordinator') {
     if (!cache.students) await loadStudentsCache();
     const mine = new Set((cache.students||[]).map(x => String(x.id)));
@@ -10080,17 +10135,38 @@ async function renderAdminIntegrity(testId) {
   let attempts = [];
   if (_intTest) { try { const { data } = await ADB('test_attempts').select('id,studentId,studentName,status,violations,startedAt,submittedAt').eq('testId', _intTest); attempts = coordRows('student', data || []); } catch(e) {} }
   const rows = attempts.map(a => ({ a, s: _intSummary(a) })).sort((x,y) => y.s.score - x.s.score);
+  window._intAttempts = attempts; window._intTests = tests;
+  const curT = tests.find(x => String(x.id) === String(_intTest));
+  const closedFor = (curT && closedMap[curT.id]) || {};
+  const stName = id => { const st = (cache.students || []).find(x => String(x.id) === String(id)); return st ? st.name : id; };
+  const started = new Set(attempts.map(a => String(a.studentId)));
+  const myIds = new Set((cache.students || []).map(x => String(x.id)));
+  const waiting = curT ? _pj(curT.assignedTo, []).map(String).filter(id => !started.has(id) && (currentUser?.role !== 'coordinator' || myIds.has(id))) : [];
+  const jsq = v => escHtml(String(v||'')).replace(/'/g, "\\'");
+  const stAction = (sid, name, a) => {
+    if (!curT) return '';
+    if (closedFor[sid] && (!a || a.status !== 'submitted')) return `<button class="btn btn-sm" style="background:#16a34a;color:#fff;border:0" onclick="event.stopPropagation();examReopenStudent('${jsq(curT.id)}','${jsq(sid)}','${jsq(name)}')" title="Let this student take the exam again">▶ Reopen</button>`;
+    if (a && a.status === 'submitted') return closedFor[sid] ? '<span class="badge badge-red">Closed by staff</span>' : '';
+    const pz = a ? (pausedMap[a.id]
+      ? `<button class="btn btn-sm" style="background:#16a34a;color:#fff;border:0;margin-right:6px" onclick="event.stopPropagation();examPauseStudent('${jsq(a.id)}','${jsq(name)}',false)" title="Let the student continue — their timer starts again">▶ Resume</button>`
+      : `<button class="btn btn-sm" style="background:#f59e0b;color:#fff;border:0;margin-right:6px" onclick="event.stopPropagation();examPauseStudent('${jsq(a.id)}','${jsq(name)}',true)" title="Freeze this student's screen and timer">⏸ Pause</button>`) : '';
+    return pz + `<button class="btn btn-sm" style="background:#e5484d;color:#fff;border:0" onclick="event.stopPropagation();examCloseStudent('${jsq(curT.id)}','${jsq(sid)}','${jsq(name)}','${a ? jsq(a.id) : ''}')" title="${a ? 'Submit this student now with their answers so far' : 'Stop this student from starting the exam'}">⏹ Close for student</button>`;
+  };
   const cnt = k => rows.filter(r => r.s.risk === k).length;
   const badge = r => r === 'red' ? '<span class="badge badge-red">🔴 High</span>' : r === 'amber' ? '<span class="badge badge-yellow">🟠 Check</span>' : '<span class="badge badge-green">🟢 Clean</span>';
   const n = (c,k) => c[k] ? `<b>${c[k]}</b>` : '<span style="color:var(--text3)">0</span>';
   const isAdmin = currentUser?.role !== 'coordinator';
   el.innerHTML = `
     <div class="section-header">
-      <div><h2>🛡️ Exam Integrity</h2><p>What each student did during a test — the system flags, the coordinator decides.</p></div>
+      <div><button class="btn btn-outline btn-sm" style="margin-bottom:8px" onclick="adminNav('tests')">← Tests</button><h2>🛡️ Exam Integrity</h2><p>Live view of every assigned student — flags, status, and close the exam for one student or everyone.</p></div>
       <div class="hd-right">
         <select onchange="renderAdminIntegrity(this.value)" style="min-width:260px">${tests.map(t => `<option value="${escHtml(t.id)}" ${t.id===_intTest?'selected':''}>${escHtml(t.name)}</option>`).join('') || '<option>No tests</option>'}</select>
         <button class="btn btn-outline btn-sm" onclick="renderAdminIntegrity()">🔄 Refresh</button>
         <button class="btn btn-outline btn-sm" onclick="examSimilarity()" title="Compare the code students wrote for the same question in this test">🧬 Code similarity</button>
+        ${(() => { const t = tests.find(x => String(x.id) === String(_intTest)); if (!t) return '';
+          return t.status === 'closed'
+            ? `<button class="btn btn-sm" style="background:#16a34a;color:#fff;border:0" onclick="examReopen()" title="Students can see and start this test again">▶ Reopen exam</button>`
+            : `<button class="btn btn-sm" style="background:#e5484d;color:#fff;border:0" onclick="examCloseAll()" title="Submit every student who is still writing and stop new starts">⏹ Close exam</button>`; })()}
         ${isAdmin ? '<button class="btn btn-outline btn-sm" onclick="openExamRules()">⚙️ Exam rules</button>' : ''}
       </div>
     </div>
@@ -10113,16 +10189,20 @@ async function renderAdminIntegrity(testId) {
           <td>${s.c['mouse-out'] ? `<b>${s.c['mouse-out']}</b> <span style="font-size:11px;color:var(--text3)">(${s.mouseSec}s)</span>` : '<span style="color:var(--text3)">0</span>'}</td>
           <td>${other || '<span style="color:var(--text3)">0</span>'}</td>
           <td style="font-size:11px">${s.devices.length} · ${escHtml(s.ips.join(', ') || '—')}</td>
-          <td><span class="badge ${a.status==='submitted'?'badge-green':'badge-yellow'}">${escHtml(a.status||'')}</span></td>
+          <td><span class="badge ${a.status==='submitted'?'badge-green':pausedMap[a.id]?'badge-red':'badge-yellow'}">${a.status!=='submitted' && pausedMap[a.id] ? '⏸ paused' : escHtml(a.status||'')}</span></td>
           <td style="white-space:nowrap">${s.needsDevice ? `<button class="btn btn-accent btn-sm" onclick="event.stopPropagation();examAllowDevice('${escHtml(a.id)}')" title="The student's first computer failed? Let them continue on the new one.">Allow new device</button>` : ''}
-            ${a.status !== 'submitted' ? (s.c['faculty-end'] ? '<span class="badge badge-red">Ending…</span>' : `<button class="btn btn-sm" style="background:#e5484d;color:#fff;border:0" onclick="event.stopPropagation();examEndAttempt('${escHtml(a.id)}','${escHtml(String(a.studentName||a.studentId).replace(/'/g,''))}')" title="Stop this student's test now — their answers are submitted as they are">⏹ End test</button>`) : ''}</td>
+            ${a.status !== 'submitted' && s.c['faculty-end'] ? '<span class="badge badge-red">Ending…</span>' : stAction(String(a.studentId), a.studentName || stName(a.studentId), a)}</td>
         </tr>
         <tr id="${tid}" style="display:none;background:rgba(255,255,255,0.02)"><td colspan="11" style="padding:10px 18px;font-size:12px;line-height:1.8">
           ${s.all.length ? s.all.map(x => `<div><span style="font-family:'JetBrains Mono',monospace;color:var(--text3)">${x.at ? new Date(x.at).toLocaleTimeString('en-IN') : ''}</span>
             ${_INT_RED.has(x.kind) ? '🔴' : (_NON_FLAG.has(x.kind) ? '💻' : '⚠️')} <b>${escHtml(VIOLATION_LABELS[x.kind] || x.kind)}</b>
             ${x.detail ? '<span style="color:var(--text2)"> — ' + escHtml(String(x.detail)) + '</span>' : ''} ${x.round ? '<span style="color:var(--text3)">(' + escHtml(x.round) + ')</span>' : ''}</div>`).join('') : 'No events.'}
         </td></tr>`;
-      }).join('') || `<tr><td colspan="11"><div class="empty-state"><div class="icon">🛡️</div><h3>No attempts yet</h3><p>Students appear here as soon as they start the test — the page refreshes every 30 seconds.</p></div></td></tr>`}
+      }).join('')}${waiting.map(sid => { const nm = stName(sid); return `<tr style="opacity:${closedFor[sid] ? .75 : 1}">
+          <td><div style="font-weight:600">${escHtml(nm)}</div><div style="font-size:11px;color:var(--text3)">${escHtml(sid)}</div></td>
+          <td colspan="8" style="color:var(--text3);font-size:12px">${closedFor[sid] ? `⛔ Closed for this student${closedFor[sid].reason ? ' — ' + escHtml(closedFor[sid].reason) : ''}` : 'Not started yet'}</td>
+          <td><span class="badge ${closedFor[sid] ? 'badge-red' : 'badge-gray'}">${closedFor[sid] ? 'closed' : 'not started'}</span></td>
+          <td style="white-space:nowrap">${stAction(sid, nm, null)}</td></tr>`; }).join('')}${rows.length || waiting.length ? '' : `<tr><td colspan="11"><div class="empty-state"><div class="icon">🛡️</div><h3>No attempts yet</h3><p>Students appear here as soon as they start the test — the page refreshes every 30 seconds.</p></div></td></tr>`}
       </tbody></table></div></div>
     <p style="font-size:11px;color:var(--text3);margin-top:10px">A browser cannot see mirrored/duplicate screens, cables, remote-control apps (AnyDesk etc.) or virtual machines — use Safe Exam Browser and a lab check for those. Flags are evidence for review, not proof.</p>`;
   _intTimer = setInterval(() => { if (document.querySelector('#adminContent h2')?.textContent.includes('Exam Integrity') && !document.querySelector('#adminContent tr[id^="int_"][style*="table-row"]')) renderAdminIntegrity(); else if (!document.querySelector('#adminContent h2')?.textContent.includes('Exam Integrity')) { clearInterval(_intTimer); _intTimer = null; } }, 30000);
@@ -10132,6 +10212,79 @@ async function examEndAttempt(attemptId, name){
   if (reason === null) return;
   try { await CGstaff('exam_end', { attemptId, reason }); toast('Test will end for ' + name + ' within ~20 s.', 'success'); renderAdminIntegrity(); }
   catch(e){ toast(e.message || String(e), 'error'); }
+}
+// Students the coordinator closed the exam for (config key 'exam_closed_students' = {testId:{studentId:{by,at,reason}}}).
+async function _exClosedMap(){
+  try { const { data } = await SB.from('config').select('value').eq('key','exam_closed_students').maybeSingle(); return data && data.value ? JSON.parse(data.value) : {}; } catch(e) { return {}; }
+}
+async function _exSetClosed(testId, studentId, on, reason){
+  const m = await _exClosedMap();
+  m[testId] = m[testId] || {};
+  if (on) m[testId][studentId] = { by: currentUser?.name || currentUser?.role || '', at: new Date().toISOString(), reason: reason || '' };
+  else delete m[testId][studentId];
+  if (!Object.keys(m[testId]).length) delete m[testId];
+  const { error } = await ADB('config').update({ value: JSON.stringify(m) }).eq('key','exam_closed_students');
+  if (error) throw new Error(error.message);
+}
+// Close the exam for ONE student: if writing, they are submitted now; if not started, they cannot start.
+async function examCloseStudent(testId, studentId, name, attemptId){
+  const reason = prompt(`Close this exam for ${name}?\n\n${attemptId ? '• Their answers so far are submitted within ~20 s.' : '• They will not be able to start it.'}\n• You can reopen it for them later${attemptId ? ' (only if they had not been submitted)' : ''}.\n\nReason (recorded, optional):`, 'Closed by coordinator');
+  if (reason === null) return;
+  try {
+    await _exSetClosed(testId, studentId, true, reason);
+    if (attemptId) {
+      try { const { data } = await SB.from('config').select('value').eq('key','exam_paused').maybeSingle(); const m = data && data.value ? JSON.parse(data.value) : {};
+        if (m[attemptId]) { delete m[attemptId]; await ADB('config').update({ value: JSON.stringify(m) }).eq('key','exam_paused'); } } catch(e) {}
+      await CGstaff('exam_end', { attemptId, reason });
+    }
+    toast(`Exam closed for ${name}.`, 'success');
+  } catch(e) { toast(e.message || String(e), 'error'); }
+  renderAdminIntegrity();
+}
+async function examPauseStudent(attemptId, name, on){
+  if (on && !confirm(`Pause the test for ${name}?\nTheir screen is blocked and their timer stops within ~5 seconds. They get the time back when you resume.`)) return;
+  try {
+    const { data } = await SB.from('config').select('value').eq('key','exam_paused').maybeSingle();
+    const m = data && data.value ? JSON.parse(data.value) : {};
+    if (on) m[attemptId] = { at: new Date().toISOString(), by: currentUser?.name || currentUser?.role || '' }; else delete m[attemptId];
+    const { error } = await ADB('config').update({ value: JSON.stringify(m) }).eq('key','exam_paused');
+    if (error) throw new Error(error.message);
+    toast(on ? `⏸ ${name} paused.` : `▶ ${name} resumed.`, 'success');
+  } catch(e) { toast(e.message || String(e), 'error'); }
+  renderAdminIntegrity();
+}
+async function examReopenStudent(testId, studentId, name){
+  if (!confirm(`Reopen this exam for ${name}? They can start it again (if they have not submitted).`)) return;
+  try { await _exSetClosed(testId, studentId, false); toast(`Exam reopened for ${name}.`, 'success'); }
+  catch(e) { toast(e.message || String(e), 'error'); }
+  renderAdminIntegrity();
+}
+// Close the whole exam: every student still writing is submitted (answers as they are), and nobody new can start.
+async function examCloseAll(testId, fromTests){
+  testId = testId || _intTest;
+  let t = (window._intTests || []).find(x => String(x.id) === String(testId));
+  if (!t) { try { const { data } = await ADB('tests').select('id,name,status').eq('id', testId).maybeSingle(); t = data; } catch(e) {} }
+  if (!t) return;
+  let live = [];
+  try { const { data } = await ADB('test_attempts').select('id,studentId,status').eq('testId', t.id); live = coordRows('student', data || []).filter(a => a.status !== 'submitted'); } catch(e) {}
+  const reason = prompt(`Close "${t.name}" now?\n\n• ${live.length} student(s) still writing will be submitted with their answers so far (within ~20 s).\n• Nobody else can start this test.\n• You can reopen it later.\n\nReason (recorded, optional):`, 'Exam time over');
+  if (reason === null) return;
+  let ended = 0, failed = 0;
+  for (const a of live) { try { await CGstaff('exam_end', { attemptId: a.id, reason: 'Exam closed — ' + reason }); ended++; } catch(e) { failed++; } }
+  const { error } = await ADB('tests').update({ status: 'closed' }).eq('id', t.id);
+  if (error) toast('Could not close the test for new starts: ' + error.message, 'error');
+  toast(`Exam closed${live.length ? ` — ${ended} student(s) being submitted` : ''}${failed ? `, ${failed} failed (is the latest coding-grader deployed?)` : ''}.`, failed ? 'error' : 'success');
+  fromTests ? renderAdminTests() : renderAdminIntegrity();
+}
+async function examReopen(testId, fromTests){
+  testId = testId || _intTest;
+  let t = (window._intTests || []).find(x => String(x.id) === String(testId));
+  if (!t) { try { const { data } = await ADB('tests').select('id,name,status').eq('id', testId).maybeSingle(); t = data; } catch(e) {} }
+  if (!t) return;
+  if (!confirm(`Reopen "${t.name}"? Students will be able to see and start it again.`)) return;
+  const { error } = await ADB('tests').update({ status: 'published' }).eq('id', t.id);
+  if (error) { toast('Failed: ' + error.message, 'error'); return; }
+  toast('Exam reopened.', 'success'); fromTests ? renderAdminTests() : renderAdminIntegrity();
 }
 async function examSimilarity(){
   if (!_intTest) return;
