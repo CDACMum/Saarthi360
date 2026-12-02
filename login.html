@@ -2804,6 +2804,74 @@ html.sp-dark .plc-warn{color:#fbbf24}
 .plc-modal .plc-row input{padding:8px 10px;border-radius:10px;border:1px solid var(--border,#e8eaf2);background:var(--card,#fff);color:var(--text);font-size:13px}
 .plc-hist{padding:8px 0;border-top:1px dashed var(--border,#e8eaf2);font-size:13px;color:var(--text)}.plc-hist span{font-size:12px;color:var(--text3)}
 @media (max-width:900px){.plc-parts{grid-template-columns:repeat(2,1fr)}.plc-rubric{grid-template-columns:repeat(2,1fr)}.plc-rate{grid-template-columns:1fr 110px 24px}}
+/* ── v5: placement coding + AI mock interview ── */
+.plc-ctabs{display:flex;flex-wrap:wrap;gap:6px}
+.plc-ctab{border:1px solid var(--border,#e8eaf2);background:var(--card,#fff);color:var(--text2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer}
+.plc-ctab em{font-style:normal;opacity:.7;margin-left:4px;font-weight:700}
+.plc-ctab.on{background:var(--pro-grad,linear-gradient(135deg,#5b5bf7,#8b5cf6));color:#fff;border-color:transparent}
+.plc-cqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.plc-cq{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--border,#e8eaf2);background:var(--card,#fff);color:var(--text);border-radius:12px;padding:10px 11px;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.plc-cq:hover{transform:translateY(-1px);border-color:#8b5cf6}
+.plc-cq b{flex:1;font-size:13px;font-weight:700;line-height:1.3}
+.plc-cq-st{flex-shrink:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10.5px;font-weight:900;background:var(--border,#eef0f6);color:var(--text3)}
+.plc-cq.ok{border-color:#16a34a55}.plc-cq.ok .plc-cq-st{background:#16a34a;color:#fff;font-size:13px}
+.plc-cq.part .plc-cq-st{background:#f59e0b22;color:#b45309}
+.plc-df{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#16a34a}
+.plc-df.medium{color:#d97706}.plc-df.hard{color:#e11d48}
+.plc-aicard{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,#e11d48 7%,var(--card,#fff)),var(--card,#fff))}
+.plc-aicard-main{display:flex;gap:14px;align-items:flex-start;flex:1;min-width:280px}
+.plc-aicard-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.plc-aimic{flex-shrink:0;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#e11d48,#8b5cf6);box-shadow:0 12px 24px -12px #e11d48}
+.plc-aimic.big{width:76px;height:76px;font-size:38px;margin:0 auto 10px;border-radius:22px}
+.plc-aimic.spin{animation:plcPulse 1.2s ease-in-out infinite}
+@keyframes plcPulse{50%{transform:scale(1.08);box-shadow:0 18px 34px -12px #8b5cf6}}
+.plc-ailast{text-align:right}.plc-ailast b{font:900 24px/1 var(--disp,'Inter Tight',sans-serif);color:var(--text)}.plc-ailast span{display:block;font-size:11.5px;color:var(--text3)}.plc-ailast a{font-size:12.5px;font-weight:800;color:#6366f1;cursor:pointer}
+.plc-airep .plc-ring{width:104px;height:104px;flex-shrink:0}
+.plc-airep-top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.plc-airep h3{font:800 20px/1.2 var(--disp,'Inter Tight',sans-serif);color:var(--text)}
+.plc-rbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px;margin:6px 0 14px}
+.plc-rb{display:grid;grid-template-columns:150px 1fr 42px;gap:8px;align-items:center;font-size:12.5px;color:var(--text2)}
+.plc-rb i{height:8px;border-radius:9px;background:var(--border,#eef0f6);overflow:hidden}.plc-rb u{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+.plc-rb b{text-align:right;color:var(--text)}
+.plc-aisplit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plc-aibox{border-radius:14px;padding:12px 14px;border:1px solid var(--border,#e8eaf2)}
+.plc-aibox h5{margin:0 0 6px;font-size:13px;color:var(--text)}.plc-aibox ul{margin:0;padding-left:18px;font-size:13px;color:var(--text2);line-height:1.55}
+.plc-aibox.good{background:#16a34a0d;border-color:#16a34a33}.plc-aibox.fix{background:#e11d480b;border-color:#e11d4833}
+.plc-aiq{border:1px solid var(--border,#e8eaf2);border-radius:12px;margin-bottom:8px;background:var(--card,#fff)}
+.plc-aiq summary{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;font-size:13px;color:var(--text)}
+.plc-aiq summary::-webkit-details-marker{display:none}
+.plc-aiq summary b{flex:1;font-weight:700}
+.plc-aiq-sc{flex-shrink:0;font-weight:900;font-size:12px;padding:4px 8px;border-radius:8px;color:#fff}
+.plc-aiq-sc.hi{background:#16a34a}.plc-aiq-sc.mid{background:#f59e0b}.plc-aiq-sc.lo{background:#e11d48}
+.plc-aiq-a{flex-shrink:0;font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text3);letter-spacing:.04em}
+.plc-aiq-l{margin:0 12px 8px;padding:8px 10px;border-radius:10px;font-size:12.8px;color:var(--text2)}
+.plc-aiq-l ul{margin:4px 0 0;padding-left:18px}
+.plc-aiq-l.ok{background:#16a34a0f}.plc-aiq-l.miss{background:#e11d480f}.plc-aiq-l.miss b{color:#e11d48}
+.plc-aiq-l.warn{background:#f59e0b14}.plc-aiq-l.tip{background:#6366f10f}
+.plc-aiq-ans{margin:0 12px 12px;font-size:12.5px;color:var(--text3);line-height:1.5}
+.plc-airoom{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(8,10,30,.72);backdrop-filter:blur(4px);max-width:none;padding:16px}
+.plc-air-box{position:relative;width:min(1080px,98vw);max-height:94vh;overflow:auto;background:var(--card,#fff);border-radius:22px;padding:22px 24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.plc-air-intro{width:min(620px,96vw);text-align:center}
+.plc-air-intro h2{font:800 24px/1.2 var(--disp,'Inter Tight',sans-serif);margin:0 0 8px;color:var(--text)}
+.plc-air-rules{text-align:left;margin:14px 0;padding:0;list-style:none;font-size:13.5px;color:var(--text2);line-height:1.5}
+.plc-air-rules li{padding:7px 0;border-bottom:1px dashed var(--border,#e8eaf2)}
+.plc-air-cam{font-size:13px;font-weight:700;color:var(--text2)}
+.plc-air-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.plc-air-dots{flex:1;display:flex;gap:5px}.plc-air-dots i{flex:1;height:5px;border-radius:5px;background:var(--border,#eef0f6)}
+.plc-air-dots i.d{background:#16a34a}.plc-air-dots i.c{background:#e11d48}
+.plc-air-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:20px;align-items:start}
+.plc-air-cam-v{position:relative;border-radius:18px;overflow:hidden;background:#0b1020;aspect-ratio:4/3}
+.plc-air-cam-v video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.plc-air-nocam{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:42px;color:#fff}.plc-air-nocam span{font-size:13px;opacity:.7}
+.plc-air-live{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;min-height:18px}
+.plc-air-qt{font:700 19px/1.4 var(--disp,'Inter Tight',sans-serif);color:var(--text);margin-bottom:6px}
+.plc-air-again{border:0;background:none;color:#6366f1;font-weight:800;font-size:12.5px;cursor:pointer;padding:0;margin-bottom:10px}
+.plc-air-tbar{height:6px;border-radius:6px;background:var(--border,#eef0f6);overflow:hidden}.plc-air-tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#06b6d4,#8b5cf6);transition:width .4s}
+.plc-air-tt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text3);margin-top:4px}
+.plc-air-mic.rec{animation:plcPulse 1.2s ease-in-out infinite;--lc:#dc2626 !important}
+.plc-air-rep{width:min(900px,96vw)}
+.plc-pick{border-top:1px dashed var(--border,#e8eaf2);margin-top:12px}
+@media (max-width:760px){.plc-air-grid,.plc-aisplit{grid-template-columns:1fr}.plc-rb{grid-template-columns:120px 1fr 40px}.plc-aicard-side{align-items:stretch;width:100%}}
 
 </style>
 </head>
@@ -23684,7 +23752,7 @@ const PLC_LV = [
   { n:'Boss Fighter', ic:'🔥', col:'#e11d48' },
 ];
 const PLC_W = [1, 1, 1.5, 1.5, 2, 2];          // harder levels count more in the readiness index
-const PLC_DEF = { tracks:{}, open:{}, pass:[60,65,70,70,75,80], mockIndex:60, mockLevel:3 };
+const PLC_DEF = { tracks:{}, open:{}, pass:[60,65,70,70,75,80], mockIndex:60, mockLevel:3, mockMode:'ai', aiShare:70, aiMockGate:false, aiMock:{ perDay:2, techQuestions:3, areas:{} }, coding:{}, codingTarget:25 };
 let _plcCfgCache = null;
 
 async function _plcCfg(force) {
@@ -23773,7 +23841,7 @@ function _plcRing(v, size, stroke) {
 async function renderStudentPlacement() {
   const el = document.getElementById('studentContent');
   if (!cache.modules || !cache.modules.length) await loadModulesCache();
-  await Promise.all([loadSetsCache(), loadScoresCache(), _plcCfg(true)]);
+  await Promise.all([loadSetsCache(), loadScoresCache(), _plcCfg(true), _plcLoadCodeQs()]);
   const cfg = _plcCfgCache;
   _plcMarkNav();
   if (!_plcIsOpen(cfg, currentUser.batch_id)) { el.innerHTML = _plcLockedHTML(); return; }
@@ -23781,7 +23849,8 @@ async function renderStudentPlacement() {
   const P = _plcProgress(cache.scores.filter(s => s.studentId === currentUser.id), cfg, required);
   window._plcP = P;
   const [cBy, rBy] = await Promise.all([_plcFetchCoding([currentUser.id]), _plcFetchReviews([currentUser.id])]);
-  const R = _plcPRI(P, _plcCodingSolved(cBy[currentUser.id]), rBy[currentUser.id] || [], cfg);
+  const R = _plcPRI(P, _plcSolvedFor(cBy[currentUser.id], cfg, currentUser.batch_id), rBy[currentUser.id] || [], cfg);
+  window._plcStu = { R, cfg, P };
   const band = _plcBand(R.pri);
   const lm = R.mock;
   const total = P.req.length * 6;
@@ -23816,12 +23885,14 @@ async function renderStudentPlacement() {
       <div class="plc-kpi"><div class="k">Levels cleared</div><div class="n">${P.levelsCleared}<small> / ${total}</small></div><div class="s">across your tracks</div></div>
       <div class="plc-kpi"><div class="k">Tracks at Cadet+</div><div class="n">${P.atFloor.length}<small> / ${P.req.length}</small></div><div class="s">Level ${cfg.mockLevel} cleared</div></div>
       <div class="plc-kpi"><div class="k">Average best</div><div class="n">${P.avgBest != null ? P.avgBest + '%' : '—'}</div><div class="s">over levels you tried</div></div>
-      <div class="plc-kpi"><div class="k">Mock interview</div><div class="n" style="font-size:19px">${P.mockReady ? '✅ Ready' : '⏳ Not yet'}</div><div class="s">${P.mockReady ? 'Tell your faculty' : (missing.length ? missing.length + ' track' + (missing.length > 1 ? 's' : '') + ' below Cadet' : 'Raise your index to ' + cfg.mockIndex)}</div></div>
+      <div class="plc-kpi"><div class="k">Mock interview</div><div class="n" style="font-size:19px">${P.mockReady ? '✅ Ready' : '⏳ Not yet'}</div><div class="s">${P.mockReady ? ((cfg.mockMode || 'ai') === 'faculty' ? 'Tell your faculty' : 'Take the AI mock') : (missing.length ? missing.length + ' track' + (missing.length > 1 ? 's' : '') + ' below Cadet' : 'Raise your index to ' + cfg.mockIndex)}</div></div>
     </div>
-    <div class="plc-card" style="margin-bottom:22px"><h4>📊 What your readiness is made of</h4><p class="d">Faculty add the mock-interview and profile parts after they meet you.</p>${_plcBarsHTML(R)}</div>
+    <div class="plc-card" style="margin-bottom:22px"><h4>📊 What your readiness is made of</h4><p class="d">${(cfg.mockMode || 'ai') === 'faculty' ? 'Faculty add the mock-interview and profile parts after they meet you.' : (cfg.mockMode === 'both' ? 'Your mock part combines the AI mock interview and your faculty mock. Faculty add the profile part.' : 'Your mock part comes from the AI mock interview below. Faculty add the profile part.')}</p>${_plcBarsHTML(R)}</div>
     ${lm ? `<div class="plc-card plc-fb" style="margin-bottom:22px"><h4>🎤 Your latest mock interview · ${_plcMockPct(lm)}%</h4><p class="d">${escHtml(lm.by_name || 'Faculty')} · ${new Date(lm.created_at).toLocaleDateString('en-IN', { dateStyle:'medium' })} · ${PLC_VERDICT[lm.data.verdict] || ''}</p>
       <div class="plc-rubric">${PLC_MOCK_RUBRIC.map(r => `<div><span>${r.n}</span><b>${+lm.data.scores[r.k] || 0}/10</b></div>`).join('')}</div>
       ${lm.data.notes ? `<p class="plc-fbnote">“${escHtml(lm.data.notes)}”</p>` : ''}</div>` : ''}
+    ${_plcAiCardHTML(cfg, P, R)}
+    ${_plcCodingHTML(cfg, cBy[currentUser.id])}
     <div class="plc-sec"><h3>Your tracks</h3><span>${Object.keys(cfg.tracks).length && cfg.tracks[String(currentUser.batch_id)] ? 'chosen by your faculty' : 'all tracks count towards readiness'}</span></div>
     <div class="plc-grid">${PLC_TRACKS.filter(t => reqSet.has(t.c)).map(card).join('')}</div>
     ${optional.length ? `<div class="plc-sec"><h3>Extra practice</h3><span>optional · not counted in readiness</span></div><div class="plc-grid">${optional.map(card).join('')}</div>` : ''}
@@ -23829,7 +23900,7 @@ async function renderStudentPlacement() {
       <div class="plc-card"><h4>🎤 Mock-interview check</h4><p class="d">You are ready for a mock interview when both are true.</p>
         ${mkCheck(P.index >= cfg.mockIndex, `Practice index <b>${P.index}</b> of the ${cfg.mockIndex} needed`)}
         ${mkCheck(!missing.length, missing.length ? `Clear <b>Level ${cfg.mockLevel} (${PLC_LV[cfg.mockLevel-1].n})</b> in: ${missing.map(c => `<b>${c}</b>`).join(', ')}` : `Level ${cfg.mockLevel} (${PLC_LV[cfg.mockLevel-1].n}) cleared in every track`)}
-        <div class="plc-mockbadge ${P.mockReady ? 'yes' : 'no'}">${P.mockReady ? '🎉 You are mock-interview ready. Ask your faculty to schedule one.' : '🔒 Keep clearing levels. This unlocks automatically.'}</div></div>
+        <div class="plc-mockbadge ${P.mockReady ? 'yes' : 'no'}">${P.mockReady ? ((cfg.mockMode || 'ai') === 'faculty' ? '🎉 You are mock-interview ready. Ask your faculty to schedule one.' : '🎉 You are mock-interview ready. Take the AI mock interview above' + (cfg.mockMode === 'both' ? ' and ask your faculty for one.' : '.')) : '🔒 Keep clearing levels. This unlocks automatically.'}</div></div>
       <div class="plc-card"><h4>How levels work</h4><p class="d">10 questions per level. Retry as often as you like; your best score counts.</p>
         <div class="plc-tiers">${PLC_LV.map((v, i) => `<div class="plc-tier" style="--lc:${v.col}"><b>${v.ic} L${i+1} ${v.n}</b><span>Pass <em>${cfg.pass[i]}%</em></span></div>`).join('')}</div></div>
     </div>
@@ -23914,7 +23985,7 @@ const PLC_PROFILE = [
   { k:'intro',    n:'Self-introduction practised (60–90 s)' },
 ];
 const PLC_VERDICT = { ready:'✅ Ready for placement', almost:'🟡 Almost ready, one more mock', notyet:'🔴 Not ready yet' };
-const PLC_WDEF = { mcq:40, coding:25, mock:25, profile:10 };
+const PLC_WDEF = { mcq:15, coding:25, mock:50, profile:10 };
 function _plcWeights(cfg) { const w = Object.assign({}, PLC_WDEF, cfg.weights || {}); const t = w.mcq + w.coding + w.mock + w.profile; return t > 0 ? w : PLC_WDEF; }
 function _plcCodingSolved(rows) {   // rows of one student → number of fully solved problems
   const s = new Set();
@@ -23924,20 +23995,6 @@ function _plcCodingSolved(rows) {   // rows of one student → number of fully s
 function _plcLatest(reviews, kind) { return (reviews || []).filter(r => r.kind === kind).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] || null; }
 function _plcMockPct(m) { if (!m || !m.data || !m.data.scores) return null; const v = PLC_MOCK_RUBRIC.map(r => +m.data.scores[r.k] || 0); return Math.round(v.reduce((a, b) => a + b, 0) / (PLC_MOCK_RUBRIC.length * 10) * 100); }
 function _plcProfilePct(p) { if (!p || !p.data || !p.data.items) return null; return Math.round(PLC_PROFILE.filter(x => p.data.items[x.k]).length / PLC_PROFILE.length * 100); }
-function _plcPRI(P, solved, reviews, cfg) {
-  const w = _plcWeights(cfg), target = cfg.codingTarget || 60;
-  const mock = _plcLatest(reviews, 'mock'), prof = _plcLatest(reviews, 'profile');
-  const parts = {
-    mcq:     { n:'Practice levels', v: P.index, done: true },
-    coding:  { n:'Coding arena',    v: Math.min(100, Math.round(solved / target * 100)), done: true, extra: `${solved}/${target} problems` },
-    mock:    { n:'Mock interview',  v: _plcMockPct(mock) || 0, done: !!mock, extra: mock ? (PLC_VERDICT[mock.data.verdict] || '') : 'Not done yet' },
-    profile: { n:'Profile checklist', v: _plcProfilePct(prof) || 0, done: !!prof, extra: prof ? `${PLC_PROFILE.filter(x => prof.data.items[x.k]).length}/${PLC_PROFILE.length} done` : 'Not checked yet' },
-  };
-  const tw = w.mcq + w.coding + w.mock + w.profile;
-  const pri = Math.round((parts.mcq.v * w.mcq + parts.coding.v * w.coding + parts.mock.v * w.mock + parts.profile.v * w.profile) / tw);
-  Object.keys(parts).forEach(k => parts[k].w = Math.round(w[k] / tw * 100));
-  return { pri, parts, mock, prof };
-}
 async function _plcFetchCoding(ids) {
   try {
     const rows = await fetchAllRows(() => { let q = SB.from('coding_submissions').select('studentId,questionId,passed,total'); if (ids && ids.length === 1) q = q.eq('studentId', ids[0]); return q; });
@@ -23949,12 +24006,6 @@ async function _plcFetchReviews(ids) {
     const rows = await fetchAllRows(() => { let q = SB.from('placement_reviews').select('*').order('created_at', { ascending: false }); if (ids && ids.length === 1) q = q.eq('student_id', ids[0]); return q; });
     const by = {}; rows.forEach(r => (by[r.student_id] = by[r.student_id] || []).push(r)); return by;
   } catch (e) { console.warn('plc reviews', e); return {}; }
-}
-async function _plcSaveCfgValue(next) {
-  // Coordinators cannot write config through the admin server route, so the placement settings row is updated directly.
-  const { error } = await SB.from('config').update({ value: JSON.stringify(next) }).eq('key', 'placement_cfg');
-  if (error) { toast('Could not save: ' + (error.message || error), 'error'); return false; }
-  _plcCfgCache = null; return true;
 }
 function _plcBarsHTML(R) {
   return `<div class="plc-parts">${['mcq', 'coding', 'mock', 'profile'].map(k => { const p = R.parts[k];
@@ -23997,6 +24048,8 @@ async function renderAdminPlacement() {
   if (!cache.batches) await loadBatchesCache();
   if (!cache.courses && typeof loadCoursesCache === 'function') await loadCoursesCache();
   const cfg = await _plcCfg(true);
+  await _plcLoadCodeQs(true);
+  if (!cache.modules || !cache.modules.length) { try { await loadModulesCache(); } catch (e) {} }
   const role = currentUser.role === 'admin' ? 'admin' : (currentUser.faculty ? 'faculty' : 'coordinator');
   let rows = [];
   try { rows = await fetchAllRows(() => SB.from('scores').select('studentId,setId,pct').like('setId', 'PLC_%')); } catch (e) { console.warn(e); }
@@ -24008,7 +24061,7 @@ async function renderAdminPlacement() {
   if (window._plcBatch === undefined || (window._plcBatch && !batches.some(b => String(b.id) === window._plcBatch))) window._plcBatch = batches.length ? String(batches[batches.length - 1].id) : '';
   const bid = window._plcBatch;
   const studs = (cache.students || []).filter(s => (!bid || String(s.batch_id) === bid) && s.status !== 'inactive');
-  const data = studs.map(s => { const P = _plcProgress(byStu[s.id] || [], cfg, _plcRequired(cfg, s.batch_id)); const solved = _plcCodingSolved(codingBy[s.id]); return { s, P, solved, R: _plcPRI(P, solved, revBy[s.id] || [], cfg), rev: revBy[s.id] || [] }; });
+  const data = studs.map(s => { const P = _plcProgress(byStu[s.id] || [], cfg, _plcRequired(cfg, s.batch_id)); const sv = _plcSolvedFor(codingBy[s.id], cfg, s.batch_id), solved = sv.n; return { s, P, solved, R: _plcPRI(P, sv, revBy[s.id] || [], cfg), rev: revBy[s.id] || [] }; });
   const sortK = window._plcSort || 'pri';
   const val = (d, k) => k === 'pri' ? d.R.pri : k === 'index' ? d.P.index : k === 'levelsCleared' ? d.P.levelsCleared : 0;
   data.sort((a, b) => sortK === 'name' ? String(a.s.name).localeCompare(String(b.s.name)) : (val(b, sortK) - val(a, sortK)) || String(a.s.name).localeCompare(String(b.s.name)));
@@ -24016,7 +24069,7 @@ async function renderAdminPlacement() {
   const req = bid ? _plcRequired(cfg, bid) : PLC_TRACKS.map(t => t.c);
   const started = data.filter(d => PLC_TRACKS.some(t => d.P.tracks[t.c].attempted)).length;
   const ready = data.filter(d => d.P.mockReady).length;
-  const mocked = data.filter(d => d.R.mock).length;
+  const mocked = data.filter(d => d.R.parts.mock.done).length;
   const avg = data.length ? Math.round(data.reduce((a, d) => a + d.R.pri, 0) / data.length) : 0;
   const w = _plcWeights(cfg);
   const chip = (tr, c) => { const l = tr.cleared; return `<span class="plc-lvchip ${l ? '' : 'z'}" style="--lc:${l ? PLC_LV[l-1].col : '#999'}" title="${c}: ${l ? PLC_LV[l-1].n + ' cleared' : 'no level cleared'} · track score ${tr.score}%">${l ? 'L' + l : '–'}</span>`; };
@@ -24029,7 +24082,7 @@ async function renderAdminPlacement() {
           <td style="font-size:12px">${o.by ? escHtml(o.by) + '<br><span style="color:var(--text3)">' + new Date(o.at).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' }) + '</span>' : '<span style="color:var(--text3)">—</span>'}</td>
           <td style="text-align:right"><button class="btn btn-sm ${o.on ? 'btn-outline' : 'btn-accent'}" onclick="_plcToggleOpen('${b.id}', ${!o.on})">${o.on ? '🔒 Lock' : '🔓 Open for this batch'}</button></td></tr>`; }).join('') || '<tr><td colspan="5" style="padding:14px;color:var(--text3)">No batches with students yet.</td></tr>'}
       </tbody></table></div>`;
-  const settingsCard = role === 'faculty' ? '' : `
+  const settingsCard = role === 'faculty' ? (bid ? `${_plcBatchPickHTML(cfg, bid)}<div class="plc-row" style="margin-top:10px;justify-content:flex-end"><button class="btn btn-accent btn-sm" onclick="_plcSaveBatchPicks()">💾 Save for this batch</button></div>` : '') : `
       ${bid ? `<p class="d" style="margin:10px 0 8px">Students of this batch must clear the selected tracks. Unselected tracks stay open as extra practice.</p>
       <div id="plcTrackPick">${PLC_TRACKS.map(t => `<span class="plc-tgl ${req.includes(t.c) ? 'on' : ''}" data-c="${t.c}" onclick="this.classList.toggle('on')">${t.ic} ${t.c} · ${escHtml(t.n)}</span>`).join('')}</div>` : '<p class="d" style="margin:10px 0 0">Pick a batch to choose its required tracks.</p>'}
       <div class="plc-row" style="margin-top:10px">
@@ -24042,18 +24095,20 @@ async function renderAdminPlacement() {
         <label class="plc-lbl">coding <input id="plcW2" type="number" min="0" max="100" value="${w.coding}" style="width:58px"></label>
         <label class="plc-lbl">mock <input id="plcW3" type="number" min="0" max="100" value="${w.mock}" style="width:58px"></label>
         <label class="plc-lbl">profile <input id="plcW4" type="number" min="0" max="100" value="${w.profile}" style="width:58px"></label>
-        <label class="plc-lbl">coding target (problems) <input id="plcCt" type="number" min="1" value="${cfg.codingTarget || 60}" style="width:66px"></label>
-        <button class="btn btn-accent btn-sm" onclick="_plcSaveCfg()">💾 Save</button>
-      </div>`;
+        <label class="plc-lbl">coding target (problems) <input id="plcCt" type="number" min="1" value="${cfg.codingTarget || 25}" style="width:66px"></label>
+      </div>
+      ${_plcModeHTML(cfg)}
+      ${_plcBatchPickHTML(cfg, bid)}
+      <div class="plc-row" style="margin-top:12px;justify-content:flex-end"><button class="btn btn-accent btn-sm" onclick="_plcSaveCfg()">💾 Save settings</button></div>`;
   el.innerHTML = `<div class="plc">
     <div class="plc-hero"><div class="plc-hero-main"><div class="plc-kick"><i></i>${role === 'faculty' ? 'Faculty' : role === 'coordinator' ? 'Course coordinator' : 'Admin'} · Placement Prep</div>
       <h1 class="plc-h1">Placement <span>Readiness</span></h1>
-      <p class="plc-sub">One index per student from four parts: practice levels (${w.mcq}%), coding arena (${w.coding}%), mock interview (${w.mock}%) and profile checklist (${w.profile}%). ${role === 'faculty' ? 'Record mock interviews and profile checks for your batches.' : 'Open Placement Prep per batch, choose its tracks, and track every student.'}</p></div>
+      <p class="plc-sub">One index per student from four parts: practice levels (${w.mcq}%), placement coding (${w.coding}%), mock interview (${w.mock}%, ${PLC_MODE_N[cfg.mockMode || 'ai']}) and profile checklist (${w.profile}%). ${role === 'faculty' ? 'Record mock interviews and profile checks for your batches.' : 'Open Placement Prep per batch, choose its tracks, and track every student.'}</p></div>
       <div class="plc-ringbox"><div class="plc-ring">${_plcRing(avg, 132, 12)}<div class="v"><b>${avg}</b><small>Batch avg</small></div></div></div></div>
     <div class="plc-kpis">
       <div class="plc-kpi"><div class="k">Students</div><div class="n">${data.length}</div><div class="s">${started} started practice levels</div></div>
       <div class="plc-kpi"><div class="k">Eligible for mock</div><div class="n">${ready}</div><div class="s">practice index ≥ ${cfg.mockIndex}, L${cfg.mockLevel} everywhere</div></div>
-      <div class="plc-kpi"><div class="k">Mock interviews done</div><div class="n">${mocked}</div><div class="s">${data.filter(d => d.R.mock && d.R.mock.data.verdict === 'ready').length} rated ready</div></div>
+      <div class="plc-kpi"><div class="k">Mock interviews done</div><div class="n">${mocked}</div><div class="s">${data.filter(d => d.R.ai).length} AI · ${data.filter(d => d.R.mock).length} faculty · ${data.filter(d => d.R.parts.mock.v >= 70).length} at 70%+</div></div>
       <div class="plc-kpi"><div class="k">Not started</div><div class="n">${data.length - started}</div><div class="s">need a nudge</div></div>
     </div>
     ${accessCard}
@@ -24070,17 +24125,17 @@ async function renderAdminPlacement() {
         <th onclick="window._plcSort='pri';renderAdminPlacement()" title="Placement Readiness Index">Readiness ▾</th>
         <th onclick="window._plcSort='index';renderAdminPlacement()" title="Practice levels index">Practice</th>
         ${PLC_TRACKS.map(t => `<th title="${escHtml(t.n)}" style="${req.includes(t.c) ? '' : 'opacity:.5'}">${t.c}</th>`).join('')}
-        <th title="Coding problems fully solved">Coding</th><th>Mock</th><th>Profile</th><th></th></tr></thead>
+        <th title="Placement coding problems fully solved">Coding</th><th>Mock</th><th>Profile</th><th></th></tr></thead>
       <tbody>${data.map((d, i) => `<tr><td class="nm"><b>${escHtml(d.s.name || '')}</b><br><span style="font-size:11.5px;color:var(--text3)">${escHtml(String(d.s.id))}</span></td>
         <td><div class="plc-mini"><i><u style="width:${d.R.pri}%"></u></i><b style="color:var(--text)">${d.R.pri}</b></div></td>
         <td>${d.P.index}${d.P.mockReady ? ' <span title="Eligible for mock interview">🎤</span>' : ''}</td>
         ${PLC_TRACKS.map(t => `<td style="${req.includes(t.c) ? '' : 'opacity:.5'}">${chip(d.P.tracks[t.c], t.c)}</td>`).join('')}
         <td>${d.solved}</td>
-        <td>${d.R.mock ? `${pct(d.R.parts.mock.v)}<br><span style="font-size:11px;color:var(--text3)">${(PLC_VERDICT[d.R.mock.data.verdict] || '').split(' ')[0]}</span>` : pct(null)}</td>
+        <td>${d.R.parts.mock.done ? `${pct(d.R.parts.mock.v)}<br><span style="font-size:11px;color:var(--text3)">${escHtml(d.R.parts.mock.extra || '')}</span>` : pct(null)}</td>
         <td>${d.R.prof ? pct(d.R.parts.profile.v) : pct(null)}</td>
-        <td style="white-space:nowrap;text-align:right"><button class="btn btn-sm btn-accent" onclick="_plcMockForm(${i})">🎤 Mock</button> <button class="btn btn-sm btn-outline" onclick="_plcProfileForm(${i})">📋 Profile</button></td></tr>`).join('') || `<tr><td colspan="${PLC_TRACKS.length + 8}" style="padding:20px;text-align:center">No students in this batch.</td></tr>`}</tbody></table>
+        <td style="white-space:nowrap;text-align:right">${d.R.ai ? `<button class="btn btn-sm btn-outline" onclick="_plcAiStaffReport(${i})" title="AI mock interview report">🤖 ${_plcAiPct(d.R.ai)}%</button> ` : ''}${(cfg.mockMode || 'ai') === 'ai' ? '' : `<button class="btn btn-sm btn-accent" onclick="_plcMockForm(${i})">🎤 Mock</button>`} <button class="btn btn-sm btn-outline" onclick="_plcProfileForm(${i})">📋 Profile</button></td></tr>`).join('') || `<tr><td colspan="${PLC_TRACKS.length + 8}" style="padding:20px;text-align:center">No students in this batch.</td></tr>`}</tbody></table>
     </div>
-    <p class="plc-note">Readiness = practice ${w.mcq}% + coding ${w.coding}% + mock ${w.mock}% + profile ${w.profile}%. Practice index: cleared levels count fully (weights 1, 1, 1.5, 1.5, 2, 2) and an uncleared level earns half credit. Coding: problems fully solved out of ${cfg.codingTarget || 60}. Mock: latest interview, 5 areas × 10. 🎤 = eligible for a mock interview.</p>
+    <p class="plc-note">Readiness = practice ${w.mcq}% + coding ${w.coding}% + mock ${w.mock}% + profile ${w.profile}%. Mock: ${PLC_MODE_N[cfg.mockMode || 'ai']}${cfg.mockMode === 'both' ? ` (AI ${cfg.aiShare == null ? 70 : cfg.aiShare}% / faculty ${100 - (cfg.aiShare == null ? 70 : cfg.aiShare)}%)` : ''}; AI mock = latest AI interview score. Practice index: cleared levels count fully (weights 1, 1, 1.5, 1.5, 2, 2) and an uncleared level earns half credit. Coding: placement problems (batch categories) fully solved out of ${cfg.codingTarget || 25}. Mock: latest interview, 5 areas × 10. 🎤 = eligible for a mock interview.</p>
   </div>`;
   if (role !== 'faculty') _plcFacultyCard();
 }
@@ -24109,7 +24164,7 @@ async function _plcSaveMock(i) {
   const d = window._plcAdminData[i]; if (!d) return;
   const scores = {}; PLC_MOCK_RUBRIC.forEach(r => scores[r.k] = parseInt(document.getElementById('plcR_' + r.k).value, 10) || 0);
   const data = { scores, verdict: document.getElementById('plcVerdict').value, notes: document.getElementById('plcNotes').value.trim().slice(0, 2000) };
-  const { error } = await SB.from('placement_reviews').insert({ student_id: String(d.s.id), kind: 'mock', data, by_id: String(currentUser.id), by_name: currentUser.name || 'Admin' });
+  const { error } = await _plcReviewInsert({ student_id: String(d.s.id), kind: 'mock', data, by_id: String(currentUser.id), by_name: currentUser.name || 'Admin' });
   if (error) return toast('Could not save: ' + (error.message || error), 'error');
   _plcCloseModal(); toast('Mock interview saved', 'success'); renderAdminPlacement();
 }
@@ -24129,7 +24184,7 @@ async function _plcSaveProfile(i) {
   const d = window._plcAdminData[i]; if (!d) return;
   const items = {}; PLC_PROFILE.forEach(x => items[x.k] = document.getElementById('plcP_' + x.k).checked);
   const links = {}; ['resume', 'linkedin', 'github'].forEach(k => { const v = document.getElementById('plcL_' + k).value.trim(); if (v) links[k] = v.slice(0, 300); });
-  const { error } = await SB.from('placement_reviews').insert({ student_id: String(d.s.id), kind: 'profile', data: { items, links }, by_id: String(currentUser.id), by_name: currentUser.name || 'Admin' });
+  const { error } = await _plcReviewInsert({ student_id: String(d.s.id), kind: 'profile', data: { items, links }, by_id: String(currentUser.id), by_name: currentUser.name || 'Admin' });
   if (error) return toast('Could not save: ' + (error.message || error), 'error');
   _plcCloseModal(); toast('Profile checklist saved', 'success'); renderAdminPlacement();
 }
@@ -24173,20 +24228,11 @@ async function _plcAddFaculty() {
   if (pass.length < 8) return toast('Password must be at least 8 characters', 'error');
   if (!parent) return toast('Choose the coordinator this faculty works under', 'error');
   if (!bids.length) return toast('Give the faculty at least one batch', 'error');
-  const { data: ex } = await SB.from('coordinators').select('id').eq('id', id).maybeSingle();
-  if (ex) return toast('That login ID is already used', 'error');
-  let courses = [];
-  if (isAdmin) { const { data } = await SB.from('coordinator_courses').select('course_id').eq('coordinator_id', parent); courses = (data || []).map(x => x.course_id); }
-  else courses = (currentUser.courses || []).map(x => parseInt(x, 10));
-  const r1 = await SB.from('coordinators').insert({ id, name, passHash: await sha256(pass), status: 'active', role: 'faculty', parent_id: parent, createdAt: new Date().toISOString() });
-  if (r1.error) return toast('Could not create: ' + r1.error.message, 'error');
-  if (courses.length) await SB.from('coordinator_courses').insert(courses.map(c => ({ coordinator_id: id, course_id: c })));
-  await SB.from('coordinator_batches').insert(bids.map(b => ({ coordinator_id: id, batch_id: b })));
+  try { await _plcStaffCall('faculty_add', { id, name, pass, parent, batches: bids }); } catch (e) { return toast('Could not create: ' + (e.message || e), 'error'); }
   toast(`Faculty login ${id} created`, 'success'); _plcFacultyCard();
 }
 async function _plcFacStatus(id, status) {
-  const { error } = await SB.from('coordinators').update({ status }).eq('id', id).eq('role', 'faculty');
-  if (error) return toast('Could not update: ' + error.message, 'error');
+  try { await _plcStaffCall('faculty_status', { id, status }); } catch (e) { return toast('Could not update: ' + (e.message || e), 'error'); }
   toast(status === 'inactive' ? 'Faculty deactivated' : 'Faculty activated', 'success'); _plcFacultyCard();
 }
 
@@ -24219,15 +24265,432 @@ async function _plcSaveCfg() {
   if (Object.values(wts).some(v => !(v >= 0)) || Object.values(wts).reduce((a, b) => a + b, 0) !== 100) return toast('The four weights must add up to 100', 'error');
   const ct = num('plcCt'); if (!(ct >= 1)) return toast('Coding target must be at least 1', 'error');
   Object.assign(next, { mockIndex: mi, mockLevel: num('plcMl') || 3, pass, weights: wts, codingTarget: ct });
+  if (!_plcReadMode(next) || !_plcReadBatchPicks(next)) return;
   if (!(await _plcSaveCfgValue(next))) return;
   toast('Placement settings saved', 'success'); renderAdminPlacement();
 }
 function _plcCsv() {
   const d = window._plcAdminData || [];
-  const head = ['Student ID', 'Name', 'Readiness', 'Practice index', ...PLC_TRACKS.map(t => t.c + ' level'), 'Coding solved', 'Mock %', 'Mock result', 'Profile %', 'Eligible for mock'];
-  const lines = [head].concat(d.map(x => [x.s.id, x.s.name, x.R.pri, x.P.index, ...PLC_TRACKS.map(t => x.P.tracks[t.c].cleared), x.solved, x.R.mock ? x.R.parts.mock.v : '', x.R.mock ? (PLC_VERDICT[x.R.mock.data.verdict] || '').replace(/^\S+\s/, '') : '', x.R.prof ? x.R.parts.profile.v : '', x.P.mockReady ? 'Yes' : 'No']));
+  const head = ['Student ID', 'Name', 'Readiness', 'Practice index', ...PLC_TRACKS.map(t => t.c + ' level'), 'Coding solved', 'Mock %', 'Mock result', 'AI mock %', 'Profile %', 'Eligible for mock'];
+  const lines = [head].concat(d.map(x => [x.s.id, x.s.name, x.R.pri, x.P.index, ...PLC_TRACKS.map(t => x.P.tracks[t.c].cleared), x.solved, x.R.parts.mock.done ? x.R.parts.mock.v : '', x.R.mock ? (PLC_VERDICT[x.R.mock.data.verdict] || '').replace(/^\S+\s/, '') : '', x.R.ai ? _plcAiPct(x.R.ai) : '', x.R.prof ? x.R.parts.profile.v : '', x.P.mockReady ? 'Yes' : 'No']));
   const csv = lines.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'placement_readiness.csv'; a.click();
+}
+
+// ════════════════════════════════════════════════════════════════
+// PLACEMENT PREP v5 (2026-12-02): placement coding bank + AI audio mock interview
+// · Coding problems live in module 30, titles start with the category code (PY · , NP · , SQL · , DSA · , OOP · ).
+//   Faculty choose the categories per batch, and may add any other coding module (cfg.coding[batchId]).
+// · AI mock: speech-to-text in the browser (free), camera self-view only (never recorded or uploaded),
+//   graded on the server (edge function mock-interview, Groq) against hidden key points.
+// · Mock mode per institute: 'ai' | 'faculty' | 'both' (cfg.mockMode, cfg.aiShare).
+// ════════════════════════════════════════════════════════════════
+const PLC_CODE_CATS = [
+  { c:'PY',  n:'Python',             ic:'🐍', d:'Strings, lists, dictionaries and logic problems asked in coding rounds.' },
+  { c:'NP',  n:'NumPy & Pandas',     ic:'🐼', d:'Arrays, statistics, groupby, pivots and missing data on CSV input.' },
+  { c:'SQL', n:'SQL',                ic:'🗄️', d:'Second-highest salary, joins, HAVING and window functions on HR and sales tables.' },
+  { c:'DSA', n:'DSA',                ic:'🌳', d:'Interview classics in Python, Java or C++: intervals, grids, DP, hashing.' },
+  { c:'OOP', n:'OOP design',         ic:'☕', d:'LRU cache, parking lot, library, min-stack: best solved in Java or C++.' },
+];
+const PLC_AI_AREAS = [
+  { c:'py', n:'Python' }, { c:'np', n:'NumPy & Pandas' }, { c:'sql', n:'SQL' }, { c:'bd', n:'Big Data' },
+  { c:'dsa', n:'DSA' }, { c:'java', n:'Java' }, { c:'oop', n:'C++ / OOP' }, { c:'ml', n:'AI / ML' },
+];
+const PLC_MOCK_URL = SUPABASE_URL + '/functions/v1/mock-interview';
+const PLC_MODE_N = { ai:'AI mock only', faculty:'Faculty mock only', both:'AI + faculty mock' };
+
+function _plcCourseKind(code) {
+  const c = String(code || '').toUpperCase();
+  if (/BDA|BIG ?DATA/.test(c)) return 'bda';
+  if (/AI|ML|ARTIFICIAL/.test(c)) return 'ai';
+  if (/AC\b|DAC|ADVANCED COMPUTING/.test(c)) return 'ac';
+  return '';
+}
+function _plcDefaultCats(code) { return { bda:['PY','NP','SQL','DSA'], ai:['PY','NP','DSA'], ac:['DSA','OOP','SQL'] }[_plcCourseKind(code)] || ['PY','SQL','DSA']; }
+function _plcDefaultAreas(code) { return { bda:['py','sql','bd','np','dsa'], ai:['py','ml','np','dsa'], ac:['java','dsa','oop','sql'] }[_plcCourseKind(code)] || ['py','sql','dsa']; }
+function _plcBatchCourseCode(bid) {
+  try {
+    if (bid != null && typeof batchCourseId === 'function' && typeof courseCode === 'function') { const c = courseCode(batchCourseId(bid)); if (c) return c; }
+    if (currentUser && currentUser.role === 'student' && typeof courseCode === 'function') return courseCode(currentUser.course_id) || '';
+  } catch (e) {}
+  return '';
+}
+function _plcBatchCoding(cfg, bid) {
+  const v = cfg.coding && bid != null ? cfg.coding[String(bid)] : null;
+  return { cats: v && Array.isArray(v.cats) && v.cats.length ? v.cats : _plcDefaultCats(_plcBatchCourseCode(bid)), mods: v && Array.isArray(v.mods) ? v.mods.map(String) : [] };
+}
+function _plcBatchAreas(cfg, bid) {
+  const a = cfg.aiMock && cfg.aiMock.areas && bid != null ? cfg.aiMock.areas[String(bid)] : null;
+  return Array.isArray(a) && a.length ? a : _plcDefaultAreas(_plcBatchCourseCode(bid));
+}
+async function _plcLoadCodeQs(force) {
+  if (window._plcCQ && !force) return window._plcCQ;
+  try { const rows = await fetchAllRows(() => SB.from('coding_questions').select('id,title,language,difficulty,moduleId,hidden,schema')); window._plcCQ = rows || []; }
+  catch (e) { console.warn('plc code qs', e); window._plcCQ = []; }
+  return window._plcCQ;
+}
+function _plcCatOf(q) { if (!q || +q.moduleId !== PLC_MOD) return null; const m = /^([A-Z]{2,3}) · /.exec(q.title || ''); return m ? m[1] : null; }
+function _plcEligible(cfg, bid) {
+  const bc = _plcBatchCoding(cfg, bid), cats = new Set(bc.cats), mods = new Set(bc.mods);
+  return (window._plcCQ || []).filter(q => !q.hidden && (cats.has(_plcCatOf(q)) || (q.moduleId != null && mods.has(String(q.moduleId)) && +q.moduleId !== PLC_MOD)));
+}
+function _plcSolvedFor(rows, cfg, bid) {
+  const elig = _plcEligible(cfg, bid), ids = new Set(elig.map(q => String(q.id)));
+  const s = new Set();
+  (rows || []).forEach(r => { if (ids.has(String(r.questionId)) && (r.total || 0) > 0 && (r.passed || 0) >= r.total) s.add(String(r.questionId)); });
+  const target = Math.max(1, Math.min(cfg.codingTarget || 25, elig.length || (cfg.codingTarget || 25)));
+  return { n: s.size, target, available: elig.length };
+}
+
+// ── Readiness index with mock mode ──
+function _plcAiPct(a) { return a && a.data ? (+a.data.pct || 0) : null; }
+function _plcPRI(P, sv, reviews, cfg) {
+  if (typeof sv === 'number') sv = { n: sv, target: cfg.codingTarget || 25 };
+  const w = _plcWeights(cfg), mode = cfg.mockMode || 'ai';
+  const fac = _plcLatest(reviews, 'mock'), ai = _plcLatest(reviews, 'ai_mock'), prof = _plcLatest(reviews, 'profile');
+  const fv = fac ? _plcMockPct(fac) : null, av = _plcAiPct(ai);
+  let mv = 0, done = false, extra = '';
+  if (mode === 'faculty') { mv = fv || 0; done = !!fac; extra = fac ? (PLC_VERDICT[fac.data.verdict] || '') : 'Faculty mock not done yet'; }
+  else if (mode === 'ai') { mv = av || 0; done = !!ai; extra = ai ? (PLC_VERDICT[ai.data.verdict] || '') : 'AI mock not taken yet'; }
+  else {
+    const sh = Math.max(0, Math.min(100, cfg.aiShare == null ? 70 : +cfg.aiShare)) / 100;
+    mv = ai && fac ? Math.round(av * sh + fv * (1 - sh)) : (av != null ? av : (fv || 0));
+    done = !!(ai || fac);
+    extra = [ai ? `AI ${av}%` : null, fac ? `Faculty ${fv}%` : null].filter(Boolean).join(' · ') || 'Not done yet';
+  }
+  const parts = {
+    mcq:     { n:'Practice levels', v: P.index, done: true },
+    coding:  { n:'Placement coding', v: Math.min(100, Math.round(sv.n / sv.target * 100)), done: true, extra: `${sv.n}/${sv.target} problems` },
+    mock:    { n: mode === 'faculty' ? 'Mock interview (faculty)' : mode === 'ai' ? 'AI mock interview' : 'Mock interview (AI + faculty)', v: mv, done, extra },
+    profile: { n:'Profile checklist', v: _plcProfilePct(prof) || 0, done: !!prof, extra: prof ? `${PLC_PROFILE.filter(x => prof.data.items[x.k]).length}/${PLC_PROFILE.length} done` : 'Not checked yet' },
+  };
+  const tw = w.mcq + w.coding + w.mock + w.profile;
+  const pri = Math.round((parts.mcq.v * w.mcq + parts.coding.v * w.coding + parts.mock.v * w.mock + parts.profile.v * w.profile) / tw);
+  Object.keys(parts).forEach(k => parts[k].w = Math.round(w[k] / tw * 100));
+  return { pri, parts, mock: fac, ai, prof, coding: sv };
+}
+
+// ── STUDENT: placement coding section ──
+function _plcCodingHTML(cfg, rows) {
+  const bc = _plcBatchCoding(cfg, currentUser.batch_id);
+  const best = {}; (rows || []).forEach(r => { const k = String(r.questionId), v = (r.total || 0) ? (r.passed || 0) / r.total : 0; if (!(k in best) || v > best[k]) best[k] = v; });
+  const qs = window._plcCQ || [];
+  const cats = PLC_CODE_CATS.filter(c => bc.cats.includes(c.c));
+  const other = bc.mods.length ? qs.filter(q => !q.hidden && bc.mods.includes(String(q.moduleId)) && +q.moduleId !== PLC_MOD) : [];
+  const sv = _plcSolvedFor(rows, cfg, currentUser.batch_id);
+  const tab = window._plcCodeTab && (cats.some(c => c.c === window._plcCodeTab) || (window._plcCodeTab === 'MOD' && other.length)) ? window._plcCodeTab : (cats[0] ? cats[0].c : 'MOD');
+  const list = tab === 'MOD' ? other : qs.filter(q => !q.hidden && _plcCatOf(q) === tab);
+  const diffRank = { 'very-easy':0, easy:1, medium:2, hard:3 };
+  list.sort((a, b) => (diffRank[a.difficulty] ?? 2) - (diffRank[b.difficulty] ?? 2) || a.id - b.id);
+  const chip = q => { const b = best[String(q.id)], st = b == null ? '' : b >= 1 ? 'ok' : 'part';
+    return `<button class="plc-cq ${st}" onclick="_plcOpenCode(${q.id})"><span class="plc-cq-st">${st === 'ok' ? '✓' : st === 'part' ? Math.round(b * 100) + '%' : ''}</span>
+      <b>${escHtml(String(q.title || '').replace(/^[A-Z]{2,3} · /, ''))}</b><small class="plc-df ${escHtml(q.difficulty || '')}">${escHtml(q.difficulty || '')}</small></button>`; };
+  const tabs = cats.map(c => { const n = qs.filter(q => !q.hidden && _plcCatOf(q) === c.c), s = n.filter(q => best[String(q.id)] >= 1).length;
+    return `<button class="plc-ctab ${tab === c.c ? 'on' : ''}" onclick="window._plcCodeTab='${c.c}';renderStudentPlacement()">${c.ic} ${escHtml(c.n)} <em>${s}/${n.length}</em></button>`; }).join('')
+    + (other.length ? `<button class="plc-ctab ${tab === 'MOD' ? 'on' : ''}" onclick="window._plcCodeTab='MOD';renderStudentPlacement()">📚 Course modules <em>${other.filter(q => best[String(q.id)] >= 1).length}/${other.length}</em></button>` : '');
+  const cur = PLC_CODE_CATS.find(c => c.c === tab);
+  return `<div class="plc-sec"><h3>💻 Placement coding round</h3><span>${sv.n}/${sv.target} solved count towards readiness · chosen for your course</span></div>
+    <div class="plc-card" style="margin-bottom:22px"><div class="plc-ctabs">${tabs}</div>
+      <p class="d" style="margin:10px 0 12px">${cur ? escHtml(cur.d) : 'Coding problems your faculty added from your course modules.'} A problem counts when every test passes.</p>
+      <div class="plc-cqs">${list.map(chip).join('') || '<p class="d">No problems here yet. Ask your faculty to load the placement coding bank.</p>'}</div></div>`;
+}
+async function _plcOpenCode(id) {
+  window._plcBackToPlacement = true;
+  try { await openCodingQuestion(id); } catch (e) { toast('Could not open the problem: ' + (e.message || e), 'error'); }
+}
+
+// ── STUDENT: AI mock card + report ──
+function _plcAiCardHTML(cfg, P, R) {
+  const mode = cfg.mockMode || 'ai';
+  if (mode === 'faculty') return '';
+  const gated = cfg.aiMockGate && !P.mockReady;
+  const ai = R.ai, per = (cfg.aiMock && cfg.aiMock.perDay) || 2;
+  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  return `<div class="plc-card plc-aicard" style="margin-bottom:22px">
+    <div class="plc-aicard-main"><div class="plc-aimic">🎙️</div><div>
+      <h4 style="margin:0 0 4px">AI mock interview</h4>
+      <p class="d" style="margin:0">About 12 minutes, 7 questions: introduction, your project, ${escHtml(_plcBatchAreas(cfg, currentUser.batch_id).map(a => (PLC_AI_AREAS.find(x => x.c === a) || {}).n).filter(Boolean).slice(0, 4).join(', '))}, a work scenario and HR.
+      Answer aloud. Your camera is shown only to you and nothing is recorded; only the text of your answers is graded. You get a score and the exact points you missed. ${per} per day.</p>
+      ${hasSR ? '' : '<p class="d" style="color:#d97706;margin:6px 0 0">⚠️ Voice answers need Chrome or Edge. In this browser you can type your answers.</p>'}
+    </div></div>
+    <div class="plc-aicard-side">${ai ? `<div class="plc-ailast"><b>${_plcAiPct(ai)}%</b><span>last AI mock · ${new Date(ai.created_at).toLocaleDateString('en-IN', { dateStyle:'medium' })}</span><a onclick="_plcAiShowReport()">See feedback →</a></div>` : ''}
+      ${gated ? `<div class="plc-mockbadge no" style="margin:0">🔒 Unlocks when you are mock-ready (practice index ${cfg.mockIndex}+ and L${cfg.mockLevel} in every track).</div>`
+        : `<button class="plc-btn" style="--lc:#e11d48" onclick="_plcAiOpen()">${ai ? '🎙️ Take another AI mock' : '🎙️ Start AI mock interview'}</button>`}</div>
+  </div>`;
+}
+function _plcAiReportHTML(rv, forStaff) {
+  const d = rv && rv.data ? rv.data : {}; const items = d.items || [];
+  const bar = (n, v) => `<div class="plc-rb"><span>${n}</span><i><u style="width:${(+v || 0) * 10}%"></u></i><b>${+v || 0}/10</b></div>`;
+  const s = d.scores || {};
+  const missedN = items.reduce((a, x) => a + (x.missed || []).length, 0);
+  return `<div class="plc-airep">
+    <div class="plc-airep-top"><div class="plc-ring">${_plcRing(+d.pct || 0, 104, 10)}<div class="v"><b>${+d.pct || 0}</b><small>out of 100</small></div></div>
+      <div><div class="plc-tc-code">${forStaff ? 'AI MOCK INTERVIEW REPORT' : 'YOUR AI MOCK INTERVIEW'}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
+        <p class="d" style="margin:0">${escHtml(d.notes || '')}</p>
+        <p class="d" style="margin:6px 0 0;font-size:12px">${new Date(rv.created_at || Date.now()).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })} · ${d.delivery ? `${d.delivery.wpm} words/min · ${d.delivery.fillers} filler words` : ''} · graded by ${d.engine === 'groq' ? 'AI' : 'key-point match'}</p>
+        ${forStaff ? '' : `<button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="_plcAiSpeakFeedback()">🔊 Hear my feedback</button>`}</div></div>
+    <div class="plc-rbs">${bar('Technical knowledge', s.tech)}${bar('Problem solving', s.ps)}${bar('Project explanation', s.proj)}${bar('Communication', s.comm)}${bar('HR & attitude', s.hr)}</div>
+    <div class="plc-aisplit">
+      <div class="plc-aibox good"><h5>👍 What went well</h5><ul>${(d.strengths || []).map(x => `<li>${escHtml(x)}</li>`).join('') || '<li>Keep practising. Your strengths will show here.</li>'}</ul></div>
+      <div class="plc-aibox fix"><h5>🎯 Work on these before your next interview</h5><ul>${(d.improve || []).map(x => `<li>${escHtml(x)}</li>`).join('')}</ul></div>
+    </div>
+    <h4 style="margin:18px 0 8px">Question by question${missedN ? ` · <span style="color:#e11d48">${missedN} points missed</span>` : ''}</h4>
+    ${items.map((x, i) => `<details class="plc-aiq" ${i === 0 || (x.missed || []).length ? '' : ''}><summary><span class="plc-aiq-sc ${x.score >= 7 ? 'hi' : x.score >= 4 ? 'mid' : 'lo'}">${x.score}/10</span><span class="plc-aiq-a">${escHtml(x.area || '')}</span><b>${escHtml(x.q || '')}</b></summary>
+      ${(x.covered || []).length ? `<div class="plc-aiq-l ok"><b>✅ You covered</b><ul>${x.covered.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul></div>` : ''}
+      ${(x.missed || []).length ? `<div class="plc-aiq-l miss"><b>❌ You missed these points. Keep them in mind:</b><ul>${x.missed.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul></div>` : ''}
+      ${x.wrong ? `<div class="plc-aiq-l warn"><b>⚠️ Check this:</b> ${escHtml(x.wrong)}</div>` : ''}
+      ${x.tip ? `<div class="plc-aiq-l tip"><b>💡 Better answer:</b> ${escHtml(x.tip)}</div>` : ''}
+      <div class="plc-aiq-ans"><b>${forStaff ? 'Answer' : 'What you said'}${x.typed ? ' (typed)' : ''}:</b> ${escHtml(x.answer || '(no answer)')}</div></details>`).join('')}
+  </div>`;
+}
+function _plcAiShowReport(rv) {
+  rv = rv || (window._plcStu && window._plcStu.R.ai);
+  if (!rv) return;
+  window._plcAiLastReport = rv;
+  _plcModal(`<div class="plc-modal-h"><div></div><button class="plc-x" onclick="_plcCloseModal()">✕</button></div>${_plcAiReportHTML(rv, currentUser.role !== 'student')}`);
+  const box = document.querySelector('#plcModal .plc-modal-box'); if (box) box.style.width = 'min(860px,96vw)';
+}
+function _plcAiSpeakFeedback() {
+  const d = (window._plcAiLastReport || {}).data; if (!d || !window.speechSynthesis) return;
+  const items = d.items || [];
+  const txt = `You scored ${d.pct} out of 100. ${d.notes || ''} ` + (d.improve || []).map((x, i) => `Point ${i + 1}: ${x}.`).join(' ')
+    + ' ' + items.filter(x => (x.missed || []).length).slice(0, 3).map(x => `In the ${x.area} question you missed: ${x.missed.slice(0, 2).join(', and ')}.`).join(' ');
+  _plcSay(txt);
+}
+function _plcSay(t, onend) {
+  try {
+    const ss = window.speechSynthesis; if (!ss) { if (onend) onend(); return; }
+    ss.cancel(); const u = new SpeechSynthesisUtterance(String(t || '')); u.lang = 'en-IN'; u.rate = 1;
+    const v = ss.getVoices().find(v => /en[-_]IN/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+    if (onend) u.onend = onend; ss.speak(u);
+  } catch (e) { if (onend) onend(); }
+}
+
+// ── STUDENT: the interview room ──
+const _plcAI = { st: null };
+async function _plcAiCall(action, extra) {
+  const r = await fetch(PLC_MOCK_URL, { method:'POST', headers:{ 'Content-Type':'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(Object.assign({ action, token: currentUser.token }, extra || {})) });
+  let d = null; try { d = await r.json(); } catch (e) {}
+  if (!r.ok || !d || d.error) throw new Error((d && d.error) || ('Server error ' + r.status));
+  return d;
+}
+function _plcAiRoom(html) {
+  let m = document.getElementById('plcAiRoom');
+  if (!m) { m = document.createElement('div'); m.id = 'plcAiRoom'; m.className = 'plc plc-airoom'; document.body.appendChild(m); }
+  m.innerHTML = html; m.style.display = 'flex';
+}
+function _plcAiOpen() {
+  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  _plcAiRoom(`<div class="plc-air-box plc-air-intro">
+    <button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose()">✕</button>
+    <div class="plc-aimic big">🎙️</div><h2>AI mock interview</h2>
+    <p class="d">7 questions, about 12 minutes. The interviewer reads each question aloud. Press <b>Start answering</b>, speak as you would in a real interview, then press <b>Next</b>.</p>
+    <ul class="plc-air-rules">
+      <li>🎧 Sit somewhere quiet and allow the microphone.${hasSR ? '' : ' <b>Voice needs Chrome or Edge; here you will type.</b>'}</li>
+      <li>📷 Camera is optional and shown <b>only to you</b>, to practise eye contact and posture. Nothing is recorded or uploaded.</li>
+      <li>📝 Only the text of your answers is sent for grading. You can fix words the speech engine got wrong before moving on.</li>
+      <li>🎯 Each answer is checked against the points interviewers expect. You will see what you covered and what you missed.</li>
+    </ul>
+    <label class="plc-air-cam"><input type="checkbox" id="plcAiCamOn" checked> Show my camera (self-view only)</label>
+    <div class="plc-row" style="justify-content:center;margin-top:14px"><button class="plc-btn" style="--lc:#e11d48" id="plcAiGo" onclick="_plcAiStart()">Start interview →</button></div>
+  </div>`);
+}
+async function _plcAiStart() {
+  const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = 'Preparing your questions…'; }
+  const cam = document.getElementById('plcAiCamOn') && document.getElementById('plcAiCamOn').checked;
+  try {
+    const d = await _plcAiCall('start');
+    _plcAI.st = { sid: d.sessionId, qs: d.questions, i: 0, ans: d.questions.map(q => ({ id: q.id, text: '', seconds: 0, typed: false })), stream: null, rec: null, listening: false, t0: 0, timer: null, left: d.left };
+  } catch (e) { toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } return; }
+  if (cam && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try { _plcAI.st.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false }); } catch (e) { toast('Camera not available, continuing with audio only', 'info'); }
+  }
+  _plcAiQ();
+}
+function _plcAiQ() {
+  const S = _plcAI.st; if (!S) return;
+  const q = S.qs[S.i], a = S.ans[S.i], hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  _plcAiRoom(`<div class="plc-air-box plc-air-q">
+    <div class="plc-air-head"><span class="plc-tc-code">QUESTION ${S.i + 1} OF ${S.qs.length} · ${escHtml(q.area)}</span>
+      <div class="plc-air-dots">${S.qs.map((_, j) => `<i class="${j < S.i ? 'd' : j === S.i ? 'c' : ''}"></i>`).join('')}</div>
+      <button class="plc-x" onclick="_plcAiQuit()">✕</button></div>
+    <div class="plc-air-grid">
+      <div class="plc-air-cam-v">${S.stream ? '<video id="plcAiVid" autoplay muted playsinline></video>' : '<div class="plc-air-nocam">🎙️<br><span>Audio only</span></div>'}<div class="plc-air-live" id="plcAiLive"></div></div>
+      <div class="plc-air-side">
+        <div class="plc-air-qt">${escHtml(q.text)}</div>
+        <button class="plc-air-again" onclick="_plcSay(${JSON.stringify(q.text).replace(/"/g, '&quot;')})">🔊 Read it again</button>
+        <div class="plc-air-tbar"><i id="plcAiTb"></i></div><div class="plc-air-tt"><span id="plcAiTt">${q.seconds}s suggested</span><span id="plcAiWc"></span></div>
+        <textarea id="plcAiTxt" class="plc-ta" rows="7" placeholder="${hasSR ? 'Your words appear here as you speak. You can fix mistakes.' : 'Type your answer here.'}" oninput="_plcAiWc()">${escHtml(a.text)}</textarea>
+        <div class="plc-row" style="justify-content:space-between;margin-top:10px">
+          ${hasSR ? `<button class="plc-btn plc-air-mic" id="plcAiMic" style="--lc:#e11d48" onclick="_plcAiMic()">🎙️ Start answering</button>` : `<button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiTypeStart()">⏱️ Start timer</button>`}
+          <div class="plc-row"><button class="btn btn-outline btn-sm" onclick="_plcAiNext(true)">Skip</button>
+          <button class="plc-btn" style="--lc:#16a34a" onclick="_plcAiNext()">${S.i + 1 < S.qs.length ? 'Next question →' : 'Finish & get feedback ✓'}</button></div>
+        </div>
+      </div>
+    </div></div>`);
+  if (S.stream) { const v = document.getElementById('plcAiVid'); if (v) v.srcObject = S.stream; }
+  _plcAiWc();
+  _plcSay(q.text);
+}
+function _plcAiWc() { const t = document.getElementById('plcAiTxt'), w = document.getElementById('plcAiWc'); if (t && w) { const n = t.value.split(/\s+/).filter(Boolean).length; w.textContent = n + ' words'; } }
+function _plcAiTick() {
+  const S = _plcAI.st; if (!S || !S.t0) return;
+  const q = S.qs[S.i], el = (Date.now() - S.t0) / 1000, tb = document.getElementById('plcAiTb'), tt = document.getElementById('plcAiTt');
+  if (tb) { tb.style.width = Math.min(100, el / q.seconds * 100) + '%'; tb.style.background = el > q.seconds ? '#e11d48' : ''; }
+  if (tt) tt.textContent = `${Math.floor(el / 60)}:${String(Math.floor(el % 60)).padStart(2, '0')} / ${Math.floor(q.seconds / 60)}:${String(q.seconds % 60).padStart(2, '0')}`;
+  if (el > q.seconds + 60 && S.listening) { _plcAiStopMic(); toast('Time is up for this question. Press Next.', 'info'); }
+}
+function _plcAiTypeStart() { const S = _plcAI.st; if (!S.t0) { S.t0 = Date.now(); S.timer = setInterval(_plcAiTick, 500); } const t = document.getElementById('plcAiTxt'); if (t) t.focus(); }
+function _plcAiMic() { const S = _plcAI.st; if (S.listening) _plcAiStopMic(); else _plcAiStartMic(); }
+function _plcAiStartMic() {
+  const S = _plcAI.st, SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  if (!S.t0) { S.t0 = Date.now(); S.timer = setInterval(_plcAiTick, 500); }
+  const rec = new SR(); rec.lang = 'en-IN'; rec.continuous = true; rec.interimResults = true;
+  const ta = document.getElementById('plcAiTxt'); let base = ta ? ta.value.trim() : '';
+  rec.onresult = ev => {
+    let fin = '', intr = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) fin += r[0].transcript + ' '; else intr += r[0].transcript; }
+    if (fin) { base = (base + ' ' + fin).replace(/\s+/g, ' ').trim(); const t = document.getElementById('plcAiTxt'); if (t) t.value = base; _plcAiWc(); }
+    const lv = document.getElementById('plcAiLive'); if (lv) lv.textContent = intr;
+  };
+  rec.onerror = e => { if (e.error === 'not-allowed') { toast('Microphone blocked. Allow it in the address bar, or type your answer.', 'error'); _plcAiStopMic(); } };
+  rec.onend = () => { if (S.listening && S.rec === rec) { const t = document.getElementById('plcAiTxt'); base = t ? t.value.trim() : base; try { rec.start(); } catch (e) {} } };
+  const ta2 = document.getElementById('plcAiTxt'); if (ta2) ta2.addEventListener('input', () => { base = ta2.value.trim(); });
+  S.rec = rec; S.listening = true;
+  try { rec.start(); } catch (e) {}
+  const b = document.getElementById('plcAiMic'); if (b) { b.textContent = '⏹ Stop'; b.classList.add('rec'); }
+}
+function _plcAiStopMic() {
+  const S = _plcAI.st; if (!S) return; S.listening = false;
+  try { S.rec && S.rec.stop(); } catch (e) {} S.rec = null;
+  const b = document.getElementById('plcAiMic'); if (b) { b.textContent = '🎙️ Continue answering'; b.classList.remove('rec'); }
+  const lv = document.getElementById('plcAiLive'); if (lv) lv.textContent = '';
+}
+function _plcAiSave(skip) {
+  const S = _plcAI.st, a = S.ans[S.i], t = document.getElementById('plcAiTxt');
+  _plcAiStopMic(); if (S.timer) clearInterval(S.timer);
+  a.text = skip ? '' : (t ? t.value.trim() : '');
+  a.seconds = S.t0 ? Math.round((Date.now() - S.t0) / 1000) : Math.round(a.text.split(/\s+/).length / 2.2);
+  a.typed = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+  S.t0 = 0; S.timer = null;
+}
+function _plcAiNext(skip) {
+  const S = _plcAI.st; if (!S) return;
+  const t = document.getElementById('plcAiTxt');
+  if (!skip && t && t.value.trim().split(/\s+/).filter(Boolean).length < 5) { if (!confirm('Your answer is very short. Move on anyway?')) return; }
+  _plcAiSave(skip);
+  if (S.i + 1 < S.qs.length) { S.i++; _plcAiQ(); } else _plcAiSubmit();
+}
+async function _plcAiSubmit() {
+  const S = _plcAI.st; if (!S) return;
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+  _plcAiRoom(`<div class="plc-air-box plc-air-intro"><div class="plc-aimic big spin">🧠</div><h2>Grading your interview…</h2><p class="d">Checking every answer against the points interviewers look for. This takes about 10–20 seconds.</p></div>`);
+  try {
+    const d = await _plcAiCall('grade', { sessionId: S.sid, answers: S.ans });
+    _plcAI.st = null;
+    window._plcAiLastReport = d.review;
+    _plcAiRoom(`<div class="plc-air-box plc-air-rep"><button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose(true)">✕</button>${_plcAiReportHTML(d.review)}
+      <div class="plc-row" style="justify-content:center;margin-top:16px"><button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiClose(true)">Back to Placement Prep</button></div></div>`);
+    setTimeout(_plcAiSpeakFeedback, 600);
+  } catch (e) {
+    _plcAiRoom(`<div class="plc-air-box plc-air-intro"><h2>Could not grade the interview</h2><p class="d">${escHtml(e.message)}</p>
+      <div class="plc-row" style="justify-content:center"><button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiSubmit()">Try again</button><button class="btn btn-outline btn-sm" onclick="_plcAiClose()">Close</button></div></div>`);
+  }
+}
+function _plcAiQuit() { if (confirm('Leave the interview? Your answers so far will not be graded.')) _plcAiClose(); }
+function _plcAiClose(refresh) {
+  const S = _plcAI.st;
+  if (S) { try { S.listening = false; S.rec && S.rec.stop(); } catch (e) {} if (S.timer) clearInterval(S.timer); if (S.stream) S.stream.getTracks().forEach(t => t.stop()); }
+  _plcAI.st = null;
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  const m = document.getElementById('plcAiRoom'); if (m) m.style.display = 'none';
+  if (refresh && typeof studentNav === 'function') studentNav('placement');
+}
+
+// ── FACULTY / COORDINATOR: per-batch picks (coding categories, extra modules, AI interview areas) ──
+function _plcBatchPickHTML(cfg, bid) {
+  if (!bid) return '<p class="d" style="margin:10px 0 0">Pick a batch to choose its coding categories and AI interview topics.</p>';
+  const bc = _plcBatchCoding(cfg, bid), areas = _plcBatchAreas(cfg, bid), code = _plcBatchCourseCode(bid);
+  const qs = window._plcCQ || [];
+  const modIds = [...new Set(qs.filter(q => q.moduleId != null && +q.moduleId !== PLC_MOD && !q.hidden).map(q => String(q.moduleId)))];
+  const mods = (cache.modules || []).filter(m => modIds.includes(String(m.id)));
+  const cnt = c => qs.filter(q => !q.hidden && _plcCatOf(q) === c).length;
+  return `<div class="plc-pick">
+    <p class="d" style="margin:12px 0 6px"><b>💻 Placement coding</b> for this batch${code ? ` (${escHtml(code)} default: ${_plcDefaultCats(code).join(', ')})` : ''}</p>
+    <div id="plcCodePick">${PLC_CODE_CATS.map(c => `<span class="plc-tgl ${bc.cats.includes(c.c) ? 'on' : ''}" data-c="${c.c}" onclick="this.classList.toggle('on')">${c.ic} ${escHtml(c.n)} · ${cnt(c.c)}</span>`).join('')}</div>
+    ${mods.length ? `<p class="d" style="margin:10px 0 6px">Also count coding problems from these course modules (optional)</p>
+    <div id="plcModPick">${mods.map(m => `<span class="plc-tgl ${bc.mods.includes(String(m.id)) ? 'on' : ''}" data-m="${m.id}" onclick="this.classList.toggle('on')">${escHtml(m.name || ('Module ' + m.id))} · ${qs.filter(q => String(q.moduleId) === String(m.id) && !q.hidden).length}</span>`).join('')}</div>` : ''}
+    <p class="d" style="margin:12px 0 6px"><b>🎙️ AI interview topics</b> for this batch (plus introduction, project, scenario and HR)</p>
+    <div id="plcAreaPick">${PLC_AI_AREAS.map(a => `<span class="plc-tgl ${areas.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</span>`).join('')}</div>
+  </div>`;
+}
+function _plcReadBatchPicks(next) {
+  const bid = window._plcBatch; if (!bid || !document.getElementById('plcCodePick')) return true;
+  const cats = [...document.querySelectorAll('#plcCodePick .plc-tgl.on')].map(x => x.dataset.c);
+  const mods = [...document.querySelectorAll('#plcModPick .plc-tgl.on')].map(x => x.dataset.m);
+  const areas = [...document.querySelectorAll('#plcAreaPick .plc-tgl.on')].map(x => x.dataset.a);
+  if (!cats.length && !mods.length) { toast('Pick at least one coding category or module', 'error'); return false; }
+  if (!areas.length) { toast('Pick at least one AI interview topic', 'error'); return false; }
+  next.coding = next.coding || {}; next.coding[String(bid)] = { cats, mods };
+  next.aiMock = next.aiMock || {}; next.aiMock.areas = next.aiMock.areas || {}; next.aiMock.areas[String(bid)] = areas;
+  return true;
+}
+function _plcModeHTML(cfg) {
+  const m = cfg.mockMode || 'ai', ai = cfg.aiMock || {};
+  return `<div class="plc-row" style="margin-top:10px">
+    <label class="plc-lbl">Mock interview counts <select id="plcMode" onchange="document.getElementById('plcShareL').style.display=this.value==='both'?'':'none'">${Object.entries(PLC_MODE_N).map(([k, v]) => `<option value="${k}" ${m === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label class="plc-lbl" id="plcShareL" style="${m === 'both' ? '' : 'display:none'}">AI share of mock % <input id="plcShare" type="number" min="0" max="100" value="${cfg.aiShare == null ? 70 : cfg.aiShare}" style="width:58px"></label>
+    <label class="plc-lbl">AI mocks per student per day <input id="plcPerDay" type="number" min="1" max="10" value="${ai.perDay || 2}" style="width:52px"></label>
+    <label class="plc-lbl">Technical questions per AI mock <input id="plcTechN" type="number" min="2" max="6" value="${ai.techQuestions || 3}" style="width:52px"></label>
+    <label class="plc-lbl"><input id="plcGate" type="checkbox" ${cfg.aiMockGate ? 'checked' : ''}> AI mock only after mock-ready</label>
+  </div>
+  <p class="d" style="margin:6px 0 0;font-size:12px">With <b>Both</b>, a student who has only an AI mock (no faculty mock yet) gets the AI score for the whole mock part.</p>`;
+}
+function _plcReadMode(next) {
+  const g = id => document.getElementById(id); if (!g('plcMode')) return true;
+  const share = parseInt(g('plcShare').value, 10), per = parseInt(g('plcPerDay').value, 10), tn = parseInt(g('plcTechN').value, 10);
+  if (!(share >= 0 && share <= 100)) { toast('AI share must be 0–100', 'error'); return false; }
+  next.mockMode = g('plcMode').value; next.aiShare = share; next.aiMockGate = g('plcGate').checked;
+  next.aiMock = next.aiMock || {}; next.aiMock.perDay = Math.max(1, Math.min(10, per || 2)); next.aiMock.techQuestions = Math.max(2, Math.min(6, tn || 3));
+  return true;
+}
+async function _plcSaveBatchPicks() {
+  const cfg = await _plcCfg(true), next = JSON.parse(JSON.stringify(cfg));
+  if (!_plcReadBatchPicks(next)) return;
+  if (!(await _plcSaveCfgValue(next))) return;
+  toast('Saved for this batch', 'success'); renderAdminPlacement();
+}
+function _plcAiStaffReport(i) { const d = window._plcAdminData[i]; if (d && d.R.ai) _plcAiShowReport(d.R.ai); }
+
+// Coding page: "Back" returns to Placement Prep when the problem was opened from there.
+(function () {
+  const _n = window.studentNav;
+  if (typeof _n === 'function') window.studentNav = function (sec) {
+    if (sec === 'coding' && window._plcBackToPlacement) { window._plcBackToPlacement = false; return _n.call(this, 'placement'); }
+    if (sec !== 'coding') window._plcBackToPlacement = false;
+    return _n.apply(this, arguments);
+  };
+})();
+
+// ── Staff writes go through the server (the public key cannot write config / coordinators after the lockdown) ──
+async function _plcStaffCall(action, extra) {
+  if (!currentUser || !currentUser.token) throw new Error('Please log out and log in again.');
+  return await _plcAiCall(action, extra);
+}
+async function _plcSaveCfgValue(next) {
+  try { await _plcStaffCall('cfg_save', { value: next }); }
+  catch (e) {
+    // Server not deployed yet: fall back to the direct write (works only before the lockdown).
+    const { error } = await SB.from('config').update({ value: JSON.stringify(next) }).eq('key', 'placement_cfg');
+    if (error) { toast('Could not save: ' + (e.message || e), 'error'); return false; }
+  }
+  _plcCfgCache = null; return true;
+}
+async function _plcReviewInsert(row) {
+  try { await _plcStaffCall('review_save', { studentId: row.student_id, kind: row.kind, data: row.data }); return { error: null }; }
+  catch (e) { return { error: { message: e.message || String(e) } }; }
 }
 
 </script>
