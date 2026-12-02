@@ -24779,5 +24779,335 @@ async function _plcReviewInsert(row) {
 }
 
 </script>
+<script id="asgnProjScript">
+// ════════════════════════════════════════════════════════════════
+// PROJECT ASSIGNMENTS (2026-12-02): GitHub repo + Google Drive folder per student
+// · type 'project': two required links, checks before submit, resubmit until the deadline
+//   (each resubmission is a new row; the latest one counts and is graded).
+// · Staff grading: latest submission per student, link buttons, not-submitted list, CSV.
+// ════════════════════════════════════════════════════════════════
+const PRJ_GH = /^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/?(\S*)?$/i;
+const PRJ_GD = /^https:\/\/(drive|docs)\.google\.com\/\S+$/i;
+const PRJ_OPT = /^https:\/\/(github\.com|drive\.google\.com|docs\.google\.com|colab\.research\.google\.com|(www\.)?youtube\.com|youtu\.be|(www\.)?loom\.com)\/\S*$/i;
+const PRJ_CHECKS = [
+  { k:'public',  t:'My GitHub repository is public (or shared with my faculty).' },
+  { k:'shared',  t:'My Google Drive folder is shared as "Anyone with the link → Viewer".' },
+  { k:'files',   t:'The repo has README.md, the notebook and data_cleaning.py; the Drive folder has my PDF reports.' },
+  { k:'own',     t:'This is my own work.' },
+];
+function _prjParse(content) { try { const v = JSON.parse(content); return v && v.kind === 'project' ? v : null; } catch (e) { return null; } }
+function _prjLatest(subs) {   // latest row per student
+  const by = {};
+  (subs || []).forEach(s => { const k = String(s.studentId), cur = by[k]; if (!cur || String(s.submittedAt) > String(cur.submittedAt)) by[k] = s; });
+  return by;
+}
+function _prjLinksHTML(p, compact) {
+  const b = (u, ic, t) => u ? `<a href="${escHtml(u)}" target="_blank" rel="noopener" class="btn btn-sm ${compact ? 'btn-outline' : 'btn-accent'}" style="text-decoration:none;margin:0 6px 6px 0">${ic} ${t}</a>` : '';
+  return `${b(p.github, '🐙', 'GitHub repo')}${b(p.drive, '📁', 'Drive folder')}${b(p.colab, '📓', 'Notebook')}${b(p.video, '🎬', 'Demo video')}${p.notes ? `<div style="font-size:12.5px;color:var(--text2);margin-top:4px;white-space:pre-wrap">📝 ${escHtml(p.notes)}</div>` : ''}`;
+}
+
+// Student: newest submission wins (a student may resubmit a project before the deadline).
+(function () {
+  const _r = window.renderStudentAssignments;
+  if (typeof _r === 'function') window.renderStudentAssignments = async function () {
+    const out = await _r.apply(this, arguments);
+    try {
+      const { data } = await SB.from('submissions').select('*').eq('studentId', currentUser.id);
+      const by = {}; (data || []).forEach(s => { const c = by[s.assignmentId]; if (!c || String(s.submittedAt) > String(c.submittedAt)) by[s.assignmentId] = s; });
+      Object.keys(window._asgnMeta || {}).forEach(id => { if (by[id]) window._asgnMeta[id].submission = by[id]; });
+    } catch (e) {}
+    return out;
+  };
+  const _d = window.openAssignmentDetail;
+  if (typeof _d === 'function') window.openAssignmentDetail = function (id) {
+    const meta = (window._asgnMeta && window._asgnMeta[id]) || {};
+    if ((meta.type || '') !== 'project') return _d.apply(this, arguments);
+    return _prjDetail(id, false);
+  };
+  const _s = window.submitAssignment;
+  if (typeof _s === 'function') window.submitAssignment = function (id) {
+    const meta = (window._asgnMeta && window._asgnMeta[id]) || {};
+    if ((meta.type || '') !== 'project') return _s.apply(this, arguments);
+    return _prjSubmit(id);
+  };
+  const _c = window.openCreateAssignment;
+  if (typeof _c === 'function') window.openCreateAssignment = async function (a) {
+    const r = await _c.apply(this, arguments);
+    const sel = document.getElementById('asnType');
+    if (sel && !sel.querySelector('option[value="project"]')) {
+      const o = document.createElement('option'); o.value = 'project'; o.textContent = '🚀 Project (GitHub repo + Drive folder)'; sel.appendChild(o);
+      const rec = a && typeof a === 'object' ? a : null;
+      if (rec && rec.type === 'project') sel.value = 'project';
+      else if (typeof a === 'string' || typeof a === 'number') SB.from('assignments').select('type').eq('id', a).maybeSingle().then(({ data }) => { if (data && data.type === 'project') sel.value = 'project'; });
+    }
+    return r;
+  };
+  const _g = window.openGradeAssignment;
+  if (typeof _g === 'function') window.openGradeAssignment = async function (id) {
+    const { data: asn } = await SB.from('assignments').select('*').eq('id', id).maybeSingle();
+    if (!asn || asn.type !== 'project') return _g.apply(this, arguments);
+    return _prjGrade(asn);
+  };
+})();
+
+function _prjClose() { const m = document.getElementById('prjRoom'); if (m) m.remove(); document.body.style.overflow = ''; }
+function _prjDetail(id, editing) {
+  const meta = (window._asgnMeta && window._asgnMeta[id]) || {};
+  const full = (window._asgnFull && window._asgnFull[id]) || '';
+  const sub = meta.submission || null, p = sub ? (_prjParse(sub.content) || { github: sub.content }) : null;
+  const dl = meta.deadline ? new Date(meta.deadline) : null, open = !dl || dl > new Date();
+  const graded = sub && sub.marks != null;
+  const ds = (/(https:\/\/drive\.google\.com\/\S+)/.exec(full) || [])[1];
+  const left = dl ? dl - new Date() : 0;
+  const leftTxt = !dl ? '' : left <= 0 ? 'Deadline passed' : left < 864e5 ? `${Math.floor(left / 36e5)} h ${Math.floor(left % 36e5 / 6e4)} min left` : `${Math.ceil(left / 864e5)} days left`;
+  const form = (!sub || editing) && open && !graded;
+  const v = k => escHtml((p && p[k]) || '');
+  const inp = (idn, lab, ph, k, req) => `<label class="prjr-f"><span>${lab}${req ? ' <b>*</b>' : ''}</span><input id="${idn}" placeholder="${ph}" value="${v(k)}"></label>`;
+  _prjClose();
+  const m = document.createElement('div'); m.id = 'prjRoom'; m.className = 'prjr'; document.body.appendChild(m); document.body.style.overflow = 'hidden';
+  m.innerHTML = `
+    <div class="prjr-top"><button class="prjr-back" onclick="_prjClose()">← Back to assignments</button>
+      <div class="prjr-tt">🚀 ${escHtml(meta.title || '')}</div>
+      ${dl ? `<span class="prjr-due ${left <= 0 ? 'bad' : left < 864e5 ? 'warn' : ''}">⏰ ${escHtml(leftTxt)}</span>` : ''}</div>
+    <div class="prjr-wrap">
+      <main class="prjr-main">${_prjBriefHTML(full, meta, id, ds)}</main>
+      <aside class="prjr-side"><div class="prjr-card" id="prjSubmitBox">
+        <div class="prjr-sh"><b>📤 Your submission</b>${sub ? '<span class="prjr-pill ok">✅ Submitted</span>' : (open ? '<span class="prjr-pill">🕐 Pending</span>' : '<span class="prjr-pill bad">⛔ Overdue</span>')}</div>
+        ${dl ? `<div class="prjr-dl">Due <b>${dl.toLocaleString('en-IN', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</b>${meta.maxMarks ? ` · ${meta.maxMarks} marks` : ''}</div>` : ''}
+        ${sub && !form ? `<div class="prjr-done"><div class="prjr-small">Submitted ${new Date(sub.submittedAt).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })}</div>${_prjLinksHTML(p, true)}
+          ${graded ? `<div class="prjr-score">Score <b>${sub.marks}${meta.maxMarks ? '/' + meta.maxMarks : ''}</b>${sub.feedback ? `<div class="prjr-small">${escHtml(sub.feedback)}</div>` : ''}</div>` : `<div class="prjr-small">⏳ Awaiting grading${open ? '. You can still update your links.' : ''}</div>`}
+          ${open && !graded ? `<button class="prjr-btn" onclick="_prjDetail('${id}', true)">✏️ Update my links</button>` : ''}</div>` : ''}
+        ${form ? `
+          ${inp('prjGh', '🐙 GitHub repository', 'https://github.com/username/eda-capstone', 'github', 1)}
+          ${inp('prjGd', '📁 Google Drive folder', 'https://drive.google.com/drive/folders/…', 'drive', 1)}
+          ${inp('prjCo', '📓 Colab notebook', 'optional', 'colab')}
+          ${inp('prjVi', '🎬 Demo video', 'optional: YouTube / Loom / Drive', 'video')}
+          <label class="prjr-f"><span>📝 Note for faculty</span><textarea id="prjNo" rows="2" placeholder="optional">${v('notes')}</textarea></label>
+          <div class="prjr-cks">${PRJ_CHECKS.map(c => `<label><input type="checkbox" class="prj-ck" data-k="${c.k}" ${p && p.checks && p.checks[c.k] ? 'checked' : ''}> <span>${escHtml(c.t)}</span></label>`).join('')}</div>
+          <button class="prjr-btn" onclick="submitAssignment('${id}')">${sub ? '💾 Update submission' : '✅ Submit project'}</button>
+          <div class="prjr-small" style="text-align:center;margin-top:6px">You can update until the deadline. The latest one is graded.</div>` : ''}
+        ${!sub && !form ? '<div class="prjr-small" style="color:#f87171">The deadline has passed.</div>' : ''}
+      </div>
+      ${ds ? `<a class="prjr-card prjr-ds" href="${escHtml(ds)}" target="_blank" rel="noopener">📂 <div><b>Dataset</b><span>ecommerce-transactions-raw.csv · Google Drive</span></div>→</a>` : ''}
+      </aside>
+    </div>`;
+  m.querySelectorAll('.prjb-pane').forEach(pn => { const all = pn.querySelectorAll('.prjb-ck input'); if (!all.length) return; const n = [...all].filter(x => x.checked).length; const bar = pn.querySelector('.prjb-prog i'), lb = pn.querySelector('.prjb-progt'); if (bar) bar.style.width = n / all.length * 100 + '%'; if (lb) lb.textContent = `${n} of ${all.length} done`; });
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') _prjClose(); });
+}
+(function () {
+  if (document.getElementById('prjRoomCss')) return;
+  const st = document.createElement('style'); st.id = 'prjRoomCss';
+  st.textContent = `
+.prjr{position:fixed;inset:0;z-index:9000;background:#0b0f24;overflow:auto;font-family:'Inter',sans-serif}
+.prjr-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;background:rgba(11,15,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.prjr-back{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:#a5b4fc;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
+.prjr-tt{flex:1;font-weight:800;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prjr-due{font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#e8e8ff}
+.prjr-due.warn{background:rgba(251,191,36,.16);color:#fde68a}.prjr-due.bad{background:rgba(248,113,113,.16);color:#fecaca}
+.prjr-wrap{max-width:1320px;margin:0 auto;padding:22px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.prjr-main .prjb-tabs{top:58px;background:#0b0f24}
+.prjr-side{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+.prjr-card{background:#141936;border:1px solid rgba(139,92,246,.3);border-radius:18px;padding:16px;color:#d6d6ec;text-decoration:none}
+.prjr-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.prjr-sh b{font-size:15px;color:#fff}
+.prjr-pill{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(99,102,241,.2);color:#c7d2fe}
+.prjr-pill.ok{background:rgba(34,197,94,.18);color:#86efac}.prjr-pill.bad{background:rgba(248,113,113,.18);color:#fecaca}
+.prjr-dl{font-size:12.5px;color:#9a9abf;margin-bottom:12px}.prjr-dl b{color:#fff}
+.prjr-f{display:block;margin-bottom:10px}.prjr-f span{display:block;font-size:12px;font-weight:800;color:#c7c7e8;margin-bottom:4px}.prjr-f span b{color:#f87171}
+.prjr-f input,.prjr-f textarea{width:100%;box-sizing:border-box;background:#0b0f24;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 11px;color:#fff;font:inherit;font-size:13px;resize:vertical}
+.prjr-f input:focus,.prjr-f textarea:focus{outline:none;border-color:#8b5cf6}
+.prjr-cks{border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;margin:4px 0 12px}
+.prjr-cks label{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#c7c7e8;padding:4px 0;cursor:pointer}.prjr-cks input{margin-top:2px;accent-color:#8b5cf6}
+.prjr-btn{display:block;width:100%;border:0;cursor:pointer;padding:12px;border-radius:12px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#5b5bf7,#8b5cf6);box-shadow:0 12px 24px -12px #8b5cf6;margin-top:6px}
+.prjr-small{font-size:12px;color:#9a9abf;margin:6px 0}
+.prjr-score{margin:10px 0;font-size:14px;color:#fff}.prjr-score b{color:#86efac;font-size:18px}
+.prjr-ds{display:flex;align-items:center;gap:12px;font-size:22px}.prjr-ds div{flex:1;font-size:13px}.prjr-ds b{display:block;color:#fff}.prjr-ds span{font-size:11.5px;color:#9a9abf}
+@media(max-width:960px){.prjr-wrap{grid-template-columns:1fr}.prjr-side{position:static}.prjr-main .prjb-tabs{top:52px}}`;
+  document.head.appendChild(st);
+})();
+
+async function _prjSubmit(id) {
+  const g = x => (document.getElementById(x)?.value || '').trim();
+  const p = { kind:'project', github: g('prjGh').replace(/\.git$/, ''), drive: g('prjGd'), colab: g('prjCo'), video: g('prjVi'), notes: g('prjNo').slice(0, 1000), checks: {} };
+  if (!PRJ_GH.test(p.github)) return toast('Paste your GitHub repository link, like https://github.com/username/repo', 'error');
+  if (!PRJ_GD.test(p.drive)) return toast('Paste your Google Drive folder link (drive.google.com)', 'error');
+  for (const k of ['colab', 'video']) if (p[k] && !PRJ_OPT.test(p[k])) return toast('The optional links must be Colab, Drive, GitHub, YouTube or Loom links', 'error');
+  document.querySelectorAll('.prj-ck').forEach(c => p.checks[c.dataset.k] = c.checked);
+  const miss = PRJ_CHECKS.filter(c => !p.checks[c.k]);
+  if (miss.length) return toast('Please confirm: ' + miss[0].t, 'error');
+  const meta = (window._asgnMeta && window._asgnMeta[id]) || {};
+  if (meta.deadline && new Date(meta.deadline) < new Date()) return toast('The deadline has passed.', 'error');
+  const { error } = await SB.from('submissions').insert({ assignmentId: id, studentId: currentUser.id, content: JSON.stringify(p), submittedAt: new Date().toISOString(), status: 'submitted' });
+  if (error) return toast('Submit failed: ' + error.message, 'error');
+  toast(meta.submission ? '✅ Links updated. Your latest submission will be graded.' : '✅ Project submitted!', 'success');
+  _prjClose(); studentNav('assignments');
+}
+
+// Staff: one row per student (latest), link buttons, who has not submitted, CSV export.
+async function _prjGrade(asn) {
+  const { data: raw } = await SB.from('submissions').select('*').eq('assignmentId', asn.id);
+  if (!cache.students) { try { await loadStudentsCache(); } catch (e) {} }
+  if (!cache.batches && typeof loadBatchesCache === 'function') { try { await loadBatchesCache(); } catch (e) {} }
+  await loadAssignmentScopeCache();
+  let studs = (cache.students || []).filter(s => s.status !== 'inactive' && assignmentVisibleFor(asn.id, s.course_id != null ? s.course_id : (typeof batchCourseId === 'function' ? batchCourseId(s.batch_id) : null), s.batch_id));
+  if (currentUser?.role === 'coordinator' && typeof coordCanSeeStudent === 'function') studs = studs.filter(s => coordCanSeeStudent(s));
+  const ids = new Set(studs.map(s => String(s.id)));
+  const latest = _prjLatest((raw || []).filter(s => ids.has(String(s.studentId))));
+  const count = {}; (raw || []).forEach(s => count[s.studentId] = (count[s.studentId] || 0) + 1);
+  const late = s => asn.deadline && String(s.submittedAt) > new Date(asn.deadline).toISOString();
+  const done = studs.filter(s => latest[String(s.id)]), notDone = studs.filter(s => !latest[String(s.id)]);
+  window._prjCsv = { asn, studs, latest };
+  const modal = document.getElementById('modalGenericInner');
+  modal.innerHTML = `
+    <div class="modal-box" style="max-width:860px;max-height:88vh;overflow-y:auto">
+      <div class="modal-header"><h3>✏️ Grade: ${escHtml(asn.title)}</h3></div>
+      <div class="modal-body" style="padding:20px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+          <span class="badge badge-green">✅ ${done.length} submitted</span><span class="badge badge-red">⏳ ${notDone.length} not yet</span>
+          <span class="badge badge-blue">🎯 ${done.filter(s => latest[String(s.id)].marks != null).length} graded</span>
+          <span style="flex:1"></span><button class="btn btn-outline btn-sm" onclick="_prjCsvDl()">⬇ CSV of links & marks</button>
+        </div>
+        ${done.sort((a, b) => String(a.name).localeCompare(String(b.name))).map(st => { const s = latest[String(st.id)], p = _prjParse(s.content) || { github: s.content };
+          return `<div style="border:1px solid var(--border);border-radius:var(--r2);padding:14px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+              <div style="flex:1;min-width:180px"><b>${escHtml(st.name || st.id)}</b> <span style="font-size:11px;color:var(--text3)">${escHtml(String(st.id))}</span>
+                <div style="font-size:11px;color:var(--text3)">${new Date(s.submittedAt).toLocaleString('en-IN')}${count[st.id] > 1 ? ` · updated ${count[st.id] - 1}×` : ''}${late(s) ? ' · <b style="color:#f87171">LATE</b>' : ''}</div></div>
+              ${s.marks != null ? `<span class="badge badge-green">✅ ${s.marks}${asn.maxMarks ? '/' + asn.maxMarks : ''}</span>` : '<span class="badge badge-yellow">⏳ Pending</span>'}
+            </div>
+            <div style="margin-bottom:8px">${_prjLinksHTML(p, true)}</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input type="number" id="marks_${s.id}" value="${s.marks ?? ''}" placeholder="Marks" min="0" max="${asn.maxMarks || 100}" class="filter-select" style="width:80px">
+              <input type="text" id="feedback_${s.id}" value="${escHtml(s.feedback || '')}" placeholder="Feedback for the student" class="filter-select" style="flex:1;min-width:180px">
+              <button class="btn btn-accent btn-sm" onclick="gradeSubmission('${s.id}',${asn.maxMarks || 100})">💾 Save grade</button>
+            </div></div>`; }).join('') || '<div class="empty-state"><div class="icon">📭</div><h3>No submissions yet</h3></div>'}
+        ${notDone.length ? `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">⏳ Not submitted yet (${notDone.length})</summary><div style="font-size:12.5px;color:var(--text2);margin-top:8px;line-height:1.8">${notDone.map(s => escHtml(s.name || s.id)).join(' · ')}</div></details>` : ''}
+      </div>
+      <div class="modal-footer" style="padding:16px 20px;border-top:1px solid var(--border)"><button class="btn btn-outline" onclick="closeModal()">Close</button></div>
+    </div>`;
+  openModal('modalGeneric');
+}
+function _prjCsvDl() {
+  const x = window._prjCsv; if (!x) return;
+  const rows = [['Student ID', 'Name', 'Submitted at', 'GitHub', 'Drive', 'Colab', 'Video', 'Late', 'Marks', 'Feedback']];
+  x.studs.forEach(st => { const s = x.latest[String(st.id)], p = s ? (_prjParse(s.content) || { github: s.content }) : {};
+    rows.push([st.id, st.name, s ? s.submittedAt : '', p.github || '', p.drive || '', p.colab || '', p.video || '', s && x.asn.deadline && String(s.submittedAt) > new Date(x.asn.deadline).toISOString() ? 'Yes' : '', s && s.marks != null ? s.marks : '', s ? (s.feedback || '') : '']); });
+  const csv = rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = (x.asn.title || 'project').replace(/[^\w]+/g, '_').slice(0, 50) + '_submissions.csv'; a.click();
+}
+
+// ── Project brief: turns the plain problem statement into a tabbed, readable page ──
+(function () {
+  if (document.getElementById('prjBriefCss')) return;
+  const st = document.createElement('style'); st.id = 'prjBriefCss';
+  st.textContent = `
+.prjb{color:#d6d6ec;font-size:13.5px;line-height:1.6}
+.prjb-hero{border-radius:16px;padding:16px 18px;margin-bottom:14px;background:linear-gradient(135deg,rgba(91,91,247,.28),rgba(225,29,72,.18));border:1px solid rgba(139,92,246,.35)}
+.prjb-hero h2{margin:0 0 4px;font:800 19px/1.3 'Inter',sans-serif;color:#fff}
+.prjb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prjb-chip{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#e8e8ff}
+.prjb-chip.warn{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:#fde68a}
+.prjb-chip.bad{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:#fecaca}
+.prjb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.prjb-step{border-radius:14px;padding:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.prjb-step b{display:flex;gap:8px;align-items:center;color:#fff;font-size:13px}.prjb-step b i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:#5b5bf7;font-size:11.5px}
+.prjb-step span{display:block;font-size:12px;color:#9a9abf;margin-top:4px}
+.prjb-step a{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#a5b4fc;text-decoration:none}
+.prjb-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px;position:sticky;top:-20px;background:inherit;z-index:2;padding-top:4px}
+.prjb-tab{all:unset;cursor:pointer;padding:8px 12px;font-size:12.5px;font-weight:800;color:#8a8ab0;border-bottom:2px solid transparent}
+.prjb-tab.on{color:#fff;border-color:#8b5cf6}
+.prjb-pane{display:none}.prjb-pane.on{display:block}
+.prjb h4{margin:16px 0 8px;font:800 14px/1.3 'Inter',sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
+.prjb h4:first-child{margin-top:0}
+.prjb h4 em{font-style:normal;font-size:11px;font-weight:700;color:#fbbf24;background:rgba(251,191,36,.12);padding:2px 8px;border-radius:999px}
+.prjb p{margin:0 0 8px}
+.prjb ul{margin:0 0 10px;padding-left:0;list-style:none}
+.prjb li{position:relative;padding:5px 0 5px 22px;border-bottom:1px dashed rgba(255,255,255,.05)}
+.prjb li::before{content:'';position:absolute;left:6px;top:13px;width:6px;height:6px;border-radius:50%;background:#8b5cf6}
+.prjb li b{color:#fff}
+.prjb-card{border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.prjb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prjb-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.prjb-tbl th{position:sticky;top:0;background:#1b1f3a;color:#c7c7ff;text-align:left;padding:8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.prjb-tbl td{color:#d6d6ec;font-size:12px;padding:8px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+.prjb-tbl td:nth-child(2){font-family:'JetBrains Mono',monospace;color:#fff;font-weight:700}
+.prjb-tbl tr:hover td{background:rgba(255,255,255,.03)}
+.prjb-pr{white-space:nowrap;font-weight:800;font-size:11px}
+.prjb-ck{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed rgba(255,255,255,.06);cursor:pointer}
+.prjb-ck input{margin-top:3px;accent-color:#8b5cf6;width:15px;height:15px}
+.prjb-ck.done span{color:#7a7aa0;text-decoration:line-through}
+.prjb-prog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 12px}.prjb-prog i{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#8b5cf6)}
+@media(max-width:700px){.prjb-steps,.prjb-grid{grid-template-columns:1fr}}`;
+  document.head.appendChild(st);
+})();
+function _prjBold(t) { const e = escHtml(t); const m = /^([^:]{3,48}):\s+(.+)$/.exec(t); return m ? `<b>${escHtml(m[1])}:</b> ${escHtml(m[2])}` : e; }
+function _prjSplit(raw) {
+  const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n').map(l => l.replace(/\s+$/, ''));
+  const startI = lines.findIndex(l => /PROBLEM STATEMENT/i.test(l));
+  const body = startI >= 0 ? lines.slice(startI + 1) : lines;
+  const meta = [], secs = []; let cur = null;
+  for (const l of body) {
+    const t = l.trim(); if (!t) continue;
+    if (/^\d+\.\s+[A-Z][A-Z &]{3,}$/.test(t) || /^DELIVERABLES/i.test(t)) { cur = { title: t.replace(/^\d+\.\s+/, ''), lines: [] }; secs.push(cur); continue; }
+    if (!cur) { meta.push(t); continue; }
+    cur.lines.push(l);
+  }
+  return { meta, secs };
+}
+function _prjBody(lines, key, aid) {
+  let h = '', list = [], i = 0;
+  const flush = () => { if (list.length) { h += '<ul>' + list.map(x => `<li>${_prjBold(x)}</li>`).join('') + '</ul>'; list = []; } };
+  const isTab = l => l.includes('\t') && l.split('\t').length >= 3;
+  const ckState = (() => { try { return JSON.parse(localStorage.getItem('prjck_' + aid) || '{}'); } catch (e) { return {}; } })();
+  const checklist = key === 'clean' || key === 'deliv';
+  while (i < lines.length) {
+    const raw = lines[i], t = raw.trim();
+    if (isTab(raw)) {
+      flush(); const rows = []; while (i < lines.length && isTab(lines[i])) { rows.push(lines[i].split('\t').map(c => c.trim())); i++; }
+      const [hd, ...bd] = rows;
+      h += `<div style="overflow:auto;max-height:60vh;border-radius:12px;border:1px solid rgba(255,255,255,.08);margin-bottom:12px"><table class="prjb-tbl"><thead><tr>${hd.map(c => `<th>${escHtml(c.replace(/\*/g, ''))}</th>`).join('')}</tr></thead><tbody>${bd.map(r => `<tr>${r.map((c, j) => `<td${j === r.length - 1 && /HIGH|MED|LOW/.test(c) ? ' class="prjb-pr"' : ''}>${escHtml(c.replace(/\*/g, ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    const isHead = /^[A-H]\.\s/.test(t) || /^Phase\s+\d+:/.test(t) || (/:$/.test(t) && t.length < 60 && key !== 'deliv') || ((key === 'ctx' || key === 'data') && t.split(/\s+/).length <= 5 && !t.includes(':') && !/[.]$/.test(t) && !/^[a-z]/.test(t));
+    if (isHead) {
+      flush(); const m = /^(.*?)\s*\((.+)\)$/.exec(t.replace(/:$/, ''));
+      h += `<h4>${escHtml(m ? m[1] : t.replace(/:$/, ''))}${m ? ` <em>${escHtml(m[2])}</em>` : ''}</h4>`; i++; continue;
+    }
+    if (checklist) { flush(); const k = (key + ':' + t).slice(0, 120), on = !!ckState[k];
+      h += `<label class="prjb-ck ${on ? 'done' : ''}"><input type="checkbox" ${on ? 'checked' : ''} onchange="_prjCk('${aid}',this,${JSON.stringify(k).replace(/"/g, '&quot;')})"><span>${_prjBold(t)}</span></label>`; i++; continue; }
+    if (t.length > 140) { flush(); h += `<p>${_prjBold(t)}</p>`; } else list.push(t);
+    i++;
+  }
+  flush(); return h;
+}
+function _prjCk(aid, el, k) {
+  let s = {}; try { s = JSON.parse(localStorage.getItem('prjck_' + aid) || '{}'); } catch (e) {}
+  if (el.checked) s[k] = 1; else delete s[k];
+  try { localStorage.setItem('prjck_' + aid, JSON.stringify(s)); } catch (e) {}
+  el.parentElement.classList.toggle('done', el.checked);
+  const pane = el.closest('.prjb-pane'); if (pane) { const all = pane.querySelectorAll('.prjb-ck input'), n = [...all].filter(x => x.checked).length, bar = pane.querySelector('.prjb-prog i'), lb = pane.querySelector('.prjb-progt'); if (bar) bar.style.width = (all.length ? n / all.length * 100 : 0) + '%'; if (lb) lb.textContent = `${n} of ${all.length} done`; }
+}
+function _prjTab(b, k) { const root = b.closest('.prjb'); root.querySelectorAll('.prjb-tab').forEach(x => x.classList.toggle('on', x === b)); root.querySelectorAll('.prjb-pane').forEach(x => x.classList.toggle('on', x.dataset.k === k)); }
+function _prjBriefHTML(raw, meta, aid, ds) {
+  const { meta: info, secs } = _prjSplit(raw);
+  const title = info[0] || '';
+  const facts = info.slice(1).map(x => { const m = /^([^:]+):\s*(.+)$/.exec(x); return m ? `<span class="prjb-chip">${escHtml(m[1])}: ${escHtml(m[2])}</span>` : ''; }).join('');
+  const keyOf = t => /CONTEXT|BUSINESS C/i.test(t) ? 'ctx' : /DATASET/i.test(t) ? 'data' : /QUESTION/i.test(t) ? 'q' : /CLEAN/i.test(t) ? 'clean' : /DELIVER/i.test(t) ? 'deliv' : 'x' + t.length;
+  const label = { ctx:'🏢 Business context', data:'🗂️ Dataset', q:'❓ Questions', clean:'🧹 Cleaning checklist', deliv:'📦 Deliverables' };
+  const dl = meta.deadline ? new Date(meta.deadline) : null, left = dl ? dl - new Date() : 0;
+  const tabs = secs.map((s, j) => ({ k: keyOf(s.title), t: s.title, s }));
+  return `<div class="prjb">
+    <div class="prjb-hero"><h2>${escHtml(title || meta.title || '')}</h2>
+      <div class="prjb-chips">${facts}${dl ? `<span class="prjb-chip ${left <= 0 ? 'bad' : left < 864e5 ? 'warn' : ''}">⏰ Due ${dl.toLocaleString('en-IN', { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })}</span>` : ''}${meta.maxMarks ? `<span class="prjb-chip">🎯 ${meta.maxMarks} marks</span>` : ''}</div></div>
+    <div class="prjb-steps">
+      <div class="prjb-step"><b><i>1</i>Get the data</b><span>ecommerce-transactions-raw.csv (~300 MB). Keep it out of GitHub.</span>${ds ? `<a href="${escHtml(ds)}" target="_blank" rel="noopener">📂 Open dataset →</a>` : ''}</div>
+      <div class="prjb-step"><b><i>2</i>Build & document</b><span>Notebook + data_cleaning.py on GitHub; PDF reports in a shared Drive folder.</span></div>
+      <div class="prjb-step"><b><i>3</i>Submit both links</b><span>Paste them in the panel on the right. You can update until the deadline.</span></div>
+    </div>
+    <div class="prjb-tabs">${tabs.map((x, j) => `<button class="prjb-tab ${j === 0 ? 'on' : ''}" onclick="_prjTab(this,'${x.k}')">${label[x.k] || escHtml(x.t)}</button>`).join('')}</div>
+    ${tabs.map((x, j) => { const body = _prjBody(x.s.lines, x.k, aid); const ck = x.k === 'clean' || x.k === 'deliv';
+      return `<div class="prjb-pane ${j === 0 ? 'on' : ''}" data-k="${x.k}">${ck ? `<div style="display:flex;justify-content:space-between;font-size:12px;color:#9a9abf"><span>Tick items as you finish them (saved on this device only)</span><span class="prjb-progt"></span></div><div class="prjb-prog"><i style="width:0"></i></div>` : ''}${body}</div>`; }).join('')}
+  </div>`;
+}
+
+</script>
 </body>
 </html>
