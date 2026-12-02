@@ -2872,6 +2872,27 @@ html.sp-dark .plc-warn{color:#fbbf24}
 .plc-air-rep{width:min(900px,96vw)}
 .plc-pick{border-top:1px dashed var(--border,#e8eaf2);margin-top:12px}
 @media (max-width:760px){.plc-air-grid,.plc-aisplit{grid-template-columns:1fr}.plc-rb{grid-template-columns:120px 1fr 40px}.plc-aicard-side{align-items:stretch;width:100%}}
+.plc-air-dom{display:flex;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+.plc-air-fu{display:inline-block;font-size:12px;font-weight:800;color:#7c3aed;background:#7c3aed14;border-radius:999px;padding:5px 10px;margin-bottom:8px}
+.plc-air-orbwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}
+.plc-air-orb{position:relative;width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#e11d48,#8b5cf6);color:#fff;font-size:36px;box-shadow:0 14px 30px -12px #e11d48;transition:transform .15s}
+.plc-air-orb:hover{transform:scale(1.04)}
+.plc-air-orb::before,.plc-air-orb::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid #e11d48;opacity:0}
+.plc-air-orb.on::before{animation:plcRing 1.6s ease-out infinite;opacity:.6}
+.plc-air-orb.hear::after{animation:plcRing 0.8s ease-out infinite;opacity:.8;border-color:#8b5cf6}
+@keyframes plcRing{from{transform:scale(1);opacity:.7}to{transform:scale(1.45);opacity:0}}
+.plc-air-status{font-size:13px;font-weight:700;color:var(--text3);text-align:center}.plc-air-status.on{color:#e11d48}
+.plc-air-review{font-size:12.5px;font-weight:800;color:#6366f1;cursor:pointer}
+.plc-air-orb{--lvl:0;box-shadow:0 14px 30px -12px #e11d48,0 0 0 calc(var(--lvl)*18px) #e11d4833}
+.plc-air-orb:disabled{opacity:.5}
+.plc-air-avatar{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:3px;background:rgba(15,18,40,.72);border-radius:999px;padding:6px 12px 6px 8px;color:#fff}
+.plc-air-avatar span{font-size:22px}
+.plc-air-avatar i{width:3px;height:6px;border-radius:3px;background:#fff;opacity:.5}
+.plc-air-avatar.talk i{animation:plcTalk .5s ease-in-out infinite alternate;opacity:1}
+.plc-air-avatar.talk i:nth-child(3){animation-delay:.15s}.plc-air-avatar.talk i:nth-child(4){animation-delay:.3s}
+@keyframes plcTalk{from{height:5px}to{height:16px}}
+.plc-air-heard{font-size:13px;font-weight:800;color:var(--text3);margin-bottom:8px}
+.plc-air-qbox{min-height:40px;margin-bottom:4px}
 
 </style>
 </head>
@@ -24409,7 +24430,7 @@ function _plcAiCardHTML(cfg, P, R) {
   return `<div class="plc-card plc-aicard" style="margin-bottom:22px">
     <div class="plc-aicard-main"><div class="plc-aimic">🎙️</div><div>
       <h4 style="margin:0 0 4px">AI mock interview</h4>
-      <p class="d" style="margin:0">About 12 minutes, 7 questions: introduction, your project, ${escHtml(_plcBatchAreas(cfg, currentUser.batch_id).map(a => (PLC_AI_AREAS.find(x => x.c === a) || {}).n).filter(Boolean).slice(0, 4).join(', '))}, a work scenario and HR.
+      <p class="d" style="margin:0">About 12–15 minutes: introduction, your project, technical questions on topics you choose, a work scenario and HR, with follow-up questions on your answers like a real interviewer.
       Answer aloud. Your camera is shown only to you and nothing is recorded; only the text of your answers is graded. You get a score and the exact points you missed. ${per} per day.</p>
       ${hasSR ? '' : '<p class="d" style="color:#d97706;margin:6px 0 0">⚠️ Voice answers need Chrome or Edge. In this browser you can type your answers.</p>'}
     </div></div>
@@ -24440,15 +24461,17 @@ function _plcAiReportHTML(rv, forStaff) {
       ${(x.missed || []).length ? `<div class="plc-aiq-l miss"><b>❌ You missed these points. Keep them in mind:</b><ul>${x.missed.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul></div>` : ''}
       ${x.wrong ? `<div class="plc-aiq-l warn"><b>⚠️ Check this:</b> ${escHtml(x.wrong)}</div>` : ''}
       ${x.tip ? `<div class="plc-aiq-l tip"><b>💡 Better answer:</b> ${escHtml(x.tip)}</div>` : ''}
-      <div class="plc-aiq-ans"><b>${forStaff ? 'Answer' : 'What you said'}${x.typed ? ' (typed)' : ''}:</b> ${escHtml(x.answer || '(no answer)')}</div></details>`).join('')}
+      <div class="plc-aiq-ans"><b>${forStaff ? 'Answer' : 'What you said'}${x.typed ? ' (typed)' : ''}:</b> ${escHtml(x.answer || '(no answer)')}</div>
+      ${x.fu ? `<div class="plc-aiq-ans"><b>🤔 Follow-up:</b> ${escHtml(x.fu)}<br><b>${forStaff ? 'Answer' : 'You said'}:</b> ${escHtml(x.fuAnswer || '(no answer)')}</div>` : ''}</details>`).join('')}
   </div>`;
 }
 function _plcAiShowReport(rv) {
   rv = rv || (window._plcStu && window._plcStu.R.ai);
   if (!rv) return;
   window._plcAiLastReport = rv;
-  _plcModal(`<div class="plc-modal-h"><div></div><button class="plc-x" onclick="_plcCloseModal()">✕</button></div>${_plcAiReportHTML(rv, currentUser.role !== 'student')}`);
-  const box = document.querySelector('#plcModal .plc-modal-box'); if (box) box.style.width = 'min(860px,96vw)';
+  // Full-screen layer on <body>: works for students too (the staff modal lives inside the hidden admin page).
+  _plcAiRoom(`<div class="plc-air-box plc-air-rep"><button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose()">✕</button>${_plcAiReportHTML(rv, currentUser.role !== 'student')}
+    <div class="plc-row" style="justify-content:center;margin-top:16px"><button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiClose()">Close</button></div></div>`);
 }
 function _plcAiSpeakFeedback() {
   const d = (window._plcAiLastReport || {}).data; if (!d || !window.speechSynthesis) return;
@@ -24457,17 +24480,11 @@ function _plcAiSpeakFeedback() {
     + ' ' + items.filter(x => (x.missed || []).length).slice(0, 3).map(x => `In the ${x.area} question you missed: ${x.missed.slice(0, 2).join(', and ')}.`).join(' ');
   _plcSay(txt);
 }
-function _plcSay(t, onend) {
-  try {
-    const ss = window.speechSynthesis; if (!ss) { if (onend) onend(); return; }
-    ss.cancel(); const u = new SpeechSynthesisUtterance(String(t || '')); u.lang = 'en-IN'; u.rate = 1;
-    const v = ss.getVoices().find(v => /en[-_]IN/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
-    if (onend) u.onend = onend; ss.speak(u);
-  } catch (e) { if (onend) onend(); }
-}
 
-// ── STUDENT: the interview room ──
+// ── STUDENT: the interview room (v7: Whisper speech-to-text, conversational interviewer, spoken questions) ──
 const _plcAI = { st: null };
+const _plcHasSR = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const _plcCanRec = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 async function _plcAiCall(action, extra) {
   const r = await fetch(PLC_MOCK_URL, { method:'POST', headers:{ 'Content-Type':'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(Object.assign({ action, token: currentUser.token }, extra || {})) });
   let d = null; try { d = await r.json(); } catch (e) {}
@@ -24479,113 +24496,180 @@ function _plcAiRoom(html) {
   if (!m) { m = document.createElement('div'); m.id = 'plcAiRoom'; m.className = 'plc plc-airoom'; document.body.appendChild(m); }
   m.innerHTML = html; m.style.display = 'flex';
 }
+// The most natural voice the browser has (Edge "Natural"/Google voices sound far less robotic).
+function _plcVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const score = v => (/natural|neural|online/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 5 : 0) + (/en[-_]IN/i.test(v.lang) ? 4 : /en[-_](GB|US)/i.test(v.lang) ? 2 : /^en/i.test(v.lang) ? 1 : -50);
+  return vs.slice().sort((a, b) => score(b) - score(a))[0] || null;
+}
+function _plcSay(t, onend) {
+  try {
+    const ss = window.speechSynthesis; if (!ss) { if (onend) onend(); return; }
+    ss.cancel(); const u = new SpeechSynthesisUtterance(String(t || '')); u.lang = 'en-IN'; u.rate = 0.98; u.pitch = 1;
+    const v = _plcVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+    u.onend = () => { _plcAiSpeaking(false); if (onend) onend(); }; u.onerror = u.onend;
+    _plcAiSpeaking(true); ss.speak(u);
+  } catch (e) { if (onend) onend(); }
+}
+function _plcAiSpeaking(on) {
+  const a = document.getElementById('plcAiAvatar'); if (a) a.classList.toggle('talk', !!on);
+  const s = document.getElementById('plcAiStatus'); if (s && on) { s.textContent = 'Interviewer is speaking…'; s.className = 'plc-air-status'; }
+  if (s && !on && _plcAI.st && !_plcAI.st.rec) s.textContent = 'Press the mic when you are ready to answer';
+}
 function _plcAiOpen() {
-  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const cfg = _plcCfgCache || PLC_DEF, mine = _plcBatchAreas(cfg, currentUser.batch_id);
+  try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
   _plcAiRoom(`<div class="plc-air-box plc-air-intro">
     <button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose()">✕</button>
     <div class="plc-aimic big">🎙️</div><h2>AI mock interview</h2>
-    <p class="d">7 questions, about 12 minutes. The interviewer reads each question aloud. Press <b>Start answering</b>, speak as you would in a real interview, then press <b>Next</b>.</p>
+    <p class="d">Pick what you want to be interviewed on today. You will also get an introduction, your project, a work scenario and an HR question.</p>
+    <div id="plcAiDom" class="plc-air-dom">${PLC_AI_AREAS.map(a => `<span class="plc-tgl ${mine.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</span>`).join('')}</div>
     <ul class="plc-air-rules">
-      <li>🎧 Sit somewhere quiet and allow the microphone.${hasSR ? '' : ' <b>Voice needs Chrome or Edge; here you will type.</b>'}</li>
-      <li>📷 Camera is optional and shown <b>only to you</b>, to practise eye contact and posture. Nothing is recorded or uploaded.</li>
-      <li>📝 Only the text of your answers is sent for grading. You can fix words the speech engine got wrong before moving on.</li>
-      <li>🎯 Each answer is checked against the points interviewers expect. You will see what you covered and what you missed.</li>
+      <li>🗣️ The interviewer <b>speaks</b> each question, reacts to your answers and may ask follow-ups, like a real interview. Turn your volume up.</li>
+      <li>🎙️ Press the mic, answer aloud, then press <b>Done</b>. There is no timer; 1–2 minutes per answer is typical.</li>
+      <li>📷 Camera is optional and shown <b>only to you</b>. Your voice is turned into text for grading and is not stored; nothing is recorded.</li>
     </ul>
     <label class="plc-air-cam"><input type="checkbox" id="plcAiCamOn" checked> Show my camera (self-view only)</label>
     <div class="plc-row" style="justify-content:center;margin-top:14px"><button class="plc-btn" style="--lc:#e11d48" id="plcAiGo" onclick="_plcAiStart()">Start interview →</button></div>
   </div>`);
 }
 async function _plcAiStart() {
-  const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = 'Preparing your questions…'; }
+  const areas = [...document.querySelectorAll('#plcAiDom .plc-tgl.on')].map(x => x.dataset.a);
+  if (!areas.length) return toast('Pick at least one topic', 'error');
+  if (areas.length > 4) return toast('Pick up to 4 topics for one interview', 'error');
+  const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = 'Preparing your interview…'; }
   const cam = document.getElementById('plcAiCamOn') && document.getElementById('plcAiCamOn').checked;
-  try {
-    const d = await _plcAiCall('start');
-    _plcAI.st = { sid: d.sessionId, qs: d.questions, i: 0, ans: d.questions.map(q => ({ id: q.id, text: '', seconds: 0, typed: false })), stream: null, rec: null, listening: false, t0: 0, timer: null, left: d.left };
-  } catch (e) { toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } return; }
-  if (cam && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    try { _plcAI.st.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false }); } catch (e) { toast('Camera not available, continuing with audio only', 'info'); }
+  let stream = null;
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: cam ? { width: 640, height: 480, facingMode: 'user' } : false }); }
+    catch (e) {
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); if (cam) toast('Camera not available, continuing with audio only', 'info'); }
+      catch (e2) { toast('Microphone not allowed. You can type your answers instead.', 'info'); }
+    }
   }
+  try {
+    const d = await _plcAiCall('start', { areas });
+    _plcAI.st = { sid: d.sessionId, qs: d.questions, i: 0, phase: 'main', say: d.opening || d.questions[0].text,
+      ans: d.questions.map(q => ({ id: q.id, text: '', seconds: 0, fuText: '', fuSeconds: 0, typed: false })),
+      stream, rec: null, chunks: [], recMs: 0, recT0: 0, sr: null, srBuf: '', busy: false, showQ: false };
+  } catch (e) { if (stream) stream.getTracks().forEach(t => t.stop()); toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } return; }
   _plcAiQ();
 }
 function _plcAiQ() {
   const S = _plcAI.st; if (!S) return;
-  const q = S.qs[S.i], a = S.ans[S.i], hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const q = S.qs[S.i], fu = S.phase === 'fu';
+  const voice = !!(S.stream && S.stream.getAudioTracks().length && window.MediaRecorder);
+  const hasVid = !!(S.stream && S.stream.getVideoTracks().length);
+  S.chunks = []; S.recMs = 0; S.recT0 = 0; S.srBuf = ''; S.rec = null;
   _plcAiRoom(`<div class="plc-air-box plc-air-q">
-    <div class="plc-air-head"><span class="plc-tc-code">QUESTION ${S.i + 1} OF ${S.qs.length} · ${escHtml(q.area)}</span>
+    <div class="plc-air-head"><span class="plc-tc-code">QUESTION ${S.i + 1} OF ${S.qs.length} · ${escHtml(q.area)}${fu ? ' · FOLLOW-UP' : ''}</span>
       <div class="plc-air-dots">${S.qs.map((_, j) => `<i class="${j < S.i ? 'd' : j === S.i ? 'c' : ''}"></i>`).join('')}</div>
       <button class="plc-x" onclick="_plcAiQuit()">✕</button></div>
     <div class="plc-air-grid">
-      <div class="plc-air-cam-v">${S.stream ? '<video id="plcAiVid" autoplay muted playsinline></video>' : '<div class="plc-air-nocam">🎙️<br><span>Audio only</span></div>'}<div class="plc-air-live" id="plcAiLive"></div></div>
+      <div class="plc-air-cam-v">${hasVid ? '<video id="plcAiVid" autoplay muted playsinline></video>' : '<div class="plc-air-nocam">🎙️<br><span>Audio only</span></div>'}
+        <div class="plc-air-avatar" id="plcAiAvatar"><span>🧑‍💼</span><i></i><i></i><i></i></div></div>
       <div class="plc-air-side">
-        <div class="plc-air-qt">${escHtml(q.text)}</div>
-        <button class="plc-air-again" onclick="_plcSay(${JSON.stringify(q.text).replace(/"/g, '&quot;')})">🔊 Read it again</button>
-        <div class="plc-air-tbar"><i id="plcAiTb"></i></div><div class="plc-air-tt"><span id="plcAiTt">${q.seconds}s suggested</span><span id="plcAiWc"></span></div>
-        <textarea id="plcAiTxt" class="plc-ta" rows="7" placeholder="${hasSR ? 'Your words appear here as you speak. You can fix mistakes.' : 'Type your answer here.'}" oninput="_plcAiWc()">${escHtml(a.text)}</textarea>
-        <div class="plc-row" style="justify-content:space-between;margin-top:10px">
-          ${hasSR ? `<button class="plc-btn plc-air-mic" id="plcAiMic" style="--lc:#e11d48" onclick="_plcAiMic()">🎙️ Start answering</button>` : `<button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiTypeStart()">⏱️ Start timer</button>`}
-          <div class="plc-row"><button class="btn btn-outline btn-sm" onclick="_plcAiNext(true)">Skip</button>
-          <button class="plc-btn" style="--lc:#16a34a" onclick="_plcAiNext()">${S.i + 1 < S.qs.length ? 'Next question →' : 'Finish & get feedback ✓'}</button></div>
+        <div class="plc-air-heard">${fu ? '🤔 Follow-up' : '🎧 Listen to the interviewer'}</div>
+        <div class="plc-air-qbox">${S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : ''}
+          <div class="plc-row" style="gap:14px"><button class="plc-air-again" onclick="_plcSay(_plcAI.st.say)">🔊 Say it again</button>
+          <button class="plc-air-again" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()">${S.showQ ? '🙈 Hide text' : '📝 Show question text'}</button></div></div>
+        ${voice ? `<div class="plc-air-orbwrap"><button class="plc-air-orb" id="plcAiOrb" onclick="_plcAiMic()"><span>🎙️</span></button>
+            <div class="plc-air-status" id="plcAiStatus">Interviewer is speaking…</div></div>`
+          : `<textarea id="plcAiTxt" class="plc-ta" rows="7" placeholder="Type your answer here."></textarea><div class="plc-air-status" id="plcAiStatus"></div>`}
+        <div class="plc-row" style="justify-content:space-between;margin-top:12px">
+          <button class="btn btn-outline btn-sm" onclick="_plcAiNext(true)">Skip</button>
+          <button class="plc-btn" style="--lc:#16a34a" id="plcAiNextBtn" onclick="_plcAiNext()">Done ✓</button>
         </div>
       </div>
     </div></div>`);
-  if (S.stream) { const v = document.getElementById('plcAiVid'); if (v) v.srcObject = S.stream; }
-  _plcAiWc();
-  _plcSay(q.text);
+  if (hasVid) { const v = document.getElementById('plcAiVid'); if (v) v.srcObject = S.stream; }
+  _plcSay(S.say);
 }
-function _plcAiWc() { const t = document.getElementById('plcAiTxt'), w = document.getElementById('plcAiWc'); if (t && w) { const n = t.value.split(/\s+/).filter(Boolean).length; w.textContent = n + ' words'; } }
-function _plcAiTick() {
-  const S = _plcAI.st; if (!S || !S.t0) return;
-  const q = S.qs[S.i], el = (Date.now() - S.t0) / 1000, tb = document.getElementById('plcAiTb'), tt = document.getElementById('plcAiTt');
-  if (tb) { tb.style.width = Math.min(100, el / q.seconds * 100) + '%'; tb.style.background = el > q.seconds ? '#e11d48' : ''; }
-  if (tt) tt.textContent = `${Math.floor(el / 60)}:${String(Math.floor(el % 60)).padStart(2, '0')} / ${Math.floor(q.seconds / 60)}:${String(q.seconds % 60).padStart(2, '0')}`;
-  if (el > q.seconds + 60 && S.listening) { _plcAiStopMic(); toast('Time is up for this question. Press Next.', 'info'); }
+function _plcAiRefreshQ() {
+  const S = _plcAI.st, box = document.querySelector('#plcAiRoom .plc-air-qbox'); if (!S || !box) return;
+  box.innerHTML = `${S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : ''}<div class="plc-row" style="gap:14px"><button class="plc-air-again" onclick="_plcSay(_plcAI.st.say)">🔊 Say it again</button>
+    <button class="plc-air-again" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()">${S.showQ ? '🙈 Hide text' : '📝 Show question text'}</button></div>`;
 }
-function _plcAiTypeStart() { const S = _plcAI.st; if (!S.t0) { S.t0 = Date.now(); S.timer = setInterval(_plcAiTick, 500); } const t = document.getElementById('plcAiTxt'); if (t) t.focus(); }
-function _plcAiMic() { const S = _plcAI.st; if (S.listening) _plcAiStopMic(); else _plcAiStartMic(); }
-function _plcAiStartMic() {
-  const S = _plcAI.st, SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
-  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-  if (!S.t0) { S.t0 = Date.now(); S.timer = setInterval(_plcAiTick, 500); }
-  const rec = new SR(); rec.lang = 'en-IN'; rec.continuous = true; rec.interimResults = true;
-  const ta = document.getElementById('plcAiTxt'); let base = ta ? ta.value.trim() : '';
-  rec.onresult = ev => {
-    let fin = '', intr = '';
-    for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) fin += r[0].transcript + ' '; else intr += r[0].transcript; }
-    if (fin) { base = (base + ' ' + fin).replace(/\s+/g, ' ').trim(); const t = document.getElementById('plcAiTxt'); if (t) t.value = base; _plcAiWc(); }
-    const lv = document.getElementById('plcAiLive'); if (lv) lv.textContent = intr;
-  };
-  rec.onerror = e => { if (e.error === 'not-allowed') { toast('Microphone blocked. Allow it in the address bar, or type your answer.', 'error'); _plcAiStopMic(); } };
-  rec.onend = () => { if (S.listening && S.rec === rec) { const t = document.getElementById('plcAiTxt'); base = t ? t.value.trim() : base; try { rec.start(); } catch (e) {} } };
-  const ta2 = document.getElementById('plcAiTxt'); if (ta2) ta2.addEventListener('input', () => { base = ta2.value.trim(); });
-  S.rec = rec; S.listening = true;
-  try { rec.start(); } catch (e) {}
-  const b = document.getElementById('plcAiMic'); if (b) { b.textContent = '⏹ Stop'; b.classList.add('rec'); }
+function _plcAiStatus(t, cls) { const el = document.getElementById('plcAiStatus'); if (el) { el.textContent = t; el.className = 'plc-air-status ' + (cls || ''); } }
+function _plcAiMic() {
+  const S = _plcAI.st; if (!S || S.busy) return;
+  try { window.speechSynthesis && speechSynthesis.cancel(); _plcAiSpeaking(false); } catch (e) {}
+  if (!S.rec) return _plcAiRecStart();
+  if (S.rec.state === 'recording') { S.rec.pause(); S.recMs += Date.now() - S.recT0; S.recT0 = 0; _plcAiSrStop(); _plcAiOrb(false); _plcAiStatus('Paused. Press the mic to continue, or Done when finished.'); }
+  else if (S.rec.state === 'paused') { S.rec.resume(); S.recT0 = Date.now(); _plcAiSrStart(); _plcAiOrb(true); _plcAiStatus('Listening… press to pause', 'on'); }
 }
-function _plcAiStopMic() {
-  const S = _plcAI.st; if (!S) return; S.listening = false;
-  try { S.rec && S.rec.stop(); } catch (e) {} S.rec = null;
-  const b = document.getElementById('plcAiMic'); if (b) { b.textContent = '🎙️ Continue answering'; b.classList.remove('rec'); }
-  const lv = document.getElementById('plcAiLive'); if (lv) lv.textContent = '';
+function _plcAiOrb(on) { const o = document.getElementById('plcAiOrb'); if (o) { o.classList.toggle('on', on); o.querySelector('span').textContent = on ? '⏸' : '🎙️'; } }
+function _plcAiRecStart() {
+  const S = _plcAI.st;
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+  const mt = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  try { S.rec = new MediaRecorder(new MediaStream(S.stream.getAudioTracks()), mt ? { mimeType: mt, audioBitsPerSecond: 32000 } : undefined); }
+  catch (e) { toast('Recording is not supported here. Please type.', 'error'); return; }
+  S.chunks = []; S.rec.ondataavailable = e => { if (e.data && e.data.size) S.chunks.push(e.data); };
+  S.rec.start(1000); S.recT0 = Date.now(); S.recMs = 0;
+  _plcAiSrStart(); _plcAiOrb(true); _plcAiStatus('Listening… press to pause', 'on');
+  clearTimeout(S.capT); S.capT = setTimeout(() => { if (_plcAI.st === S && S.rec && S.rec.state !== 'inactive') { toast('Let’s wrap up this answer.', 'info'); _plcAiNext(); } }, 4 * 60 * 1000);
+  // A speaking-level glow on the mic, from the same microphone.
+  try {
+    if (!S.an) { const ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaStreamSource(new MediaStream(S.stream.getAudioTracks())); S.an = ac.createAnalyser(); S.an.fftSize = 512; src.connect(S.an); S.ac = ac; }
+    const buf = new Uint8Array(S.an.fftSize);
+    const tick = () => { if (_plcAI.st !== S || !S.rec || S.rec.state === 'inactive') return; S.an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); const o = document.getElementById('plcAiOrb'); if (o) o.style.setProperty('--lvl', S.rec.state === 'recording' ? Math.min(1, m / 50).toFixed(2) : 0); requestAnimationFrame(tick); };
+    tick();
+  } catch (e) {}
 }
-function _plcAiSave(skip) {
-  const S = _plcAI.st, a = S.ans[S.i], t = document.getElementById('plcAiTxt');
-  _plcAiStopMic(); if (S.timer) clearInterval(S.timer);
-  a.text = skip ? '' : (t ? t.value.trim() : '');
-  a.seconds = S.t0 ? Math.round((Date.now() - S.t0) / 1000) : Math.round(a.text.split(/\s+/).length / 2.2);
-  a.typed = !(window.SpeechRecognition || window.webkitSpeechRecognition);
-  S.t0 = 0; S.timer = null;
+// Browser speech recognition runs quietly as a backup in case the server cannot transcribe.
+function _plcAiSrStart() {
+  const S = _plcAI.st, SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || S.sr) return;
+  try { const r = new SR(); r.lang = 'en-IN'; r.continuous = true; r.interimResults = false;
+    r.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) S.srBuf += ' ' + ev.results[i][0].transcript; };
+    r.onend = () => { if (S.sr === r) { try { r.start(); } catch (e) {} } }; r.onerror = () => {};
+    S.sr = r; r.start(); } catch (e) {}
 }
-function _plcAiNext(skip) {
-  const S = _plcAI.st; if (!S) return;
-  const t = document.getElementById('plcAiTxt');
-  if (!skip && t && t.value.trim().split(/\s+/).filter(Boolean).length < 5) { if (!confirm('Your answer is very short. Move on anyway?')) return; }
-  _plcAiSave(skip);
-  if (S.i + 1 < S.qs.length) { S.i++; _plcAiQ(); } else _plcAiSubmit();
+function _plcAiSrStop() { const S = _plcAI.st; if (S && S.sr) { const r = S.sr; S.sr = null; try { r.stop(); } catch (e) {} } }
+function _plcAiStopRec() {
+  const S = _plcAI.st;
+  return new Promise(res => {
+    _plcAiSrStop(); clearTimeout(S.capT);
+    if (!S.rec || S.rec.state === 'inactive') return res(null);
+    if (S.recT0) { S.recMs += Date.now() - S.recT0; S.recT0 = 0; }
+    S.rec.onstop = () => res(new Blob(S.chunks, { type: S.rec.mimeType || 'audio/webm' }));
+    try { S.rec.stop(); } catch (e) { res(null); }
+  });
+}
+const _plcB64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
+async function _plcAiNext(skip) {
+  const S = _plcAI.st; if (!S || S.busy) return;
+  try { window.speechSynthesis && speechSynthesis.cancel(); _plcAiSpeaking(false); } catch (e) {}
+  const btn = document.getElementById('plcAiNextBtn');
+  let text = '', secs = 0;
+  const ta = document.getElementById('plcAiTxt');
+  if (ta) { text = skip ? '' : ta.value.trim(); secs = Math.round(text.split(/\s+/).filter(Boolean).length / 2.2); }
+  else {
+    if (!skip && !S.rec) { toast('Press the mic and answer first, or press Skip.', 'info'); return; }
+    S.busy = true; if (btn) { btn.disabled = true; btn.textContent = 'Listening back…'; } _plcAiOrb(false); _plcAiStatus('Understanding your answer…');
+    const blob = await _plcAiStopRec(); secs = Math.round(S.recMs / 1000);
+    if (!skip && blob && blob.size > 2000) {
+      try { text = (await _plcAiCall('transcribe', { audio: await _plcB64(blob), mime: blob.type, context: S.say })).text || ''; }
+      catch (e) { text = S.srBuf.trim(); if (!text) toast(e.message, 'error'); }
+    }
+  }
+  if (!_plcAI.st) return;
+  const a = S.ans[S.i];
+  if (S.phase === 'fu') { a.fuText = text; a.fuSeconds = secs; } else { a.text = text; a.seconds = secs; a.typed = !!ta; }
+  S.busy = true; if (btn) { btn.disabled = true; btn.textContent = '🤔 Interviewer is thinking…'; } _plcAiStatus('The interviewer is thinking…');
+  let t = null;
+  try { t = await _plcAiCall('turn', { sessionId: S.sid, id: S.qs[S.i].id, phase: S.phase, text }); } catch (e) {}
+  if (!_plcAI.st) return;
+  S.busy = false;
+  if (!t) t = S.i + 1 < S.qs.length ? { action: 'next', say: 'Okay, let us move on. ' + S.qs[S.i + 1].text, index: S.i + 1 } : { action: 'end', say: 'Thank you, that is the end of the interview.' };
+  if (t.action === 'followup') { S.phase = 'fu'; S.say = t.say; return _plcAiQ(); }
+  if (t.action === 'next') { S.phase = 'main'; S.i = t.index; S.say = t.say; return _plcAiQ(); }
+  _plcSay(t.say); _plcAiSubmit();
 }
 async function _plcAiSubmit() {
   const S = _plcAI.st; if (!S) return;
-  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
   if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+  try { S.ac && S.ac.close(); } catch (e) {}
   _plcAiRoom(`<div class="plc-air-box plc-air-intro"><div class="plc-aimic big spin">🧠</div><h2>Grading your interview…</h2><p class="d">Checking every answer against the points interviewers look for. This takes about 10–20 seconds.</p></div>`);
   try {
     const d = await _plcAiCall('grade', { sessionId: S.sid, answers: S.ans });
@@ -24593,7 +24677,7 @@ async function _plcAiSubmit() {
     window._plcAiLastReport = d.review;
     _plcAiRoom(`<div class="plc-air-box plc-air-rep"><button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose(true)">✕</button>${_plcAiReportHTML(d.review)}
       <div class="plc-row" style="justify-content:center;margin-top:16px"><button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiClose(true)">Back to Placement Prep</button></div></div>`);
-    setTimeout(_plcAiSpeakFeedback, 600);
+    setTimeout(_plcAiSpeakFeedback, 1500);
   } catch (e) {
     _plcAiRoom(`<div class="plc-air-box plc-air-intro"><h2>Could not grade the interview</h2><p class="d">${escHtml(e.message)}</p>
       <div class="plc-row" style="justify-content:center"><button class="plc-btn" style="--lc:#6366f1" onclick="_plcAiSubmit()">Try again</button><button class="btn btn-outline btn-sm" onclick="_plcAiClose()">Close</button></div></div>`);
@@ -24602,7 +24686,7 @@ async function _plcAiSubmit() {
 function _plcAiQuit() { if (confirm('Leave the interview? Your answers so far will not be graded.')) _plcAiClose(); }
 function _plcAiClose(refresh) {
   const S = _plcAI.st;
-  if (S) { try { S.listening = false; S.rec && S.rec.stop(); } catch (e) {} if (S.timer) clearInterval(S.timer); if (S.stream) S.stream.getTracks().forEach(t => t.stop()); }
+  if (S) { _plcAiSrStop(); clearTimeout(S.capT); try { S.rec && S.rec.state !== 'inactive' && S.rec.stop(); } catch (e) {} if (S.stream) S.stream.getTracks().forEach(t => t.stop()); try { S.ac && S.ac.close(); } catch (e) {} }
   _plcAI.st = null;
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
   const m = document.getElementById('plcAiRoom'); if (m) m.style.display = 'none';
@@ -24644,6 +24728,7 @@ function _plcModeHTML(cfg) {
     <label class="plc-lbl" id="plcShareL" style="${m === 'both' ? '' : 'display:none'}">AI share of mock % <input id="plcShare" type="number" min="0" max="100" value="${cfg.aiShare == null ? 70 : cfg.aiShare}" style="width:58px"></label>
     <label class="plc-lbl">AI mocks per student per day <input id="plcPerDay" type="number" min="1" max="10" value="${ai.perDay || 2}" style="width:52px"></label>
     <label class="plc-lbl">Technical questions per AI mock <input id="plcTechN" type="number" min="2" max="6" value="${ai.techQuestions || 3}" style="width:52px"></label>
+    <label class="plc-lbl">Follow-up questions per AI mock <input id="plcFuN" type="number" min="0" max="5" value="${ai.followups == null ? 3 : ai.followups}" style="width:52px"></label>
     <label class="plc-lbl"><input id="plcGate" type="checkbox" ${cfg.aiMockGate ? 'checked' : ''}> AI mock only after mock-ready</label>
   </div>
   <p class="d" style="margin:6px 0 0;font-size:12px">With <b>Both</b>, a student who has only an AI mock (no faculty mock yet) gets the AI score for the whole mock part.</p>`;
@@ -24653,7 +24738,7 @@ function _plcReadMode(next) {
   const share = parseInt(g('plcShare').value, 10), per = parseInt(g('plcPerDay').value, 10), tn = parseInt(g('plcTechN').value, 10);
   if (!(share >= 0 && share <= 100)) { toast('AI share must be 0–100', 'error'); return false; }
   next.mockMode = g('plcMode').value; next.aiShare = share; next.aiMockGate = g('plcGate').checked;
-  next.aiMock = next.aiMock || {}; next.aiMock.perDay = Math.max(1, Math.min(10, per || 2)); next.aiMock.techQuestions = Math.max(2, Math.min(6, tn || 3));
+  next.aiMock = next.aiMock || {}; next.aiMock.perDay = Math.max(1, Math.min(10, per || 2)); next.aiMock.techQuestions = Math.max(2, Math.min(6, tn || 3)); const fn = parseInt(g('plcFuN').value, 10); next.aiMock.followups = Math.max(0, Math.min(5, isNaN(fn) ? 3 : fn));
   return true;
 }
 async function _plcSaveBatchPicks() {
