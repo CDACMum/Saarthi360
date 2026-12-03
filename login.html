@@ -2893,6 +2893,191 @@ html.sp-dark .plc-warn{color:#fbbf24}
 @keyframes plcTalk{from{height:5px}to{height:16px}}
 .plc-air-heard{font-size:13px;font-weight:800;color:var(--text3);margin-bottom:8px}
 .plc-air-qbox{min-height:40px;margin-bottom:4px}
+.plc-air-lbl{text-align:left;font-size:12px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.plc-air-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plc-air-opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;border:1.5px solid var(--border,#e8eaf2);border-radius:14px;padding:11px 13px;background:var(--card,#fff)}
+.plc-air-opt b{display:block;font-size:14px;color:var(--text)}.plc-air-opt span{display:block;font-size:12px;color:var(--text3);margin-top:3px}
+.plc-air-opt.on{border-color:#8b5cf6;background:color-mix(in srgb,#8b5cf6 9%,var(--card,#fff));box-shadow:0 0 0 3px #8b5cf622}
+@media(max-width:600px){.plc-air-opts{grid-template-columns:1fr}}
+/* ── v8: video-call interview room ── */
+#plcAiRoom.plc-airoom{background:rgba(5,7,20,.86)}
+.plc-call{width:min(1100px,98vw);max-height:96vh;display:flex;flex-direction:column;background:#0d1124;border:1px solid rgba(255,255,255,.08);border-radius:24px;overflow:hidden;box-shadow:0 40px 100px -30px #000;color:#e8eaf6;font-family:'Inter',sans-serif}
+.plc-call-top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.plc-call-live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.07);padding:6px 11px;border-radius:999px}
+.plc-call-live i{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 #ef4444;animation:plcLive 1.6s infinite}
+@keyframes plcLive{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.plc-call-q{font-size:12.5px;font-weight:700;color:#a5b4fc}
+.plc-call-dots{flex:1;display:flex;gap:5px}.plc-call-dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1)}.plc-call-dots i.d{background:#22c55e}.plc-call-dots i.c{background:#8b5cf6}
+.plc-call-x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(239,68,68,.15);color:#fca5a5;font-weight:900}
+.plc-call-stage{position:relative;height:min(52vh,460px);margin:14px 16px 0;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#2a2f63 0%,#161a3a 55%,#0d1124 100%)}
+.plc-pan{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.plc-pan-svg{height:92%;max-width:90%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.plc-pan-head{transform-origin:160px 200px;transition:transform .5s}
+.plc-pan.listen .plc-pan-head{animation:plcNod 2.6s ease-in-out infinite}
+@keyframes plcNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg) translateY(2px)}60%{transform:rotate(1.5deg)}}
+.plc-pan-eyes{transform-origin:160px 130px;animation:plcBlink 5s infinite}
+@keyframes plcBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.plc-pan-mo{opacity:0}
+.plc-pan.talk .plc-pan-mo{animation:plcMouth .26s ease-in-out infinite alternate}
+.plc-pan.talk .plc-pan-mc{opacity:0}
+@keyframes plcMouth{from{opacity:.15;transform:scaleY(.4)}to{opacity:1;transform:scaleY(1)}}
+.plc-pan-mo{transform-origin:160px 168px;transform-box:view-box}
+.plc-pan-name{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:10px;background:rgba(10,12,30,.72);backdrop-filter:blur(6px);padding:8px 14px;border-radius:14px}
+.plc-pan-name b{font-size:14px;color:#fff}.plc-pan-name span{font-size:11.5px;color:#a5a8d0}
+.plc-pan-name{flex-wrap:wrap;max-width:60%}.plc-pan-name b,.plc-pan-name span{display:block;width:100%}
+.plc-pan-eq{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:3px;align-items:center}
+.plc-pan-eq i{width:3px;height:5px;border-radius:3px;background:#a78bfa;opacity:.4}
+.plc-pan.talk .plc-pan-eq i{animation:plcTalk .45s ease-in-out infinite alternate;opacity:1}.plc-pan.talk .plc-pan-eq i:nth-child(2){animation-delay:.12s}.plc-pan.talk .plc-pan-eq i:nth-child(3){animation-delay:.24s}.plc-pan.talk .plc-pan-eq i:nth-child(4){animation-delay:.36s}
+.plc-pan.talk{box-shadow:inset 0 0 0 3px #8b5cf6}
+.plc-self{position:absolute;right:14px;bottom:14px;width:min(240px,32%);aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#0b0f22;border:2px solid rgba(255,255,255,.14);box-shadow:0 12px 30px -10px #000}
+.plc-self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.plc-self-off{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:28px;color:#fff}.plc-self-off span{font-size:11px;color:#9ca3c7}
+.plc-self-tag{position:absolute;left:8px;bottom:6px;font-size:11px;font-weight:800;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:999px}
+.plc-call-cap{padding:12px 20px 4px;text-align:center;min-height:54px}
+.plc-call-cap .plc-air-qt{font:600 17px/1.45 'Inter',sans-serif;color:#fff;max-width:820px;margin:0 auto 6px}
+.plc-call-cap .plc-air-status{font-size:13px;font-weight:700;color:#a5a8d0}.plc-call-cap .plc-air-status.on{color:#f87171}
+.plc-call-ta{width:100%;max-width:820px;margin-top:8px;background:#0b0f22;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font:inherit}
+.plc-call-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 20px 18px}
+.plc-call-l{display:flex;gap:8px}.plc-call-r{display:flex;gap:8px;justify-content:flex-end}
+.plc-cb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:18px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff}
+.plc-cb span{font-size:11px;font-weight:700;color:#c7c9e8}
+.plc-cb:hover{background:rgba(255,255,255,.12)}
+.plc-cb.ghost{font-size:13px;font-weight:800;color:#c7c9e8;padding:12px 18px}
+.plc-cb.done{font-size:14px;font-weight:900;padding:12px 22px;background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 12px 24px -12px #22c55e}
+.plc-cb.done[disabled],.plc-cb.done:disabled{opacity:.7;cursor:wait}
+.plc-call-mic{width:76px;height:76px;font-size:30px}
+@media(max-width:700px){.plc-call-stage{height:44vh}.plc-self{width:38%}.plc-call-bar{grid-template-columns:1fr;justify-items:center}.plc-call-l,.plc-call-r{justify-content:center}}
+/* portrait interviewer */
+.plc-pan{align-items:center}
+.plc-pan-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.1)}
+.plc-pan-ph{position:relative;width:min(250px,48%);aspect-ratio:1;margin-bottom:22px}
+.plc-pan-ph img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.85);box-shadow:0 20px 50px -15px rgba(0,0,0,.7);transition:transform .4s}
+.plc-pan-ph i{position:absolute;inset:0;border-radius:50%;border:3px solid #a78bfa;opacity:0;z-index:1}
+.plc-pan.talk .plc-pan-ph i{animation:plcRing2 1.8s ease-out infinite}
+.plc-pan.talk .plc-pan-ph i.r2{animation-delay:.6s}.plc-pan.talk .plc-pan-ph i.r3{animation-delay:1.2s}
+@keyframes plcRing2{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+.plc-pan.talk .plc-pan-ph img{animation:plcBreath 1.2s ease-in-out infinite;border-color:#c4b5fd}
+@keyframes plcBreath{50%{transform:scale(1.025)}}
+.plc-pan.listen .plc-pan-ph img{animation:plcNod2 2.8s ease-in-out infinite;border-color:#86efac}
+@keyframes plcNod2{0%,100%{transform:rotate(0)}35%{transform:rotate(-2deg) translateY(2px)}65%{transform:rotate(1.5deg)}}
+.plc-pan .plc-pan-head{transform-origin:center}
+.plc-pan.talk{box-shadow:none}
+.plc-pan-name{z-index:3}
+/* AI orb interviewer */
+.plc-orb{position:relative;width:min(230px,44%);aspect-ratio:1;margin-bottom:26px}
+.plc-orb>i{position:absolute;inset:0;border-radius:50%;border:2px solid #a78bfa;opacity:0}
+.plc-orb-core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4b5fd 0%,#8b5cf6 35%,#4f46e5 65%,#1e1b4b 100%);box-shadow:0 0 60px -6px #8b5cf6,inset 0 -12px 30px rgba(0,0,0,.35);display:grid;place-items:center;animation:plcOrbIdle 4s ease-in-out infinite}
+@keyframes plcOrbIdle{50%{transform:scale(1.03);box-shadow:0 0 80px -4px #8b5cf6,inset 0 -12px 30px rgba(0,0,0,.35)}}
+.plc-orb-wave{display:flex;gap:6px;align-items:center;height:40%}
+.plc-orb-wave b{width:6px;height:18%;border-radius:6px;background:rgba(255,255,255,.85)}
+.plc-pan.talk .plc-orb-wave b{animation:plcWave .9s ease-in-out infinite;animation-delay:calc(var(--k) * -.11s)}
+@keyframes plcWave{0%,100%{height:18%}50%{height:95%}}
+.plc-pan.talk .plc-orb>i{animation:plcRing2 1.8s ease-out infinite}.plc-pan.talk .plc-orb>i.r2{animation-delay:.6s}.plc-pan.talk .plc-orb>i.r3{animation-delay:1.2s}
+.plc-pan.listen .plc-orb-core{background:radial-gradient(circle at 35% 30%,#bbf7d0 0%,#22c55e 38%,#15803d 70%,#052e16 100%);box-shadow:0 0 60px -6px #22c55e,inset 0 -12px 30px rgba(0,0,0,.35)}
+.plc-pan.listen .plc-orb-wave b{animation:plcWave 1.6s ease-in-out infinite;animation-delay:calc(var(--k) * -.17s);opacity:.7}
+/* Trisha */
+.plc-pan{align-items:flex-end}
+.plc-trw{position:relative;height:96%;aspect-ratio:400/420;display:flex;align-items:flex-end;justify-content:center}
+.plc-trw>i{position:absolute;left:50%;top:38%;width:62%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #a78bfa;opacity:0;pointer-events:none}
+.plc-pan.talk .plc-trw>i{animation:plcRing3 2s ease-out infinite}.plc-pan.talk .plc-trw>i.r2{animation-delay:1s}
+@keyframes plcRing3{0%{transform:translate(-50%,-50%) scale(.9);opacity:.7}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+.plc-tr{height:100%;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.plc-tr-mo{opacity:0}
+.plc-pan.talk .plc-tr-mo{animation:plcMouth2 .28s ease-in-out infinite alternate}
+.plc-pan.talk .plc-tr-mc{animation:plcMouth3 .28s ease-in-out infinite alternate}
+@keyframes plcMouth2{from{opacity:0}to{opacity:1}}@keyframes plcMouth3{from{opacity:1}to{opacity:0}}
+.plc-tr-eyes{transform-origin:200px 180px;transform-box:view-box;animation:plcBlink 4.6s infinite}
+.plc-tr-head{transform-origin:200px 300px;transform-box:view-box}
+.plc-pan.listen .plc-tr-head{animation:plcNod 2.8s ease-in-out infinite}
+.plc-pan.talk .plc-tr-head{animation:plcSway 3s ease-in-out infinite}
+@keyframes plcSway{50%{transform:rotate(1.2deg)}}
+.plc-pan:has(.plc-pan-ph){align-items:center}
+.plc-pan .plc-pan-ph{width:min(270px,50%);margin-bottom:10px}
+.plc-pan .plc-pan-ph img{border:5px solid #a78bfa;background:#e9e1fb}
+/* live layers on the avatar image */
+.plc-av{display:block;width:100%;height:100%;border-radius:50%;border:5px solid #a78bfa;background:#e9e1fb;box-sizing:border-box;position:relative;z-index:2;box-shadow:0 20px 50px -15px rgba(0,0,0,.7)}
+.plc-pan.talk .plc-av{border-color:#c4b5fd}.plc-pan.listen .plc-av{border-color:#86efac}
+.plc-av .av-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:avBlink 4.8s infinite}
+.plc-av .av-lid2{animation-delay:.02s}
+@keyframes avBlink{0%,91%,100%{transform:scaleY(0)}94%,95.5%{transform:scaleY(1)}}
+.plc-av .av-mouth{transform-box:fill-box;transform-origin:50% 30%;transform:scaleY(0);opacity:0}
+.plc-pan.talk .plc-av .av-mouth{animation:avTalk .3s ease-in-out infinite alternate;opacity:1}
+@keyframes avTalk{0%{transform:scaleY(.1)}60%{transform:scaleY(.75)}100%{transform:scaleY(1)}}
+.plc-av .av-br{transform:translateY(0)}
+.plc-pan.talk .plc-av .av-br{animation:avBrow 2.4s ease-in-out infinite}
+@keyframes avBrow{0%,55%,100%{transform:translateY(0)}68%,80%{transform:translateY(-3px)}}
+.plc-pan.listen .plc-av .av-br{animation:avBrow 3.2s ease-in-out infinite}
+.plc-av .av-sh{animation:avBreath 3.6s ease-in-out infinite}
+@keyframes avBreath{50%{transform:translateY(-2.5px)}}
+.plc-pan.talk .plc-pan-ph .plc-av{animation:plcBreath 1.6s ease-in-out infinite}
+.plc-pan .plc-pan-ph img{display:none}
+/* bigger avatar, full hair visible */
+.plc-pan .plc-pan-ph{width:auto;height:92%;aspect-ratio:1;margin:0}
+.plc-pan:has(.plc-pan-ph){align-items:center;justify-content:center}
+.plc-av{border-width:4px}
+.plc-air-sel{padding:8px 10px;border-radius:10px;border:1px solid var(--border,#e8eaf2);background:var(--card,#fff);color:var(--text);font:inherit;font-size:13px;max-width:320px}
+.plc-air-intro{max-height:94vh;overflow:auto}
+/* ── 3D stage for the avatar ── */
+.plc-3d-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(60% 55% at 50% 45%,rgba(139,92,246,.35),transparent 70%),radial-gradient(40% 40% at 20% 80%,rgba(6,182,212,.18),transparent 70%),radial-gradient(40% 40% at 85% 20%,rgba(236,72,153,.18),transparent 70%)}
+.plc-3d-bg b{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#c4b5fd;opacity:.0;filter:blur(.5px);animation:p3Float var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes p3Float{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-480px);opacity:0}}
+.plc-3d{position:relative;height:92%;aspect-ratio:1;perspective:900px;transform-style:preserve-3d;display:grid;place-items:center}
+.plc-3d .plc-pan-ph{height:100%;width:auto;aspect-ratio:1;transform-style:preserve-3d;animation:p3Idle 7s ease-in-out infinite}
+@keyframes p3Idle{0%,100%{transform:rotateY(-7deg) rotateX(3deg) translateZ(0)}50%{transform:rotateY(7deg) rotateX(-2deg) translateZ(18px)}}
+.plc-pan.talk .plc-3d .plc-pan-ph{animation:p3Talk 2.4s ease-in-out infinite}
+@keyframes p3Talk{0%,100%{transform:rotateY(-4deg) rotateX(2deg) translateZ(24px)}35%{transform:rotateY(5deg) rotateX(-3deg) translateZ(30px)}70%{transform:rotateY(-2deg) rotateX(4deg) translateZ(26px)}}
+.plc-pan.listen .plc-3d .plc-pan-ph{animation:p3Listen 3s ease-in-out infinite}
+@keyframes p3Listen{0%,100%{transform:rotateY(0) rotateX(0) translateZ(10px)}40%{transform:rotateY(-3deg) rotateX(6deg) translateZ(14px)}70%{transform:rotateY(2deg) rotateX(-2deg) translateZ(12px)}}
+.plc-3d .plc-av{box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.15),0 0 60px -10px #8b5cf6}
+.plc-3d-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);background-size:250% 100%;animation:p3Shine 6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes p3Shine{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+.plc-3d-orb{position:absolute;left:50%;top:50%;width:122%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(167,139,250,.55);transform:translate(-50%,-50%) rotateX(74deg) rotateZ(0);transform-style:preserve-3d;animation:p3Spin 9s linear infinite;pointer-events:none;box-shadow:0 0 18px rgba(139,92,246,.45)}
+.plc-3d-orb.o2{width:108%;border-color:rgba(34,211,238,.45);animation-duration:13s;animation-direction:reverse;transform:translate(-50%,-50%) rotateX(68deg) rotateY(18deg)}
+.plc-3d-orb i{position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e9d5ff;box-shadow:0 0 14px 4px #a78bfa}
+.plc-3d-orb.o2 i{background:#cffafe;box-shadow:0 0 14px 4px #22d3ee}
+@keyframes p3Spin{from{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(360deg)}}
+.plc-3d-orb.o2{animation-name:p3Spin2}@keyframes p3Spin2{from{transform:translate(-50%,-50%) rotateX(68deg) rotateY(18deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateY(18deg) rotateZ(-360deg)}}
+.plc-pan.talk .plc-3d-orb{border-color:rgba(196,181,253,.9);animation-duration:4s}.plc-pan.talk .plc-3d-orb.o2{animation-duration:6s}
+.plc-pan.listen .plc-3d-orb{border-color:rgba(134,239,172,.8)}.plc-pan.listen .plc-3d-orb i{background:#bbf7d0;box-shadow:0 0 14px 4px #22c55e}
+.plc-3d-floor{position:absolute;left:50%;bottom:-6%;width:70%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.55),transparent);filter:blur(6px);animation:p3Floor 7s ease-in-out infinite}
+@keyframes p3Floor{50%{transform:translateX(-50%) scale(.88);opacity:.7}}
+.plc-3d .plc-pan-ph>i{display:none}
+.plc-pan:has(.plc-3d){align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){.plc-3d .plc-pan-ph,.plc-3d-orb,.plc-3d-bg b,.plc-3d-shine{animation:none!important}}
+.plc-3d .plc-pan-ph{border-radius:50%;transform-style:flat;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.plc-3d .plc-av{background:transparent}
+.plc-3d .plc-av{background:#fff}
+/* lips: lower lip + chin drop over the dark mouth */
+.plc-av .av-mouth{opacity:0;transform:none!important;transition:opacity .08s}
+.plc-pan.talk .plc-av .av-mouth{opacity:1;animation:none}
+.plc-av .av-jaw{transform:translateY(0)}
+.plc-pan.talk .plc-av .av-jaw{animation:avJaw .34s ease-in-out infinite alternate}
+@keyframes avJaw{0%{transform:translateY(.3px)}40%{transform:translateY(2px)}75%{transform:translateY(3.4px)}100%{transform:translateY(4.4px)}}
+/* ── v9: no painted eyes/lips on the still photo; livelier 3D orbits ── */
+.plc-av .av-lid,.plc-av .av-mouth,.plc-av .av-jaw,.plc-av .av-br{display:none}
+.plc-3d-halo{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,#8b5cf600,#8b5cf6aa,#22d3eeaa,#ec489988,#8b5cf600);filter:blur(22px);opacity:.55;animation:p3Halo 8s linear infinite}
+@keyframes p3Halo{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.plc-pan.talk .plc-3d-halo{opacity:.9;animation-duration:3s}
+.plc-pan.listen .plc-3d-halo{background:conic-gradient(from 0deg,#22c55e00,#22c55eaa,#86efacaa,#22c55e00);opacity:.75;animation-duration:5s}
+.plc-3d-orb{border-width:2px;border-color:transparent;border-top-color:rgba(196,181,253,.95);border-right-color:rgba(167,139,250,.5);animation-duration:5s!important;box-shadow:0 0 22px rgba(139,92,246,.5),inset 0 0 22px rgba(139,92,246,.25)}
+.plc-3d-orb.o2{border-top-color:rgba(103,232,249,.95);border-left-color:rgba(34,211,238,.45);animation-duration:7.5s!important}
+.plc-3d-orb.o3{width:134%;border-top-color:rgba(244,114,182,.85);border-bottom-color:rgba(244,114,182,.25);animation:p3Spin3 11s linear infinite!important;transform:translate(-50%,-50%) rotateX(80deg) rotateY(-24deg)}
+@keyframes p3Spin3{from{transform:translate(-50%,-50%) rotateX(80deg) rotateY(-24deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(80deg) rotateY(-24deg) rotateZ(360deg)}}
+.plc-3d-orb.o3 i{background:#fbcfe8;box-shadow:0 0 16px 5px #ec4899}
+.plc-3d-orb i.t{left:46%;top:-3px;width:26px;height:5px;margin:0;border-radius:6px;background:linear-gradient(90deg,transparent,#e9d5ff);box-shadow:0 0 10px 2px #a78bfa;transform:rotate(-8deg)}
+.plc-3d-orb.o2 i.t{background:linear-gradient(90deg,transparent,#cffafe);box-shadow:0 0 10px 2px #22d3ee}
+.plc-pan.talk .plc-3d-orb{animation-duration:2.4s!important}.plc-pan.talk .plc-3d-orb.o2{animation-duration:3.4s!important}.plc-pan.talk .plc-3d-orb.o3{animation-duration:5s!important}
+.plc-pan.talk .plc-3d{animation:p3Pulse 1.2s ease-in-out infinite}
+@keyframes p3Pulse{50%{filter:drop-shadow(0 0 26px rgba(167,139,250,.75))}}
+.plc-3d-bg b{background:hsl(calc(265 - var(--h) * 70),90%,75%);box-shadow:0 0 6px 1px currentColor}
+.plc-pan.talk .plc-3d-bg b{animation-duration:2.2s}
+.plc-3d .plc-pan-ph{animation-duration:5.5s}
+@keyframes p3Idle{0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateZ(0) translateY(0)}25%{transform:rotateY(-2deg) rotateX(-2deg) translateZ(14px) translateY(-6px)}50%{transform:rotateY(9deg) rotateX(-3deg) translateZ(22px) translateY(-2px)}75%{transform:rotateY(3deg) rotateX(3deg) translateZ(10px) translateY(-7px)}}
+.plc-3d-bg b{color:hsl(calc(265 - var(--h) * 70),90%,78%);background:currentColor;box-shadow:0 0 8px 2px currentColor}
+.plc-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:2;transition:opacity .18s}
+.plc-vid-talk{opacity:0}
+.plc-pan.talk .plc-vid-talk{opacity:1}
+.plc-pan-ph.has-vid .plc-av{visibility:hidden}
 
 </style>
 </head>
@@ -24314,9 +24499,25 @@ const PLC_CODE_CATS = [
   { c:'OOP', n:'OOP design',         ic:'☕', d:'LRU cache, parking lot, library, min-stack: best solved in Java or C++.' },
 ];
 const PLC_AI_AREAS = [
-  { c:'py', n:'Python' }, { c:'np', n:'NumPy & Pandas' }, { c:'sql', n:'SQL' }, { c:'bd', n:'Big Data' },
-  { c:'dsa', n:'DSA' }, { c:'java', n:'Java' }, { c:'oop', n:'C++ / OOP' }, { c:'ml', n:'AI / ML' },
+  { c:'py', n:'Python' }, { c:'np', n:'NumPy & Pandas' }, { c:'sql', n:'MySQL & DBMS' }, { c:'stats', n:'Statistics' }, { c:'bi', n:'Power BI / Visualisation' },
+  { c:'bd', n:'Big Data (Hadoop/Spark/Kafka)' }, { c:'dwh', n:'Data Warehousing / ETL' }, { c:'nosql', n:'NoSQL' }, { c:'cloud', n:'Cloud (AWS)' }, { c:'linux', n:'Linux' }, { c:'git', n:'Git' },
+  { c:'ml', n:'Machine Learning' }, { c:'dl', n:'Deep Learning / GenAI' }, { c:'dsa', n:'DSA' }, { c:'java', n:'Java' }, { c:'oop', n:'C++ / OOP' },
+  { c:'spring', n:'Spring Boot' }, { c:'web', n:'Web / JavaScript' }, { c:'os', n:'Operating Systems' }, { c:'net', n:'Computer Networks' },
+  { c:'se', n:'Software Engineering (SDLC / Agile)' }, { c:'test', n:'Software Testing' },
 ];
+const PLC_ROLES = [
+  { c:'da', n:'Data Analyst', ic:'📊', a:['sql','py','np','stats','bi'] },
+  { c:'de', n:'Data Engineer', ic:'🛠️', a:['sql','py','bd','dwh','cloud','linux'] },
+  { c:'bd', n:'Big Data Developer', ic:'🐘', a:['bd','sql','py','nosql','linux'] },
+  { c:'ds', n:'Data Scientist / ML', ic:'🤖', a:['py','ml','stats','np','dl'] },
+  { c:'ai', n:'AI / GenAI Engineer', ic:'✨', a:['py','dl','ml','cloud'] },
+  { c:'jd', n:'Java Developer', ic:'☕', a:['java','oop','dsa','sql','spring'] },
+  { c:'fs', n:'Full-Stack Developer', ic:'🌐', a:['web','java','sql','git','spring'] },
+  { c:'cd', n:'Cloud / DevOps', ic:'☁️', a:['cloud','linux','git','net','os'] },
+  { c:'qa', n:'QA / Test Engineer', ic:'🧪', a:['test','se','sql','py','java'] },
+  { c:'se', n:'Software Engineer', ic:'💻', a:['dsa','oop','os','net','sql','se'] },
+];
+function _plcDefaultRole(code) { return { bda:'de', ai:'ds', ac:'jd' }[_plcCourseKind(code)] || 'se'; }
 const PLC_MOCK_URL = SUPABASE_URL + '/functions/v1/mock-interview';
 const PLC_MODE_N = { ai:'AI mock only', faculty:'Faculty mock only', both:'AI + faculty mock' };
 
@@ -24368,11 +24569,16 @@ function _plcAiPct(a) { return a && a.data ? (+a.data.pct || 0) : null; }
 function _plcPRI(P, sv, reviews, cfg) {
   if (typeof sv === 'number') sv = { n: sv, target: cfg.codingTarget || 25 };
   const w = _plcWeights(cfg), mode = cfg.mockMode || 'ai';
-  const fac = _plcLatest(reviews, 'mock'), ai = _plcLatest(reviews, 'ai_mock'), prof = _plcLatest(reviews, 'profile');
-  const fv = fac ? _plcMockPct(fac) : null, av = _plcAiPct(ai);
+  const fac = _plcLatest(reviews, 'mock'), prof = _plcLatest(reviews, 'profile');
+  const aiT = _plcLatest((reviews || []).filter(r => r.kind === 'ai_mock' && (r.data || {}).round !== 'hr'), 'ai_mock');
+  const aiH = _plcLatest((reviews || []).filter(r => r.kind === 'ai_mock' && (r.data || {}).round === 'hr'), 'ai_mock');
+  const rw = Math.max(0, Math.min(100, ((cfg.aiMock || {}).techWeight == null ? 70 : +(cfg.aiMock || {}).techWeight))) / 100;
+  const ai = aiT || aiH ? Object.assign({}, aiT || aiH) : null;
+  const av = aiT && aiH ? Math.round(_plcAiPct(aiT) * rw + _plcAiPct(aiH) * (1 - rw)) : (aiT ? _plcAiPct(aiT) : aiH ? _plcAiPct(aiH) : null);
+  const fv = fac ? _plcMockPct(fac) : null;
   let mv = 0, done = false, extra = '';
   if (mode === 'faculty') { mv = fv || 0; done = !!fac; extra = fac ? (PLC_VERDICT[fac.data.verdict] || '') : 'Faculty mock not done yet'; }
-  else if (mode === 'ai') { mv = av || 0; done = !!ai; extra = ai ? (PLC_VERDICT[ai.data.verdict] || '') : 'AI mock not taken yet'; }
+  else if (mode === 'ai') { mv = av || 0; done = !!ai; extra = ai ? [aiT ? `Technical ${_plcAiPct(aiT)}%` : 'Technical not done', aiH ? `HR ${_plcAiPct(aiH)}%` : 'HR not done'].join(' · ') : 'Graded AI mock not taken yet'; }
   else {
     const sh = Math.max(0, Math.min(100, cfg.aiShare == null ? 70 : +cfg.aiShare)) / 100;
     mv = ai && fac ? Math.round(av * sh + fv * (1 - sh)) : (av != null ? av : (fv || 0));
@@ -24388,7 +24594,7 @@ function _plcPRI(P, sv, reviews, cfg) {
   const tw = w.mcq + w.coding + w.mock + w.profile;
   const pri = Math.round((parts.mcq.v * w.mcq + parts.coding.v * w.coding + parts.mock.v * w.mock + parts.profile.v * w.profile) / tw);
   Object.keys(parts).forEach(k => parts[k].w = Math.round(w[k] / tw * 100));
-  return { pri, parts, mock: fac, ai, prof, coding: sv };
+  return { pri, parts, mock: fac, ai, aiT, aiH, aiV: av, prof, coding: sv, practice: (reviews || []).filter(r => r.kind === 'ai_practice').length, lastAny: _plcLatest((reviews || []).filter(r => r.kind === 'ai_mock' || r.kind === 'ai_practice').map(r => Object.assign({}, r, { kind: 'x' })), 'x') };
 }
 
 // ── STUDENT: placement coding section ──
@@ -24424,19 +24630,21 @@ async function _plcOpenCode(id) {
 function _plcAiCardHTML(cfg, P, R) {
   const mode = cfg.mockMode || 'ai';
   if (mode === 'faculty') return '';
-  const gated = cfg.aiMockGate && !P.mockReady;
-  const ai = R.ai, per = (cfg.aiMock && cfg.aiMock.perDay) || 2;
+  const gated = cfg.aiMockGate && !P.mockReady, am = cfg.aiMock || {};
+  const per = am.gradedPerWeek || 1, practiceOn = am.practice !== false;
   const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const sc = (r, n) => `<div class="plc-ailast"><b>${r ? _plcAiPct(r) + '%' : '—'}</b><span>${n}${r ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' }) : ''}</span>${r ? `<a onclick='_plcAiShowReport(${JSON.stringify(String(r.id))})'>Feedback →</a>` : ''}</div>`;
   return `<div class="plc-card plc-aicard" style="margin-bottom:22px">
     <div class="plc-aicard-main"><div class="plc-aimic">🎙️</div><div>
       <h4 style="margin:0 0 4px">AI mock interview</h4>
-      <p class="d" style="margin:0">About 12–15 minutes: introduction, your project, technical questions on topics you choose, a work scenario and HR, with follow-up questions on your answers like a real interviewer.
-      Answer aloud. Your camera is shown only to you and nothing is recorded; only the text of your answers is graded. You get a score and the exact points you missed. ${per} per day.</p>
-      ${hasSR ? '' : '<p class="d" style="color:#d97706;margin:6px 0 0">⚠️ Voice answers need Chrome or Edge. In this browser you can type your answers.</p>'}
+      <p class="d" style="margin:0">Two rounds, like a real placement: <b>🧑‍💻 Technical</b> (your project, topics you choose, a work scenario) and <b>🤝 HR</b> (introduction, strengths, teamwork, goals). The interviewer speaks, listens and asks follow-ups.</p>
+      <p class="d" style="margin:6px 0 0">${practiceOn ? '<b>🟢 Practice</b>: unlimited, instant feedback, not counted. ' : ''}<b>🔵 Graded</b>: ${per} per round per week, counts in your readiness.${R.practice ? ` You have done ${R.practice} practice interview${R.practice > 1 ? 's' : ''}.` : ''}</p>
+      ${hasSR ? '' : '<p class="d" style="color:#d97706;margin:6px 0 0">⚠️ Use Chrome or Edge for voice answers.</p>'}
     </div></div>
-    <div class="plc-aicard-side">${ai ? `<div class="plc-ailast"><b>${_plcAiPct(ai)}%</b><span>last AI mock · ${new Date(ai.created_at).toLocaleDateString('en-IN', { dateStyle:'medium' })}</span><a onclick="_plcAiShowReport()">See feedback →</a></div>` : ''}
+    <div class="plc-aicard-side"><div style="display:flex;gap:18px">${sc(R.aiT, 'Technical')}${sc(R.aiH, 'HR')}</div>
+      ${R.lastAny ? `<a style="font-size:12px;font-weight:800;color:#6366f1;cursor:pointer" onclick='_plcAiShowReport(${JSON.stringify(String(R.lastAny.id))})'>Last interview feedback →</a>` : ''}
       ${gated ? `<div class="plc-mockbadge no" style="margin:0">🔒 Unlocks when you are mock-ready (practice index ${cfg.mockIndex}+ and L${cfg.mockLevel} in every track).</div>`
-        : `<button class="plc-btn" style="--lc:#e11d48" onclick="_plcAiOpen()">${ai ? '🎙️ Take another AI mock' : '🎙️ Start AI mock interview'}</button>`}</div>
+        : `<button class="plc-btn" style="--lc:#e11d48" onclick="_plcAiOpen()">🎙️ Start an interview</button>`}</div>
   </div>`;
 }
 function _plcAiReportHTML(rv, forStaff) {
@@ -24446,7 +24654,7 @@ function _plcAiReportHTML(rv, forStaff) {
   const missedN = items.reduce((a, x) => a + (x.missed || []).length, 0);
   return `<div class="plc-airep">
     <div class="plc-airep-top"><div class="plc-ring">${_plcRing(+d.pct || 0, 104, 10)}<div class="v"><b>${+d.pct || 0}</b><small>out of 100</small></div></div>
-      <div><div class="plc-tc-code">${forStaff ? 'AI MOCK INTERVIEW REPORT' : 'YOUR AI MOCK INTERVIEW'}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
+      <div><div class="plc-tc-code">${d.round === 'hr' ? '🤝 HR ROUND' : '🧑‍💻 TECHNICAL ROUND'} · ${d.mode === 'graded' || rv.kind === 'ai_mock' && d.mode !== 'practice' ? '🔵 GRADED' : '🟢 PRACTICE'}${forStaff ? ' · AI REPORT' : ''}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
         <p class="d" style="margin:0">${escHtml(d.notes || '')}</p>
         <p class="d" style="margin:6px 0 0;font-size:12px">${new Date(rv.created_at || Date.now()).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })} · ${d.delivery ? `${d.delivery.wpm} words/min · ${d.delivery.fillers} filler words` : ''} · graded by ${d.engine === 'groq' ? 'AI' : 'key-point match'}</p>
         ${forStaff ? '' : `<button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="_plcAiSpeakFeedback()">🔊 Hear my feedback</button>`}</div></div>
@@ -24466,6 +24674,7 @@ function _plcAiReportHTML(rv, forStaff) {
   </div>`;
 }
 function _plcAiShowReport(rv) {
+  if (typeof rv === 'string') { const id = rv; rv = null; _plcFetchReviews([currentUser.id]).then(by => { const r = (by[currentUser.id] || []).find(x => String(x.id) === id); if (r) _plcAiShowReport(r); }); return; }
   rv = rv || (window._plcStu && window._plcStu.R.ai);
   if (!rv) return;
   window._plcAiLastReport = rv;
@@ -24497,46 +24706,107 @@ function _plcAiRoom(html) {
   m.innerHTML = html; m.style.display = 'flex';
 }
 // The most natural voice the browser has (Edge "Natural"/Google voices sound far less robotic).
+// Indian-English female voice first (Edge: Neerja/Heera, Google: en-IN), unless the student picked one.
+// Indian female voice with zero setup: en-IN voice if present (Edge "Neerja", Android Google en-IN),
+// else Chrome's built-in "Google हिन्दी" (female; reads English with an Indian accent), else a female English voice.
+function _plcVoices() { return ((window.speechSynthesis && speechSynthesis.getVoices()) || []).filter(v => /^(en|hi)/i.test(v.lang)); }
 function _plcVoice() {
-  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-  const score = v => (/natural|neural|online/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 5 : 0) + (/en[-_]IN/i.test(v.lang) ? 4 : /en[-_](GB|US)/i.test(v.lang) ? 2 : /^en/i.test(v.lang) ? 1 : -50);
+  const vs = _plcVoices();
+  const female = v => /neerja|heera|kajal|aditi|swara|ananya|veena|raveena|isha|female|woman|zira|samantha|susan|hazel|libby|sonia|google uk english female|google हिन्दी|google hindi/i.test(v.name);
+  const male = v => /\bmale\b|prabhat|ravi|hemant|madhur|david|mark|george|ryan|guy|daniel/i.test(v.name) && !/female/i.test(v.name);
+  const score = v => (/en[-_]IN/i.test(v.lang) ? 40 : 0) + (/hi[-_]IN/i.test(v.lang) && /google/i.test(v.name) ? 30 : /hi[-_]IN/i.test(v.lang) ? 12 : 0)
+    + (female(v) ? 10 : 0) - (male(v) ? 25 : 0) + (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/en[-_]GB/i.test(v.lang) ? 2 : 0);
   return vs.slice().sort((a, b) => score(b) - score(a))[0] || null;
 }
+function _plcVoiceOpts() {
+  const vs = _plcVoices(), cur = _plcVoice();
+  const nice = v => v.name.replace(/Microsoft |Online \(Natural\)|\(Natural\)| - English.*$/g, '').trim() + (/IN/i.test(v.lang) ? ' 🇮🇳' : ' (' + v.lang + ')');
+  return vs.sort((a, b) => (/IN/i.test(b.lang) - /IN/i.test(a.lang))).map(v => `<option value="${escHtml(v.name)}" ${cur && cur.name === v.name ? 'selected' : ''}>${escHtml(nice(v))}</option>`).join('');
+}
+function _plcVoicePick(sel) { try { localStorage.setItem('plcVoice', sel.value); } catch (e) {} _plcSay('Hello! I am Trisha. Shall we begin your interview?'); }
+// Trisha's voice: Indian-English female from the server when configured (Azure Neerja / Google en-IN),
+// otherwise the best Indian/female voice the browser has.
+const _plcTtsCache = {};
 function _plcSay(t, onend) {
+  t = String(t || '');
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+  if (window._plcAudio) { try { window._plcAudio.onended = null; window._plcAudio.pause(); } catch (e) {} window._plcAudio = null; }
+  const done = () => { _plcAiSpeaking(false); if (onend) onend(); };
+  if (window._plcTtsOn && t) {
+    _plcAiSpeaking(true);
+    const play = src => { const a = new Audio(src); window._plcAudio = a; a.onended = done; a.onerror = () => _plcSayBrowser(t, onend); a.play().catch(() => _plcSayBrowser(t, onend)); };
+    if (_plcTtsCache[t]) return play(_plcTtsCache[t]);
+    _plcAiCall('tts', { text: t }).then(d => { if (d && d.ok && d.audio) { _plcTtsCache[t] = 'data:' + (d.mime || 'audio/mpeg') + ';base64,' + d.audio; play(_plcTtsCache[t]); } else { window._plcTtsOn = false; _plcSayBrowser(t, onend); } })
+      .catch(() => _plcSayBrowser(t, onend));
+    return;
+  }
+  _plcSayBrowser(t, onend);
+}
+try { if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } } catch (e) {}
+function _plcStopVoice() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (window._plcAudio) { try { window._plcAudio.onended = null; window._plcAudio.pause(); } catch (e) {} window._plcAudio = null; } _plcAiSpeaking(false); }
+function _plcSayBrowser(t, onend) {
   try {
     const ss = window.speechSynthesis; if (!ss) { if (onend) onend(); return; }
-    ss.cancel(); const u = new SpeechSynthesisUtterance(String(t || '')); u.lang = 'en-IN'; u.rate = 0.98; u.pitch = 1;
-    const v = _plcVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+    ss.cancel(); const u = new SpeechSynthesisUtterance(String(t || '')); u.lang = 'en-IN'; u.rate = 0.96; u.pitch = 1.05;
+    const v = _plcVoice(); if (v) { u.voice = v; u.lang = v.lang; if (/^hi/i.test(v.lang)) u.rate = 0.92; }
     u.onend = () => { _plcAiSpeaking(false); if (onend) onend(); }; u.onerror = u.onend;
     _plcAiSpeaking(true); ss.speak(u);
   } catch (e) { if (onend) onend(); }
 }
 function _plcAiSpeaking(on) {
   const a = document.getElementById('plcAiAvatar'); if (a) a.classList.toggle('talk', !!on);
+  const tv = document.querySelector('#plcAiRoom .plc-vid-talk'); if (tv) { if (on) { try { tv.currentTime = 0; const pp = tv.play(); if (pp && pp.catch) pp.catch(() => {}); } catch (e) {} } else { try { tv.pause(); } catch (e) {} } }
   const s = document.getElementById('plcAiStatus'); if (s && on) { s.textContent = 'Interviewer is speaking…'; s.className = 'plc-air-status'; }
   if (s && !on && _plcAI.st && !_plcAI.st.rec) s.textContent = 'Press the mic when you are ready to answer';
 }
 function _plcAiOpen() {
-  const cfg = _plcCfgCache || PLC_DEF, mine = _plcBatchAreas(cfg, currentUser.batch_id);
+  const cfg = _plcCfgCache || PLC_DEF, mine = _plcBatchAreas(cfg, currentUser.batch_id), am = cfg.aiMock || {};
+  const practiceOn = am.practice !== false;
   try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
-  _plcAiRoom(`<div class="plc-air-box plc-air-intro">
+  window._plcAiSel = { round: 'tech', mode: practiceOn ? 'practice' : 'graded' };
+  const role0 = _plcDefaultRole(_plcBatchCourseCode(currentUser.batch_id)), roleAreas = (PLC_ROLES.find(r => r.c === role0) || {}).a || mine;
+  const opt = (g, v, ic, t, d) => `<button class="plc-air-opt ${window._plcAiSel[g] === v ? 'on' : ''}" data-g="${g}" data-v="${v}" onclick="_plcAiPick(this)"><b>${ic} ${t}</b><span>${d}</span></button>`;
+  _plcAiRoom(`<div class="plc-air-box plc-air-intro" style="width:min(720px,96vw)">
     <button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose()">✕</button>
     <div class="plc-aimic big">🎙️</div><h2>AI mock interview</h2>
-    <p class="d">Pick what you want to be interviewed on today. You will also get an introduction, your project, a work scenario and an HR question.</p>
-    <div id="plcAiDom" class="plc-air-dom">${PLC_AI_AREAS.map(a => `<span class="plc-tgl ${mine.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</span>`).join('')}</div>
+    <div class="plc-air-lbl">1 · Choose the round</div>
+    <div class="plc-air-opts">${opt('round', 'tech', '🧑‍💻', 'Technical round', 'Your project, topics you pick, a work scenario. ~15 min')}${opt('round', 'hr', '🤝', 'HR round', 'About you, strengths, teamwork, goals, salary. ~10 min')}</div>
+    <div class="plc-air-lbl">2 · Choose the mode</div>
+    <div class="plc-air-opts">${practiceOn ? opt('mode', 'practice', '🟢', 'Practice', 'Unlimited. Instant feedback. Not counted in readiness.') : ''}${opt('mode', 'graded', '🔵', 'Graded', `Best speech recognition and grading. ${am.gradedPerWeek || 1} per round per week. Counts in readiness.`)}</div>
+    <div id="plcAiTopics">
+      <div class="plc-air-lbl">3 · Which role are you preparing for?</div>
+      <div id="plcAiRole" class="plc-air-dom">${PLC_ROLES.map(r => `<span class="plc-tgl ${r.c === role0 ? 'on' : ''}" data-r="${r.c}" onclick="_plcAiRolePick(this)">${r.ic} ${escHtml(r.n)}</span>`).join('')}</div>
+      <div class="plc-air-lbl">4 · Subjects (pick one or more, up to 6)</div>
+      <div id="plcAiDom" class="plc-air-dom">${PLC_AI_AREAS.map(a => `<span class="plc-tgl ${roleAreas.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</span>`).join('')}</div>
+      <div class="plc-air-lbl">5 · Level</div>
+      <div id="plcAiLvl" class="plc-air-dom">${[[1, '🌱 Fresher basics'], [2, '⚙️ Intermediate'], [3, '🔥 Advanced']].map(([v, t]) => `<span class="plc-tgl ${v === 2 ? 'on' : ''}" data-l="${v}" onclick="this.parentElement.querySelectorAll('.plc-tgl').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${t}</span>`).join('')}</div>
+    </div>
     <ul class="plc-air-rules">
-      <li>🗣️ The interviewer <b>speaks</b> each question, reacts to your answers and may ask follow-ups, like a real interview. Turn your volume up.</li>
-      <li>🎙️ Press the mic, answer aloud, then press <b>Done</b>. There is no timer; 1–2 minutes per answer is typical.</li>
-      <li>📷 Camera is optional and shown <b>only to you</b>. Your voice is turned into text for grading and is not stored; nothing is recorded.</li>
+      <li>🗣️ The interviewer <b>speaks</b> each question and may ask follow-ups. Turn your volume up and use <b>Chrome or Edge</b>.</li>
+      <li>🎙️ Press the mic, answer aloud, then press <b>Done</b>. No timer.</li>
+      <li>📷 Camera is optional and shown only to you. Nothing is recorded or stored.</li>
     </ul>
     <label class="plc-air-cam"><input type="checkbox" id="plcAiCamOn" checked> Show my camera (self-view only)</label>
     <div class="plc-row" style="justify-content:center;margin-top:14px"><button class="plc-btn" style="--lc:#e11d48" id="plcAiGo" onclick="_plcAiStart()">Start interview →</button></div>
   </div>`);
 }
+function _plcAiRolePick(b) {
+  b.parentElement.querySelectorAll('.plc-tgl').forEach(x => x.classList.toggle('on', x === b));
+  const r = PLC_ROLES.find(x => x.c === b.dataset.r); if (!r) return;
+  document.querySelectorAll('#plcAiDom .plc-tgl').forEach(x => x.classList.toggle('on', r.a.includes(x.dataset.a)));
+}
+function _plcAiPick(b) {
+  window._plcAiSel[b.dataset.g] = b.dataset.v;
+  b.parentElement.querySelectorAll('.plc-air-opt').forEach(x => x.classList.toggle('on', x === b));
+  const t = document.getElementById('plcAiTopics'); if (t) t.style.display = window._plcAiSel.round === 'hr' ? 'none' : '';
+}
 async function _plcAiStart() {
+  const sel = window._plcAiSel || { round:'tech', mode:'practice' };
   const areas = [...document.querySelectorAll('#plcAiDom .plc-tgl.on')].map(x => x.dataset.a);
-  if (!areas.length) return toast('Pick at least one topic', 'error');
-  if (areas.length > 4) return toast('Pick up to 4 topics for one interview', 'error');
+  if (sel.round === 'tech' && !areas.length) return toast('Pick at least one topic', 'error');
+  if (sel.round === 'tech' && areas.length > 6) return toast('Pick up to 6 subjects for one interview', 'error');
+  const roleEl = document.querySelector('#plcAiRole .plc-tgl.on'), lvEl = document.querySelector('#plcAiLvl .plc-tgl.on');
+  const role = roleEl ? roleEl.dataset.r : '', level = lvEl ? +lvEl.dataset.l : 2;
   const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = 'Preparing your interview…'; }
   const cam = document.getElementById('plcAiCamOn') && document.getElementById('plcAiCamOn').checked;
   let stream = null;
@@ -24548,59 +24818,187 @@ async function _plcAiStart() {
     }
   }
   try {
-    const d = await _plcAiCall('start', { areas });
-    _plcAI.st = { sid: d.sessionId, qs: d.questions, i: 0, phase: 'main', say: d.opening || d.questions[0].text,
+    const d = await _plcAiCall('start', { areas, role, level, mode: sel.mode, round: sel.round });
+    window._plcTtsOn = !!d.tts;
+    _plcAI.st = { mode: d.mode || sel.mode, round: d.round || sel.round, sid: d.sessionId, qs: d.questions, i: 0, phase: 'main', say: d.opening || d.questions[0].text,
       ans: d.questions.map(q => ({ id: q.id, text: '', seconds: 0, fuText: '', fuSeconds: 0, typed: false })),
       stream, rec: null, chunks: [], recMs: 0, recT0: 0, sr: null, srBuf: '', busy: false, showQ: false };
   } catch (e) { if (stream) stream.getTracks().forEach(t => t.stop()); toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } return; }
   _plcAiQ();
 }
+// "Trisha": illustrated AI interviewer (SVG). Round face, sleek long hair pulled back, smoky eyes,
+// black-bead necklace, floral top. Blinks; mouth moves while speaking; nods while listening.
+function _plcTrishaSVG() {
+  const fl = (x, y, c, r, rot) => `<g transform="translate(${x} ${y}) rotate(${rot || 0})">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse rx="${r * 0.42}" ry="${r}" fill="${c}" transform="rotate(${a}) translate(0 ${-r * 0.78})"/>`).join('')}<circle r="${r * 0.42}" fill="#fde68a"/><circle r="${r * 0.2}" fill="${c}" opacity=".6"/></g>`;
+  return `<svg viewBox="0 0 400 420" class="plc-tr" aria-label="Trisha, AI interviewer">
+  <defs>
+    <linearGradient id="tSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#e6ad88"/></linearGradient>
+    <linearGradient id="tSkinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfa07c"/><stop offset="1" stop-color="#cf9070"/></linearGradient>
+    <linearGradient id="tHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a12"/><stop offset=".6" stop-color="#170e09"/><stop offset="1" stop-color="#0c0705"/></linearGradient>
+    <linearGradient id="tHairHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4026" stop-opacity="0"/><stop offset=".5" stop-color="#7a4a2e" stop-opacity=".75"/><stop offset="1" stop-color="#6b4026" stop-opacity="0"/></linearGradient>
+    <radialGradient id="tCheek"><stop offset="0" stop-color="#ee8f7f" stop-opacity=".5"/><stop offset="1" stop-color="#ee8f7f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tShadow"><stop offset="0" stop-color="#5a2f1e" stop-opacity=".95"/><stop offset="1" stop-color="#7c4a32" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9566b"/><stop offset="1" stop-color="#a8324c"/></linearGradient>
+    <linearGradient id="tBlz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#be4a72"/><stop offset="1" stop-color="#8c2a4f"/></linearGradient>
+    <linearGradient id="tGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <clipPath id="tTopClip"><path d="M44 420 C 50 350, 104 318, 200 316 C 296 318, 350 350, 356 420 Z"/></clipPath>
+  </defs>
+  <!-- long hair behind, falling past the shoulders -->
+  <path d="M114 176 C 106 108, 152 76, 202 76 C 254 76, 298 110, 290 178 C 290 230, 300 300, 312 392 C 286 404, 262 396, 252 380 L 150 380 C 138 398, 112 404, 90 392 C 102 300, 112 230, 120 150 Z" fill="url(#tHair)"/>
+  <!-- floral top -->
+  <path d="M44 420 C 50 350, 104 318, 200 316 C 296 318, 350 350, 356 420 Z" fill="#fdf8f3"/>
+  <g clip-path="url(#tTopClip)">
+    ${fl(84, 372, '#fb923c', 20, 10)}${fl(140, 404, '#38bdf8', 17, 30)}${fl(206, 400, '#f472b6', 19, 5)}${fl(266, 368, '#3b82f6', 18, 40)}${fl(318, 404, '#fb923c', 19, 20)}${fl(110, 340, '#f472b6', 13, 50)}${fl(296, 336, '#38bdf8', 14, 15)}${fl(250, 418, '#fb923c', 14, 0)}${fl(60, 414, '#3b82f6', 14, 0)}
+    <path d="M118 330 C 150 352, 250 352, 282 330" fill="none" stroke="#f9c6d8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M118 330 C 150 352, 250 352, 282 330" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/>
+  </g>
+  <path d="M44 420 C 50 356, 92 326, 150 318 L 182 420 Z" fill="url(#tBlz)"/><path d="M356 420 C 350 356, 308 326, 250 318 L 218 420 Z" fill="url(#tBlz)"/>
+  <path d="M150 318 L 166 360 L 150 372 L 182 420" fill="none" stroke="#7a1f3d" stroke-width="2.5" opacity=".7"/><path d="M250 318 L 234 360 L 250 372 L 218 420" fill="none" stroke="#7a1f3d" stroke-width="2.5" opacity=".7"/>
+  <path d="M150 318 L 166 360 L 150 372 L 124 330 Z" fill="#b83b62"/><path d="M250 318 L 234 360 L 250 372 L 276 330 Z" fill="#b83b62"/>
+  <circle cx="272" cy="392" r="5" fill="#fbbf24"/><circle cx="272" cy="392" r="2" fill="#fef3c7"/>
+  <path d="M172 346 q -8 14 -2 30 M172 346 q 10 12 2 32" fill="none" stroke="#f9a8d4" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- long front strands over the shoulders -->
+  <path d="M128 200 C 118 260, 110 320, 104 384 C 116 388, 126 384, 132 374 C 136 318, 140 262, 146 214 Z" fill="url(#tHair)"/>
+  <path d="M276 200 C 286 262, 296 322, 304 386 C 292 390, 280 386, 274 376 C 268 318, 262 262, 256 214 Z" fill="url(#tHair)"/>
+  <path d="M112 230 C 108 290, 104 340, 100 380" fill="none" stroke="url(#tHairHi)" stroke-width="4" opacity=".8"/><path d="M290 230 C 296 290, 300 340, 306 382" fill="none" stroke="url(#tHairHi)" stroke-width="4" opacity=".8"/>
+  <path d="M104 384 q 10 10 22 2 q 6 -4 6 -12 M304 386 q -10 10 -22 2 q -6 -4 -6 -12" fill="url(#tHair)"/>
+  <!-- neck -->
+  <path d="M168 278 L 168 322 C 180 338, 220 338, 232 322 L 232 278 Z" fill="url(#tSkinS)"/>
+  <path d="M168 278 L 168 322 C 180 338, 220 338, 232 322 L 232 278 Z" fill="url(#tSkin)" opacity=".55"/>
+  <!-- black-bead necklace + small silver pendant -->
+  <path d="M164 300 C 172 340, 228 340, 236 300" fill="none" stroke="#111" stroke-width="3.2" stroke-dasharray="1.2 3.2" stroke-linecap="round"/>
+  <rect x="194" y="331" width="12" height="10" rx="2.5" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/><circle cx="200" cy="336" r="2" fill="#fff"/>
+  <g class="plc-tr-head"><g transform="translate(0 30)">
+    <!-- ears -->
+    <ellipse cx="122" cy="180" rx="11" ry="17" fill="url(#tSkinS)"/><ellipse cx="278" cy="180" rx="11" ry="17" fill="url(#tSkinS)"/>
+    <g class="plc-tr-ear"><circle cx="122" cy="198" r="3" fill="url(#tGold)"/><path d="M114 204 Q 122 222 130 204 Z" fill="url(#tGold)"/><circle cx="116" cy="216" r="1.6" fill="#fde68a"/><circle cx="122" cy="219" r="1.6" fill="#fde68a"/><circle cx="128" cy="216" r="1.6" fill="#fde68a"/></g>
+    <g class="plc-tr-ear"><circle cx="278" cy="198" r="3" fill="url(#tGold)"/><path d="M270 204 Q 278 222 286 204 Z" fill="url(#tGold)"/><circle cx="272" cy="216" r="1.6" fill="#fde68a"/><circle cx="278" cy="219" r="1.6" fill="#fde68a"/><circle cx="284" cy="216" r="1.6" fill="#fde68a"/></g>
+    <!-- round, full face -->
+    <path d="M124 166 C 124 110, 160 86, 200 86 C 240 86, 276 110, 276 166 C 276 222, 248 262, 200 264 C 152 262, 124 222, 124 166 Z" fill="url(#tSkin)"/>
+    <path d="M132 196 C 140 238, 166 260, 200 262 C 234 260, 260 238, 268 196 C 258 240, 234 256, 200 257 C 166 256, 142 240, 132 196 Z" fill="#cf8f6c" opacity=".35"/>
+    <ellipse cx="200" cy="196" rx="4" ry="12" fill="#fff" opacity=".18"/>
+    <!-- sleek hair pulled back (no fringe), soft hairline -->
+    <path d="M124 176 C 116 104, 156 60, 202 60 C 250 60, 290 104, 278 176 C 274 140, 262 112, 238 98 C 222 92, 212 92, 200 94 C 188 92, 172 94, 160 100 C 140 112, 128 140, 124 176 Z" fill="url(#tHair)"/>
+    <path d="M150 84 C 176 66, 228 66, 254 86" fill="none" stroke="url(#tHairHi)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M200 62 L 200 94" stroke="#3b2418" stroke-width="2" opacity=".6"/>
+    <circle cx="196" cy="102" r="3" fill="#7f1d1d" opacity=".8"/>
+    <!-- brows -->
+    <path d="M150 148 Q 167 138 186 145" fill="none" stroke="#2a170d" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M214 145 Q 233 138 250 148" fill="none" stroke="#2a170d" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- smoky eye shadow -->
+    <ellipse cx="168" cy="165" rx="24" ry="13" fill="url(#tShadow)"/><ellipse cx="232" cy="165" rx="24" ry="13" fill="url(#tShadow)"/>
+    <g class="plc-tr-eyes">
+      <path d="M152 170 Q 168 157 184 170 Q 168 179 152 170 Z" fill="#fff"/><path d="M216 170 Q 232 157 248 170 Q 232 179 216 170 Z" fill="#fff"/>
+      <circle cx="169" cy="169" r="6.8" fill="#5a3520"/><circle cx="231" cy="169" r="6.8" fill="#5a3520"/>
+      <circle cx="169" cy="169" r="3.3" fill="#1a0f09"/><circle cx="231" cy="169" r="3.3" fill="#1a0f09"/>
+      <circle cx="171.5" cy="166.5" r="1.9" fill="#fff"/><circle cx="233.5" cy="166.5" r="1.9" fill="#fff"/>
+      <path d="M150 170 Q 168 153 186 169" fill="none" stroke="#1a0f09" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M214 169 Q 232 153 250 170" fill="none" stroke="#1a0f09" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M151 169 Q 145 167 140 161" fill="none" stroke="#1a0f09" stroke-width="2.8" stroke-linecap="round"/><path d="M249 169 Q 255 167 260 161" fill="none" stroke="#1a0f09" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M154 173 Q 168 181 182 173 M218 173 Q 232 181 246 173" fill="none" stroke="#3b2418" stroke-width="1.4" opacity=".7"/>
+    </g>
+    <!-- nose -->
+    <path d="M200 176 C 197 194, 193 204, 199 208 C 204 210, 209 207, 210 204" fill="none" stroke="#c88664" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- full cheeks -->
+    <ellipse cx="150" cy="206" rx="26" ry="15" fill="url(#tCheek)"/><ellipse cx="250" cy="206" rx="26" ry="15" fill="url(#tCheek)"/>
+    <!-- mouth: soft closed smile / open while speaking -->
+    <g class="plc-tr-mc"><path d="M180 228 Q 190 222 200 226 Q 210 222 220 228 Q 210 232 200 231 Q 190 232 180 228 Z" fill="#c25c62"/><path d="M180 228 Q 200 246 220 228 Q 200 234 180 228 Z" fill="url(#tLip)"/><ellipse cx="204" cy="236" rx="6" ry="1.6" fill="#fff" opacity=".45"/></g>
+    <g class="plc-tr-mo"><path d="M181 226 Q 200 222 219 226 Q 214 246 200 246 Q 186 246 181 226 Z" fill="#7f2a33"/><path d="M185 227 Q 200 225 215 227 L 214 232 Q 200 230 186 232 Z" fill="#fff"/><path d="M181 226 Q 200 220 219 226" fill="none" stroke="url(#tLip)" stroke-width="4" stroke-linecap="round"/></g>
+  </g></g>
+  </svg>`;
+}
+const PLC_PAN_IMG = 'data:image/webp;base64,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';
+// Real talking-head loops (AI video): put trisha_idle.mp4 and trisha_talk.mp4 next to login.html.
+const PLC_PAN_VID = { idle: 'trisha_idle.mp4', talk: 'trisha_talk.mp4' };
+function _plcPanVideoHTML() {
+  return `<video class="plc-vid plc-vid-idle" src="${PLC_PAN_VID.idle}" poster="${PLC_PAN_IMG}" autoplay muted loop playsinline preload="auto" onerror="_plcVidFail()"></video>
+    <video class="plc-vid plc-vid-talk" src="${PLC_PAN_VID.talk}" muted loop playsinline preload="auto" onerror="_plcVidFail()"></video>`;
+}
+function _plcVidFail() { document.querySelectorAll('#plcAiRoom .plc-vid').forEach(v => v.remove()); const ph = document.querySelector('#plcAiRoom .plc-pan-ph'); if (ph) ph.classList.remove('has-vid'); window._plcNoVid = true; }
+function _plcPanelistSVG() {
+  if (PLC_PAN_IMG) {
+    // Live layers over the avatar (coordinates on the 440x440 image): blinking eyelids, mouth opening,
+    // eyebrows lifting while speaking, shoulders breathing.
+    const I = `href="${PLC_PAN_IMG}" x="0" y="0" width="440" height="440"`;
+    return `<div class="plc-3d-bg">${Array.from({ length: 14 }, (_, k) => `<b style="--x:${(k * 37) % 100}%;--d:${4 + (k % 5) * 1.3}s;--s:${3 + (k % 4)}px;--dl:${-k * 0.7}s"></b>`).join('')}</div>
+      <div class="plc-3d"><div class="plc-3d-halo"></div><div class="plc-3d-orb o1"><i></i><i class="t"></i></div><div class="plc-3d-orb o2"><i></i><i class="t"></i></div><div class="plc-3d-orb o3"><i></i></div><div class="plc-3d-floor"></div><div class="plc-pan-ph ${window._plcNoVid ? '' : 'has-vid'}"><i class="r1"></i><i class="r2"></i><i class="r3"></i>
+      <svg class="plc-pan-head plc-av" viewBox="0 0 440 440" aria-label="Trisha">
+        <defs><clipPath id="avC"><circle cx="220" cy="220" r="220"/></clipPath>
+          <clipPath id="avSh"><rect x="0" y="300" width="440" height="140"/></clipPath>
+          <clipPath id="avBr"><rect x="154" y="133" width="58" height="17"/><rect x="230" y="134" width="60" height="18"/></clipPath>
+          <linearGradient id="avLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a286"/><stop offset=".65" stop-color="#c58b6e"/><stop offset="1" stop-color="#a86c54"/></linearGradient><filter id="avSoft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="avSoft2"><feGaussianBlur stdDeviation=".5"/></filter>
+          <linearGradient id="avJawG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="avJawM" maskUnits="userSpaceOnUse"><path d="M184 221 Q 204 223.6 220 225.8 Q 236 224.2 254 222 L 262 262 L 178 262 Z" fill="url(#avJawG)"/></mask>
+          <radialGradient id="avMo"><stop offset="0" stop-color="#3b0d12"/><stop offset=".7" stop-color="#5e1a20"/><stop offset="1" stop-color="#a04a4c"/></radialGradient></defs>
+        <g clip-path="url(#avC)">
+          <image ${I}/>
+          <g class="av-sh" clip-path="url(#avSh)"><image ${I}/></g>
+          <g class="av-br" clip-path="url(#avBr)"><image ${I}/></g>
+          <g class="av-lid"><ellipse cx="186.5" cy="158" rx="21.5" ry="8.5" fill="url(#avLid)" filter="url(#avSoft)"/><path d="M168 161 Q 186.5 166.5 205 160.5" fill="none" stroke="#3a1d12" stroke-width="1.8" stroke-linecap="round" opacity=".75" filter="url(#avSoft2)"/></g>
+          <g class="av-lid av-lid2"><ellipse cx="256.5" cy="159.5" rx="22" ry="8.5" fill="url(#avLid)" filter="url(#avSoft)"/><path d="M238 161.5 Q 256.5 167 275 161" fill="none" stroke="#3a1d12" stroke-width="1.8" stroke-linecap="round" opacity=".75" filter="url(#avSoft2)"/></g>
+          <g class="av-mouth"><path d="M193 222.5 Q 206 224.5 220 226 Q 234 224.8 245 223.5 Q 233 233 220 234 Q 206 233 193 222.5 Z" fill="url(#avMo)" filter="url(#avSoft2)"/><path d="M201 224.2 Q 220 227.2 238 224.9 Q 220 229.4 202 226 Z" fill="#e8ddd5" opacity=".72" filter="url(#avSoft2)"/></g>
+          <g class="av-jaw" mask="url(#avJawM)"><image ${I}/></g>
+        </g>
+      </svg>${window._plcNoVid ? '' : _plcPanVideoHTML()}<div class="plc-3d-shine"></div></div></div>`;
+  }
+  return `<div class="plc-trw"><i class="r1"></i><i class="r2"></i>${_plcTrishaSVG()}</div>`;
+}
 function _plcAiQ() {
   const S = _plcAI.st; if (!S) return;
   const q = S.qs[S.i], fu = S.phase === 'fu';
-  const voice = !!(S.stream && S.stream.getAudioTracks().length && window.MediaRecorder);
+  const voice = !!(S.stream && S.stream.getAudioTracks().length && (S.mode === 'practice' ? _plcHasSR() : window.MediaRecorder));
   const hasVid = !!(S.stream && S.stream.getVideoTracks().length);
+  const pname = ((_plcCfgCache || {}).aiMock || {}).panelistName || 'Trisha';
   S.chunks = []; S.recMs = 0; S.recT0 = 0; S.srBuf = ''; S.rec = null;
-  _plcAiRoom(`<div class="plc-air-box plc-air-q">
-    <div class="plc-air-head"><span class="plc-tc-code">QUESTION ${S.i + 1} OF ${S.qs.length} · ${escHtml(q.area)}${fu ? ' · FOLLOW-UP' : ''}</span>
-      <div class="plc-air-dots">${S.qs.map((_, j) => `<i class="${j < S.i ? 'd' : j === S.i ? 'c' : ''}"></i>`).join('')}</div>
-      <button class="plc-x" onclick="_plcAiQuit()">✕</button></div>
-    <div class="plc-air-grid">
-      <div class="plc-air-cam-v">${hasVid ? '<video id="plcAiVid" autoplay muted playsinline></video>' : '<div class="plc-air-nocam">🎙️<br><span>Audio only</span></div>'}
-        <div class="plc-air-avatar" id="plcAiAvatar"><span>🧑‍💼</span><i></i><i></i><i></i></div></div>
-      <div class="plc-air-side">
-        <div class="plc-air-heard">${fu ? '🤔 Follow-up' : '🎧 Listen to the interviewer'}</div>
-        <div class="plc-air-qbox">${S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : ''}
-          <div class="plc-row" style="gap:14px"><button class="plc-air-again" onclick="_plcSay(_plcAI.st.say)">🔊 Say it again</button>
-          <button class="plc-air-again" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()">${S.showQ ? '🙈 Hide text' : '📝 Show question text'}</button></div></div>
-        ${voice ? `<div class="plc-air-orbwrap"><button class="plc-air-orb" id="plcAiOrb" onclick="_plcAiMic()"><span>🎙️</span></button>
-            <div class="plc-air-status" id="plcAiStatus">Interviewer is speaking…</div></div>`
-          : `<textarea id="plcAiTxt" class="plc-ta" rows="7" placeholder="Type your answer here."></textarea><div class="plc-air-status" id="plcAiStatus"></div>`}
-        <div class="plc-row" style="justify-content:space-between;margin-top:12px">
-          <button class="btn btn-outline btn-sm" onclick="_plcAiNext(true)">Skip</button>
-          <button class="plc-btn" style="--lc:#16a34a" id="plcAiNextBtn" onclick="_plcAiNext()">Done ✓</button>
-        </div>
-      </div>
+  _plcAiRoom(`<div class="plc-call">
+    <div class="plc-call-top">
+      <span class="plc-call-live"><i></i>${S.round === 'hr' ? 'HR round' : 'Technical round'} · ${S.mode === 'graded' ? 'Graded' : 'Practice'}</span>
+      <span class="plc-call-q">Question ${S.i + 1} of ${S.qs.length} · ${escHtml(q.area)}${fu ? ' · Follow-up' : ''}</span>
+      <div class="plc-call-dots">${S.qs.map((_, j) => `<i class="${j < S.i ? 'd' : j === S.i ? 'c' : ''}"></i>`).join('')}</div>
+      <button class="plc-call-x" onclick="_plcAiQuit()" title="Leave interview">✕</button>
+    </div>
+    <div class="plc-call-stage">
+      <div class="plc-pan" id="plcAiAvatar">${_plcPanelistSVG()}
+        <div class="plc-pan-name"><b>${escHtml(pname)}</b><span>AI Interviewer · Saarthi</span><em class="plc-pan-eq"><i></i><i></i><i></i><i></i></em></div></div>
+      <div class="plc-self">${hasVid ? '<video id="plcAiVid" autoplay muted playsinline></video>' : '<div class="plc-self-off">🎙️<span>Camera off</span></div>'}<span class="plc-self-tag">You</span></div>
+    </div>
+    <div class="plc-call-cap">
+      <div class="plc-air-qbox">${S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : ''}</div>
+      <div class="plc-air-status" id="plcAiStatus">${voice ? 'Interviewer is speaking…' : ''}</div>
+      ${voice ? '' : '<textarea id="plcAiTxt" class="plc-call-ta" rows="4" placeholder="Type your answer here."></textarea>'}
+    </div>
+    <div class="plc-call-bar">
+      <div class="plc-call-l"><button class="plc-cb" onclick="_plcSay(_plcAI.st.say)" title="Say it again">🔊<span>Repeat</span></button>
+        <button class="plc-cb" id="plcAiCapBtn" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()" title="Show question text">📝<span>${S.showQ ? 'Hide text' : 'Show text'}</span></button></div>
+      ${voice ? `<button class="plc-air-orb plc-call-mic" id="plcAiOrb" onclick="_plcAiMic()" title="Answer"><span>🎙️</span></button>` : '<span></span>'}
+      <div class="plc-call-r"><button class="plc-cb ghost" onclick="_plcAiNext(true)">Skip</button>
+        <button class="plc-cb done" id="plcAiNextBtn" onclick="_plcAiNext()">Done ✓</button></div>
     </div></div>`);
   if (hasVid) { const v = document.getElementById('plcAiVid'); if (v) v.srcObject = S.stream; }
   _plcSay(S.say);
 }
 function _plcAiRefreshQ() {
   const S = _plcAI.st, box = document.querySelector('#plcAiRoom .plc-air-qbox'); if (!S || !box) return;
-  box.innerHTML = `${S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : ''}<div class="plc-row" style="gap:14px"><button class="plc-air-again" onclick="_plcSay(_plcAI.st.say)">🔊 Say it again</button>
-    <button class="plc-air-again" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()">${S.showQ ? '🙈 Hide text' : '📝 Show question text'}</button></div>`;
+  box.innerHTML = S.showQ ? `<div class="plc-air-qt">${escHtml(S.say)}</div>` : '';
+  const b = document.querySelector('#plcAiCapBtn span'); if (b) b.textContent = S.showQ ? 'Hide text' : 'Show text';
 }
 function _plcAiStatus(t, cls) { const el = document.getElementById('plcAiStatus'); if (el) { el.textContent = t; el.className = 'plc-air-status ' + (cls || ''); } }
 function _plcAiMic() {
   const S = _plcAI.st; if (!S || S.busy) return;
-  try { window.speechSynthesis && speechSynthesis.cancel(); _plcAiSpeaking(false); } catch (e) {}
+  _plcStopVoice();
   if (!S.rec) return _plcAiRecStart();
   if (S.rec.state === 'recording') { S.rec.pause(); S.recMs += Date.now() - S.recT0; S.recT0 = 0; _plcAiSrStop(); _plcAiOrb(false); _plcAiStatus('Paused. Press the mic to continue, or Done when finished.'); }
   else if (S.rec.state === 'paused') { S.rec.resume(); S.recT0 = Date.now(); _plcAiSrStart(); _plcAiOrb(true); _plcAiStatus('Listening… press to pause', 'on'); }
 }
-function _plcAiOrb(on) { const o = document.getElementById('plcAiOrb'); if (o) { o.classList.toggle('on', on); o.querySelector('span').textContent = on ? '⏸' : '🎙️'; } }
+function _plcAiOrb(on) { const av = document.getElementById('plcAiAvatar'); if (av) av.classList.toggle('listen', !!on); const o = document.getElementById('plcAiOrb'); if (o) { o.classList.toggle('on', on); o.querySelector('span').textContent = on ? '⏸' : '🎙️'; } }
 function _plcAiRecStart() {
   const S = _plcAI.st;
+  if (S.mode === 'practice') {   // practice: the browser's free speech recognition does the listening
+    S.rec = { state: 'recording', mimeType: '', pause() { this.state = 'paused'; }, resume() { this.state = 'recording'; }, stop() { this.state = 'inactive'; if (this.onstop) this.onstop(); } };
+    S.recT0 = Date.now(); S.recMs = 0; S.srBuf = '';
+    _plcAiSrStart(); _plcAiOrb(true); _plcAiStatus('Listening… press to pause', 'on');
+    clearTimeout(S.capT); S.capT = setTimeout(() => { if (_plcAI.st === S && S.rec && S.rec.state !== 'inactive') _plcAiNext(); }, 4 * 60 * 1000);
+    return;
+  }
   const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
   const mt = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
   try { S.rec = new MediaRecorder(new MediaStream(S.stream.getAudioTracks()), mt ? { mimeType: mt, audioBitsPerSecond: 32000 } : undefined); }
@@ -24639,7 +25037,7 @@ function _plcAiStopRec() {
 const _plcB64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
 async function _plcAiNext(skip) {
   const S = _plcAI.st; if (!S || S.busy) return;
-  try { window.speechSynthesis && speechSynthesis.cancel(); _plcAiSpeaking(false); } catch (e) {}
+  _plcStopVoice();
   const btn = document.getElementById('plcAiNextBtn');
   let text = '', secs = 0;
   const ta = document.getElementById('plcAiTxt');
@@ -24648,8 +25046,9 @@ async function _plcAiNext(skip) {
     if (!skip && !S.rec) { toast('Press the mic and answer first, or press Skip.', 'info'); return; }
     S.busy = true; if (btn) { btn.disabled = true; btn.textContent = 'Listening back…'; } _plcAiOrb(false); _plcAiStatus('Understanding your answer…');
     const blob = await _plcAiStopRec(); secs = Math.round(S.recMs / 1000);
-    if (!skip && blob && blob.size > 2000) {
-      try { text = (await _plcAiCall('transcribe', { audio: await _plcB64(blob), mime: blob.type, context: S.say })).text || ''; }
+    if (S.mode === 'practice') { await new Promise(r => setTimeout(r, 700)); text = skip ? '' : S.srBuf.trim(); }
+    else if (!skip && blob && blob.size > 2000) {
+      try { text = (await _plcAiCall('transcribe', { sessionId: S.sid, audio: await _plcB64(blob), mime: blob.type, context: S.say })).text || ''; }
       catch (e) { text = S.srBuf.trim(); if (!text) toast(e.message, 'error'); }
     }
   }
@@ -24689,6 +25088,7 @@ function _plcAiClose(refresh) {
   if (S) { _plcAiSrStop(); clearTimeout(S.capT); try { S.rec && S.rec.state !== 'inactive' && S.rec.stop(); } catch (e) {} if (S.stream) S.stream.getTracks().forEach(t => t.stop()); try { S.ac && S.ac.close(); } catch (e) {} }
   _plcAI.st = null;
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  if (window._plcAudio) { try { window._plcAudio.pause(); } catch (e) {} window._plcAudio = null; }
   const m = document.getElementById('plcAiRoom'); if (m) m.style.display = 'none';
   if (refresh && typeof studentNav === 'function') studentNav('placement');
 }
@@ -24726,9 +25126,12 @@ function _plcModeHTML(cfg) {
   return `<div class="plc-row" style="margin-top:10px">
     <label class="plc-lbl">Mock interview counts <select id="plcMode" onchange="document.getElementById('plcShareL').style.display=this.value==='both'?'':'none'">${Object.entries(PLC_MODE_N).map(([k, v]) => `<option value="${k}" ${m === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label class="plc-lbl" id="plcShareL" style="${m === 'both' ? '' : 'display:none'}">AI share of mock % <input id="plcShare" type="number" min="0" max="100" value="${cfg.aiShare == null ? 70 : cfg.aiShare}" style="width:58px"></label>
-    <label class="plc-lbl">AI mocks per student per day <input id="plcPerDay" type="number" min="1" max="10" value="${ai.perDay || 2}" style="width:52px"></label>
-    <label class="plc-lbl">Technical questions per AI mock <input id="plcTechN" type="number" min="2" max="6" value="${ai.techQuestions || 3}" style="width:52px"></label>
+    <label class="plc-lbl">Graded AI mocks per round per week <input id="plcPerDay" type="number" min="1" max="14" value="${ai.gradedPerWeek || 1}" style="width:52px"></label>
+    <label class="plc-lbl">Technical share of AI mock % <input id="plcTechW" type="number" min="0" max="100" value="${ai.techWeight == null ? 70 : ai.techWeight}" style="width:58px"></label>
+    <label class="plc-lbl"><input id="plcPractice" type="checkbox" ${ai.practice === false ? '' : 'checked'}> Unlimited practice mode</label>
+    <label class="plc-lbl">Technical questions per AI mock <input id="plcTechN" type="number" min="2" max="6" value="${ai.techQuestions || 4}" style="width:52px"></label>
     <label class="plc-lbl">Follow-up questions per AI mock <input id="plcFuN" type="number" min="0" max="5" value="${ai.followups == null ? 3 : ai.followups}" style="width:52px"></label>
+    <label class="plc-lbl">Interviewer name <input id="plcPanName" value="${escHtml(ai.panelistName || 'Trisha')}" maxlength="40" style="width:130px"></label>
     <label class="plc-lbl"><input id="plcGate" type="checkbox" ${cfg.aiMockGate ? 'checked' : ''}> AI mock only after mock-ready</label>
   </div>
   <p class="d" style="margin:6px 0 0;font-size:12px">With <b>Both</b>, a student who has only an AI mock (no faculty mock yet) gets the AI score for the whole mock part.</p>`;
@@ -24738,7 +25141,7 @@ function _plcReadMode(next) {
   const share = parseInt(g('plcShare').value, 10), per = parseInt(g('plcPerDay').value, 10), tn = parseInt(g('plcTechN').value, 10);
   if (!(share >= 0 && share <= 100)) { toast('AI share must be 0–100', 'error'); return false; }
   next.mockMode = g('plcMode').value; next.aiShare = share; next.aiMockGate = g('plcGate').checked;
-  next.aiMock = next.aiMock || {}; next.aiMock.perDay = Math.max(1, Math.min(10, per || 2)); next.aiMock.techQuestions = Math.max(2, Math.min(6, tn || 3)); const fn = parseInt(g('plcFuN').value, 10); next.aiMock.followups = Math.max(0, Math.min(5, isNaN(fn) ? 3 : fn));
+  next.aiMock = next.aiMock || {}; next.aiMock.gradedPerWeek = Math.max(1, Math.min(14, per || 1)); next.aiMock.panelistName = (g('plcPanName').value || '').trim().slice(0, 40) || 'Trisha'; const tw = parseInt(g('plcTechW').value, 10); next.aiMock.techWeight = isNaN(tw) ? 70 : Math.max(0, Math.min(100, tw)); next.aiMock.practice = g('plcPractice').checked; next.aiMock.techQuestions = Math.max(2, Math.min(6, tn || 4)); const fn = parseInt(g('plcFuN').value, 10); next.aiMock.followups = Math.max(0, Math.min(5, isNaN(fn) ? 3 : fn));
   return true;
 }
 async function _plcSaveBatchPicks() {
