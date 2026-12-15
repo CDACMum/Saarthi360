@@ -1883,6 +1883,8 @@ html.sp-dark .sa-rs-ring>span{background:var(--saSurf)}
 #studentPage ::selection{background:rgba(91,91,247,.2)}
 #studentPage *{scrollbar-width:thin;scrollbar-color:#c9cdde transparent}
 #studentPage ::-webkit-scrollbar{width:9px;height:9px}
+#studentPage .sd-sidebar{scrollbar-width:none!important}#studentPage .sd-sidebar::-webkit-scrollbar{display:none!important;width:0!important}
+@media (min-width:901px) and (max-height:980px){#studentPage .sd-sidebar .sdsb-btn{padding:6px 2px 5px!important;gap:3px!important}#studentPage .sd-sidebar .sdsb-icon{height:28px!important}#studentPage .sdsb-sep{margin:4px 10px!important}}
 #studentPage ::-webkit-scrollbar-thumb{background:#cfd3e2;border-radius:9px;border:2px solid transparent;background-clip:padding-box}
 
 /* ── top bar: clean white ── */
@@ -2329,6 +2331,201 @@ html{font-variant-ligatures:none}
 .pjA-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(15,18,34,.4)}
 .pjA-top{display:flex;justify-content:space-between;align-items:center}.pjA-h{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--h);background:color-mix(in srgb,var(--h) 12%,transparent);padding:3px 9px;border-radius:999px}
 .pjA-t{font-size:13px;color:var(--pText2,#454b66)}.pjA-av{display:flex}.pjA-av .pj-av{margin-right:-6px}.pjA-s{display:flex;gap:10px;font-size:11.5px;color:var(--pMuted,#7a8099);flex-wrap:wrap}
+.ps-bar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.ps-filter{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 12px;padding:12px 14px;border-radius:16px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);color:var(--pText,#0f1222)}.ps-filter label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--pMuted,#7a8099)}.ps-filter select{min-width:200px;padding:8px 12px;border-radius:12px;border:1px solid var(--pBorder,#e8eaf2);background:var(--pSurf,#fff);color:inherit;font:inherit;font-size:13.5px;font-weight:600}.ps-filter .pj-mut{margin-left:auto}
+.ps-chip,.ps-head,.ps-build .pj-card,.ps-pool>div,.ps-props>div,.ps-kinds label,.ps-card,.ps-form{color:var(--pText,#0f1222)}.ps-inv{background:var(--pBg2,#f6f7fb)}.ps-chip.on,.ps-kinds label.on{background:var(--pAccSoft,#eef0ff)}
+.ps-chip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);min-width:170px;max-width:280px}
+.ps-chip span{grid-row:span 2;font-size:20px}.ps-chip b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps-chip small{font-size:11.5px;color:var(--pMuted,#7a8099)}
+.ps-chip.on{border-color:#4f46e5;box-shadow:0 0 0 2px #4f46e533;background:#eef0ff}.ps-chip:hover{border-color:#4f46e5}.ps-chip:focus-visible{outline:2px solid #4f46e5}
+.ps-new{border-style:dashed;color:#4f46e5}.ps-arch{margin:-6px 0 14px}.ps-arch summary{cursor:pointer;color:var(--pMuted,#7a8099);font-size:13px}
+.ps-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);margin-bottom:12px}
+.ps-head h3{margin:4px 0 2px;font-size:20px}.ps-kind{font-size:12px;font-weight:700;color:#4f46e5;background:#eef0ff;padding:3px 10px;border-radius:999px}
+.ps-acts,.ps-row,.ps-flags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ps-row{margin:10px 0}.ps-flags{margin-top:8px}
+.ps-f{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef0f5;color:#5b6178}.ps-f.g{background:#e3f5ee;color:#0f766e}.ps-f.w{background:#fdf1dc;color:#a35c00}.ps-f.r{background:#fde4e4;color:#c0262d}
+.ps-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.ps-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--pText2,#454b66);background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2)}.ps-tabs button.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.ps-card{cursor:default}.ps-mem{display:flex;flex-direction:column;gap:6px}.ps-mem>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ps-mn{display:flex;gap:8px;align-items:center;min-width:0}.ps-mn>span:last-child{display:flex;flex-direction:column;line-height:1.2;min-width:0}.ps-mn b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps-mn small{font-size:11px;color:var(--pMuted,#7a8099)}
+.ps-mc{display:flex;gap:4px;align-items:center}.ps-mc select,.ps-add select,.ps-pool select{font-size:12px;padding:4px 6px;border-radius:8px;border:1px solid var(--pBorder,#e8eaf2);background:var(--pSurf,#fff);color:inherit;max-width:120px}
+.ps-add select{max-width:100%;width:100%}.ps-lead{font-size:10.5px;font-weight:800;color:#a35c00;background:#fdf1dc;padding:2px 7px;border-radius:999px}
+.ps-build{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.ps-build .pj-card{display:flex;flex-direction:column;gap:8px}.ps-build h4,.ps-edit h4{margin:0}
+.ps-build select,.ps-build input,.ps-build textarea,.ps-edit input,.ps-edit select,.ps-form input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--pBorder,#e8eaf2);background:var(--pSurf,#fff);color:inherit;font:inherit;font-size:13.5px}
+.ps-f2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.ps-f2 label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--pMuted,#7a8099)}
+.ps-ck{display:flex;gap:8px;align-items:center;font-size:13px}.ps-ck input{width:auto}
+.ps-edit{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}.ps-kinds{display:flex;gap:8px;flex-wrap:wrap}.ps-kinds label{display:flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid var(--pBorder,#e8eaf2);cursor:pointer;font-size:13px;font-weight:600}
+.ps-kinds label.on{border-color:#4f46e5;background:#eef0ff;color:#4f46e5}.ps-kinds input{position:absolute;opacity:0;pointer-events:none}
+.ps-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.ps-pool>div{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2)}
+.ps-pool>div>span{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}.ps-pool small{font-size:11px;color:var(--pMuted,#7a8099)}
+.ps-props{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.ps-props>div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2)}.ps-props p{margin:0;font-size:12.5px}.ps-props .ps-f{align-self:flex-start}
+.ps-sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ps-form{display:flex;flex-direction:column;gap:10px}.ps-inv{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#f6f7fb}.ps-inv p{margin:2px 0 0}
+.ps-form details{display:flex;flex-direction:column;gap:8px}.ps-form summary{cursor:pointer;font-weight:600;color:#4f46e5;margin-bottom:8px}.ps-form details>*:not(summary){margin-bottom:8px}
+.ps-pick{max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;padding:6px 2px}
+/* ── Teams v2 (15 Dec 2026): calmer layout, drag & drop board, menus, stepper ── */
+.ps2{--ink:var(--pText,#0f1222);--mut:var(--pMuted,#6b7190);--line:var(--pBorder,#e7e9f2);--card:var(--pSurf,#fff);--acc:#4f46e5;color:var(--ink)}
+.ps2-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.ps2-title{display:flex;gap:14px;align-items:center}.ps2-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 12px 26px -12px #4f46e5}
+.ps2-title h2{margin:0;font-size:26px;letter-spacing:-.02em;color:var(--ink)}.ps2-title p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.ps2-scope{display:flex;gap:10px;flex-wrap:wrap}.ps2-scope label{display:flex;flex-direction:column;gap:3px}.ps2-scope span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ps2 select,.ps2 input[type=search],.ps2 input[type=text],.ps2-pop input{font:inherit;font-size:13.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;transition:border-color .2s,box-shadow .2s}
+.ps2 select:focus,.ps2 input:focus,.ps2-pop input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px #4f46e51f}.ps2-scope select{min-width:210px;font-weight:600}
+.ps2-sets{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;align-items:center}
+.ps2-set{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 14px 9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);flex:0 0 auto;max-width:280px;transition:border-color .2s,box-shadow .2s,transform .2s;color:var(--ink)}
+.ps2-set:hover{transform:translateY(-1px);border-color:#c7c9f5}.ps2-set:focus-visible{outline:2px solid var(--acc)}
+.ps2-set .e{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f1f2fb;font-size:17px;flex:0 0 auto}.ps2-set .t{display:flex;flex-direction:column;min-width:0}
+.ps2-set b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps2-set small{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.ps2-set.on{border-color:var(--acc);box-shadow:0 0 0 3px #4f46e522,0 10px 24px -16px #4f46e5}.ps2-set.on .e{background:var(--acc);color:#fff}
+.ps2-new{border-style:dashed;color:var(--acc)}.ps2-new .e{background:#eef0ff;color:var(--acc)}
+.ps2-arch{flex:0 0 auto}.ps2-arch summary{cursor:pointer;font-size:12.5px;color:var(--mut);padding:8px 10px}.ps2-arch>div{display:flex;gap:8px;margin-top:6px}
+.ps2-hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;box-shadow:0 16px 36px -30px rgba(15,18,34,.6)}
+.ps2-hero h3{margin:6px 0 4px;font-size:21px;letter-spacing:-.01em;color:var(--ink)}.ps2-hero p{margin:0;color:var(--mut);font-size:13px}.ps2-hero p i{font-style:normal;margin:0 8px;opacity:.5}
+.ps2-kind{font-size:11.5px;font-weight:800;color:var(--acc);background:#eef0ff;padding:3px 10px;border-radius:999px}
+.ps2-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.ps2-prog .ux-bar{width:180px}.ps2-prog span{font-size:12.5px;color:var(--mut)}.ps2-prog b{color:var(--ink)}
+.ps2-hero .r{display:flex;gap:8px;align-items:flex-start}
+.ps2-btn{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ink);transition:background .2s}.ps2-btn:hover{background:#f4f5fb}.ps2-btn:focus-visible{outline:2px solid var(--acc)}
+.ps2-tabs{display:flex;gap:4px;padding:5px;border-radius:16px;background:#eef0f6;margin-bottom:14px;overflow-x:auto;width:max-content;max-width:100%}
+.ps2-tabs button{all:unset;cursor:pointer;display:flex;gap:7px;align-items:center;padding:9px 15px;border-radius:12px;font-size:13.5px;font-weight:600;color:#55607a;white-space:nowrap;transition:background .2s,color .2s}
+.ps2-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 12px -6px rgba(15,18,34,.35)}.ps2-tabs button:focus-visible{outline:2px solid var(--acc)}
+.ps2-tabs em{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:#dfe2ee;color:#55607a}.ps2-tabs button.on em{background:#eef0ff;color:var(--acc)}
+.ps2-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ps2-toolbar input[type=search]{flex:1 1 260px;max-width:420px}
+.ps2-tray{border:1.5px dashed #c7c9f5;border-radius:18px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,#f7f7ff,var(--card));transition:border-color .2s,background .2s}
+.ps2-tray .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.ps2-tray .h b{font-size:14px}.ps2-tray .h em{font-style:normal;font-size:11px;font-weight:800;background:var(--acc);color:#fff;padding:1px 8px;border-radius:999px;margin-left:4px}.ps2-tray .h input{margin-left:auto;min-width:200px}
+.ps2-tray ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.ps2-tray li{flex:0 0 220px}
+.ps2-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ps2-team{display:flex;flex-direction:column;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px -28px rgba(15,18,34,.7);transition:border-color .2s,box-shadow .2s,transform .2s;overflow:hidden}
+.ps2-team:hover{box-shadow:0 22px 40px -28px rgba(15,18,34,.7)}.ps2-team.over,.ps2-tray.over{border-color:var(--acc);box-shadow:0 0 0 4px #4f46e526;transform:scale(1.01)}
+.ps2-team header{display:flex;gap:10px;align-items:center;padding:14px 14px 10px}.ps2-team .no{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);flex:0 0 auto}
+.ps2-team .tt{flex:1;min-width:0;display:flex;flex-direction:column}.ps2-team .tt b{font-size:15px}.ps2-team .tt small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps2-team .hd{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mut)}.ps2-team .hd i{width:8px;height:8px;border-radius:50%;background:var(--h);box-shadow:0 0 0 3px color-mix(in srgb,var(--h) 22%,transparent)}
+.ps2-team .ml{list-style:none;margin:0;padding:0 8px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ps2-p{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--card);transition:background .15s,opacity .2s}.ps2-p[draggable=true]{cursor:grab}.ps2-p:hover{background:#f4f5fb}.ps2-p.drag{opacity:.4}
+.ps2 .pj-av,.ps2-pop .pj-av{flex:0 0 auto!important;border-radius:50%!important}.ps2-p .pj-av i{display:none}.ps2-p .n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.ps2-p .n b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps2-p .n small{font-size:11px;color:var(--mut)}
+.ps2-p.dim{opacity:.25}.ps2-p.hit{background:#fff6d6}
+.ps2-lead{font-size:10.5px;font-weight:800;color:#a15c00;background:#fff1d6;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ps2-dot{all:unset;cursor:pointer;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--mut);font-size:18px;line-height:1;flex:0 0 auto;opacity:.6;transition:opacity .15s,background .15s}
+.ps2-p:hover .ps2-dot,.ps2-dot:focus-visible,.ps2-team header .ps2-dot{opacity:1}.ps2-dot:hover{background:#eceef7}.ps2-dot:focus-visible{outline:2px solid var(--acc)}
+.ps2-drop{list-style:none;margin:6px;padding:16px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;font-size:12.5px;color:var(--mut)}
+body.ps2-dragging .ps2-team .ml{min-height:60px}body.ps2-dragging .ps2-team{border-style:dashed}
+.ps2-team footer{display:flex;gap:10px;align-items:center;padding:10px 14px;margin-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}.ps2-team footer .sz{margin-left:auto;font-weight:700}
+.ps2-add{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--acc);padding:5px 10px;border-radius:9px;background:#eef0ff}.ps2-add:hover{background:#e2e5ff}.ps2-add:focus-visible{outline:2px solid var(--acc)}
+.ps2-pop{position:fixed;z-index:9999;min-width:220px;max-width:320px;max-height:70vh;overflow:auto;padding:6px;border-radius:14px;background:var(--pSurf,#fff);color:var(--pText,#0f1222);border:1px solid var(--pBorder,#e7e9f2);box-shadow:0 24px 60px -18px rgba(15,18,34,.45);animation:uxPop .2s cubic-bezier(.22,1,.36,1)}
+.ps2-pop button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 11px;border-radius:10px;font-size:13px}.ps2-pop button:hover,.ps2-pop button:focus{background:#f1f2fb;outline:none}.ps2-pop button.dg{color:#dc2626}
+.ps2-pop hr{border:0;border-top:1px solid var(--pBorder,#e7e9f2);margin:5px 0}.ps2-pop small{display:block;padding:6px 11px 2px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pMuted,#7a8099)}
+.ps2-pop.pick{width:320px;max-width:calc(100vw - 16px);padding:12px;display:flex;flex-direction:column;gap:8px}.ps2-pop.pick ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.ps2-pop.pick li label,.ps2-pool li label{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer}.ps2-pop.pick li label:hover,.ps2-pool li label:hover{background:#f4f5fb}
+.ps2-pop.pick .n,.ps2-pool .n{display:flex;flex-direction:column;line-height:1.25;min-width:0}.ps2-pop.pick .n b,.ps2-pool .n b{font-size:13px;font-weight:600}.ps2-pop.pick .n small,.ps2-pool .n small{font-size:11px;color:var(--pMuted,#7a8099)}
+.ps2-pop.pick .btn{align-self:flex-end}.ps2-pop .pj-av i,.ps2-pool .pj-av i{display:none}
+.ps2-pool{list-style:none;margin:0;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.ps2-pool li label:has(input:checked){background:#eef0ff}
+.ps2-empty{text-align:center;padding:42px 20px;border-radius:20px;border:1.5px dashed var(--line);background:var(--card)}.ps2-empty span{font-size:34px}.ps2-empty h3{margin:8px 0 4px;color:var(--ink)}.ps2-empty p{margin:0 auto 14px;max-width:460px;color:var(--mut);font-size:13.5px}
+.ps2 .ps-build .pj-card,.ps2 .ps-props>div{border-radius:20px}
+@media(max-width:640px){.ps2-scope select{min-width:0;width:100%}.ps2-scope{width:100%}.ps2-scope label{flex:1}.ps2-tray .h input{margin-left:0;width:100%}}
+html.sp-dark .ps2-tabs,html[data-theme=dark] .ps2-tabs{background:#1b2038}html.sp-dark .ps2-p:hover,html.sp-dark .ps2-pop button:hover{background:#232a48}
+/* student topics stepper */
+.pp2-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:14px}
+.pp2-steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e7e9f2);color:var(--pText,#0f1222);transition:border-color .2s,box-shadow .2s}
+.pp2-steps button:focus-visible{outline:2px solid #4f46e5}.pp2-steps .k{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#f1f2fb;color:#55607a;flex:0 0 auto}
+.pp2-steps .t{display:flex;flex-direction:column;min-width:0}.pp2-steps small{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--pMuted,#7a8099);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp2-steps b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp2-steps button.ok .k{background:color-mix(in srgb,var(--c,#10b981) 16%,transparent);color:var(--c,#10b981)}.pp2-steps button.on{border-color:var(--c,#4f46e5);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#4f46e5) 18%,transparent)}.pp2-steps button.on .k{background:var(--c,#4f46e5);color:#fff}
+.pp2-steps .rv{--c:#7c3aed}
+.pp2-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.pp2-head h4{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:17px;color:var(--c)}.pp2-head h4 i{width:10px;height:10px;border-radius:50%;background:var(--c)}.pp2-head p{margin:0}.pp2-head .nav{display:flex;gap:8px}
+.pp2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pp2-tile{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--pSurf,#fff);border:1.5px solid var(--pBorder,#e7e9f2);color:var(--pText,#0f1222);transition:border-color .2s,box-shadow .2s,transform .2s}
+.pp2-tile:hover{transform:translateY(-2px);box-shadow:0 18px 34px -26px rgba(15,18,34,.7)}.pp2-tile.full{opacity:.55}
+.pp2-tile.f1{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}.pp2-tile.f2{border-color:var(--c);border-style:dashed}
+.pp2-tile .top{display:flex;align-items:center;gap:8px}.pp2-tile .no{font-size:11.5px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:2px 8px;border-radius:999px}
+.pp2-tile .tag{font-size:10.5px;font-weight:800;color:#fff;background:var(--c);padding:2px 8px;border-radius:999px}.pp2-tile .tag.b{background:transparent;color:var(--c);border:1px solid var(--c)}
+.pp2-tile .cap{margin-left:auto;display:flex;gap:3px}.pp2-tile .cap i{width:16px;height:5px;border-radius:3px;background:var(--pBorder,#e7e9f2)}.pp2-tile .cap i.on{background:var(--c)}
+.pp2-tile h5{margin:2px 0 0;font-size:14.5px;line-height:1.3}.pp2-tile p{margin:0;font-size:12.5px;color:var(--pMuted,#6b7190)}
+.pp2-tile .bot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--pMuted,#6b7190);margin-top:auto;padding-top:4px}.pp2-tile .bot a{color:var(--c);font-weight:600;text-decoration:none}.pp2-tile .left{font-weight:700}
+.pp2-tile .act{display:flex;gap:6px;margin-top:6px}.pp2-tile .act button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 6px;border-radius:11px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--c);transition:background .2s}
+.pp2-tile .act button:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}.pp2-tile .act button.on{background:var(--c);color:#fff}.pp2-tile .act button.b{flex:0 0 auto;padding:8px 12px;background:transparent;border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}.pp2-tile .act button.b.on{background:var(--c);color:#fff}
+.pp2-tile .act button:focus-visible{outline:2px solid var(--c)}
+.pp2-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pp2-review section{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e7e9f2);border-top:4px solid var(--c);color:var(--pText,#0f1222)}
+.pp2-review small{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}.pp2-review b{font-size:14.5px}.pp2-review span{font-size:12.5px;color:var(--pMuted,#6b7190)}.pp2-review .nt-link{align-self:flex-start}
+.pp2-live{margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#eef0ff,#f6f0ff);border:1px solid #dcd8ff;color:var(--pText,#0f1222)}.pp2-live>div{margin:8px 0 4px}
+/* student Team page: modern inputs + project banner */
+.pj-gh input,.pj-add input,.pj-add select,.pj-log textarea,.pj-log2 input,.pj-edit input,.pj-edit textarea,.pj-roles select,#pjFb{font:inherit;font-size:13.5px;color:var(--pText,#0f1222);background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e3e6f0);border-radius:12px;padding:10px 12px;transition:border-color .2s,box-shadow .2s;box-sizing:border-box}
+.pj-gh input:focus,.pj-add input:focus,.pj-add select:focus,.pj-log textarea:focus,.pj-log2 input:focus,.pj-edit input:focus,.pj-edit textarea:focus,.pj-roles select:focus,#pjFb:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 4px #4f46e51f}
+.pj-log textarea{min-height:64px;resize:vertical}.pj-gh{align-items:center}.pj-add{align-items:center}
+.pp2-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:18px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#1e1b4b,#4338ca 60%,#7c3aed);box-shadow:0 18px 36px -26px #4338ca}
+.pp2-banner b{font-size:15px}.pp2-banner span{opacity:.85;font-size:13px}.pp2-banner button{all:unset;cursor:pointer;padding:9px 16px;border-radius:12px;background:#fff;color:#312e81;font-weight:700;font-size:13px}.pp2-banner button:focus-visible{outline:2px solid #facc15}
+/* ── Saarthi motion standard: team sets + project workflow (15 Dec 2026) ── */
+@keyframes uxUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes uxFade{from{opacity:0}to{opacity:1}}
+@keyframes uxPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes uxShim{to{background-position:-200% 0}}
+@keyframes uxGlow{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}50%{box-shadow:0 0 0 9px rgba(79,70,229,0)}}
+@keyframes uxFlip{from{transform:perspective(900px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes uxBar{from{width:0}}
+@keyframes uxRise{from{transform:scaleY(0)}}
+@keyframes uxSpin{to{transform:rotate(360deg)}}
+@keyframes uxFloat{50%{transform:translate(18px,-12px) scale(1.05)}}
+.ux-in{animation:uxUp .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.ux-fade{animation:uxFade .35s ease both}
+.ux-pop{animation:uxPop .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.ux-flip{animation:uxFlip .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*180ms)}
+.ux-lift{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s}
+.ux-lift:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(15,18,34,.5)}
+.ux-sk{border-radius:16px;min-height:90px;background:linear-gradient(90deg,var(--pBorder,#eceef5) 0%,var(--pSurf,#f7f8fc) 45%,var(--pBorder,#eceef5) 90%);background-size:200% 100%;animation:uxShim 1.2s linear infinite}
+.ux-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ux-bar{height:8px;border-radius:99px;background:var(--pBorder,#eceef5);overflow:hidden}.ux-bar>i{display:block;height:100%;border-radius:99px;background:var(--bc,linear-gradient(90deg,#4f46e5,#7c3aed));animation:uxBar 1.1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.ux-glow{animation:uxGlow 2.2s ease-in-out infinite}
+.ux-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:uxSpin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+.ux-ring{position:relative;display:inline-grid;place-items:center}.ux-ring svg{transform:rotate(-90deg)}.ux-ring circle{fill:none;stroke-linecap:round}
+.ux-ring .rv{transition:stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)}.ux-ring b{position:absolute;font-family:inherit;font-weight:800;color:var(--pText,#0f1222)}
+.ux-seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--pBorder,#eceef5);gap:2px}.ux-seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--pText2,#454b66);transition:background .25s,color .25s}
+.ux-seg button.on{background:var(--pSurf,#fff);color:#4f46e5;box-shadow:0 2px 8px -4px rgba(15,18,34,.3)}.ux-seg button:focus-visible{outline:2px solid #4f46e5}
+@media(prefers-reduced-motion:reduce){.ux-in,.ux-fade,.ux-pop,.ux-flip,.ux-glow,.ux-sk,.ux-bar>i,.pw-hero i,.pp-hero i{animation:none!important}.ux-lift:hover{transform:none}.ux-ring .rv{transition:none}}
+/* project workflow (admin) + project space (student) */
+.pw-hero,.pp-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 24px;color:#fff;background:linear-gradient(120deg,#1e1b4b,#4338ca 55%,#7c3aed);margin-bottom:14px}
+.pw-hero i,.pp-hero i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:uxFloat 9s ease-in-out infinite}
+.pw-hero i.a,.pp-hero i.a{width:220px;height:220px;right:-40px;top:-80px;background:radial-gradient(circle,#a78bfa,transparent 70%)}.pw-hero i.b,.pp-hero i.b{width:160px;height:160px;left:40%;bottom:-90px;background:radial-gradient(circle,#22d3ee,transparent 70%);animation-delay:-3s}
+.pw-hero h3,.pp-hero h3{margin:2px 0 4px;font-size:24px;color:#fff}.pw-hero small,.pp-hero small{letter-spacing:.08em;font-weight:700;opacity:.8;font-size:11px}.pw-hero p,.pp-hero p{margin:0;opacity:.88;font-size:13.5px}
+.pw-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pw-stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;min-width:92px;backdrop-filter:blur(4px)}
+.pw-stats b{display:block;font-size:22px;line-height:1.1}.pw-stats span{font-size:11.5px;opacity:.85}
+.pw-tl{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;margin-top:16px}
+.pw-tl::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;border-radius:3px;background:rgba(255,255,255,.22)}
+.pw-tl .fill{position:absolute;left:8px;top:9px;height:3px;border-radius:3px;background:#facc15;width:var(--p,0%);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.pw-tl div{position:relative;font-size:11.5px;line-height:1.25;opacity:.9}.pw-tl div::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#312e81;border:3px solid rgba(255,255,255,.5);margin-bottom:6px;position:relative;z-index:1}
+.pw-tl div.done::before{background:#facc15;border-color:#facc15}.pw-tl div.next::before{background:#fff;border-color:#facc15;animation:uxGlow 2.2s infinite}.pw-tl b{display:block;font-size:12.5px}
+.pw-cd{display:inline-flex;gap:6px;align-items:center;margin-top:10px;padding:6px 12px;border-radius:999px;background:rgba(250,204,21,.18);border:1px solid rgba(250,204,21,.45);font-size:12.5px;font-weight:700;color:#fef08a}
+.pw-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pw-mx{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px}.pw-mx th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--pMuted,#7a8099);text-align:left;padding:0 8px}.pw-mx td{background:var(--pSurf,#fff);padding:9px 8px;border-top:1px solid var(--pBorder,#e8eaf2);border-bottom:1px solid var(--pBorder,#e8eaf2)}
+.pw-mx td:first-child{border-left:1px solid var(--pBorder,#e8eaf2);border-radius:12px 0 0 12px}.pw-mx td:last-child{border-right:1px solid var(--pBorder,#e8eaf2);border-radius:0 12px 12px 0}
+.pw-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#d6d9e4}.pw-dot.ok{background:#10b981}.pw-dot.late{background:#f59e0b}.pw-dot.miss{background:#ef4444}
+.pw-tp{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c,#4f46e5) 12%,transparent);color:var(--c,#4f46e5);margin:2px 4px 2px 0}
+.pw-ed input,.pw-ed select,.pw-ed textarea,.pp-f input,.pp-f textarea,.pp-f select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--pBorder,#e8eaf2);background:var(--pSurf,#fff);color:inherit;font:inherit;font-size:13.5px;transition:border-color .2s,box-shadow .2s}
+.pw-ed input:focus,.pw-ed select:focus,.pw-ed textarea:focus,.pp-f input:focus,.pp-f textarea:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px #4f46e522}
+.pw-ed table{width:100%;border-collapse:collapse;font-size:13px}.pw-ed td,.pw-ed th{padding:5px;border-bottom:1px solid var(--pBorder,#e8eaf2);text-align:left;vertical-align:top}.pw-ed th{font-size:11px;color:var(--pMuted,#7a8099)}
+.pw-tog{display:flex;gap:10px;align-items:center;font-size:13.5px;cursor:pointer}.pw-tog input{appearance:none;width:40px;height:22px;border-radius:99px;background:#d6d9e4;position:relative;cursor:pointer;transition:background .25s;flex:0 0 auto}
+.pw-tog input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 1px 3px rgba(0,0,0,.3)}.pw-tog input:checked{background:#4f46e5}.pw-tog input:checked::after{transform:translateX(18px)}
+.pw-ai{border-radius:18px;padding:16px;background:linear-gradient(160deg,var(--pSurf,#fff),color-mix(in srgb,#7c3aed 7%,var(--pSurf,#fff)));border:1px solid color-mix(in srgb,#7c3aed 30%,var(--pBorder,#e8eaf2))}
+.pw-crit{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:4px 10px;align-items:center;margin:8px 0}.pw-crit small{grid-column:1/-1;color:var(--pMuted,#7a8099);font-size:12px}
+.pw-ul{margin:4px 0 0;padding-left:18px;font-size:13px}.pw-flag{color:#c0262d}
+.pw-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:640px;margin:10px auto 20px}
+.pw-pod div{text-align:center}.pw-pod .col{border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,#6366f1,#4338ca);color:#fff;transform-origin:bottom;animation:uxRise 1s cubic-bezier(.22,1,.36,1) both;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 6px}
+.pw-pod .p1 .col{background:linear-gradient(180deg,#facc15,#d97706);height:170px;animation-delay:.25s}.pw-pod .p2 .col{height:130px;animation-delay:.1s}.pw-pod .p3 .col{height:100px;animation-delay:.4s;background:linear-gradient(180deg,#fb923c,#c2410c)}
+.pw-pod .col b{font-size:26px}.pw-pod .nm{font-weight:700;font-size:13px;margin-bottom:6px}
+.pp-tabs{margin:12px 0 4px}
+.pp-bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.pp-bk h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--c)}.pp-bk h4 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pp-tc{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;border-radius:14px;background:var(--pSurf,#fff);border:1.5px solid var(--pBorder,#e8eaf2);border-left:5px solid var(--c);margin-bottom:8px;position:relative;color:var(--pText,#0f1222)}
+.pp-tc b{display:block;font-size:13.5px}.pp-tc small{display:block;color:var(--pMuted,#7a8099);font-size:12px}.pp-tc.full{opacity:.55}.pp-tc:focus-visible{outline:2px solid var(--c)}
+.pp-tc.f1{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}.pp-tc.f2{border-style:dashed;border-color:var(--c)}
+.pp-tc em{position:absolute;right:10px;top:10px;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--c);color:#fff}.pp-tc.f2 em{background:transparent;color:var(--c);border:1px solid var(--c)}
+.pp-cap{display:flex;gap:3px;margin-top:8px;align-items:center}.pp-cap i{width:20px;height:6px;border-radius:3px;background:var(--pBorder,#e8eaf2)}.pp-cap i.on{background:var(--c)}.pp-cap span{font-size:11px;color:var(--pMuted,#7a8099);margin-left:6px}
+.pp-dock{position:sticky;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);box-shadow:0 18px 40px -24px rgba(15,18,34,.55)}
+.pp-reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.pp-reveal>div{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 60%,#000))}
+.pp-reveal small{opacity:.85;font-weight:700;letter-spacing:.06em;font-size:11px}.pp-reveal h4{margin:6px 0;font-size:17px;color:#fff}.pp-reveal a{color:#fff;font-weight:600}
+.pp-ms{display:flex;flex-direction:column;gap:10px}.pp-m{border-radius:18px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);overflow:hidden}
+.pp-m>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;color:var(--pText,#0f1222)}
+.pp-m>button:focus-visible{outline:2px solid #4f46e5}.pp-mk{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:#eef0ff;color:#4f46e5}.pp-m.ok .pp-mk{background:#e3f5ee;color:#0f766e}.pp-m.late .pp-mk{background:#fdf1dc;color:#a35c00}
+.pp-m .body{padding:0 16px 16px;display:none}.pp-m.open .body{display:block;animation:uxUp .4s cubic-bezier(.22,1,.36,1)}
+.pp-f{display:grid;gap:10px}.pp-f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.pp-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--pMuted,#7a8099)}
+.pp-stars{display:inline-flex;gap:2px}.pp-stars button{all:unset;cursor:pointer;font-size:22px;color:#d6d9e4;transition:transform .15s,color .15s}.pp-stars button.on{color:#f59e0b}.pp-stars button:hover{transform:scale(1.2)}.pp-stars button:focus-visible{outline:2px solid #f59e0b;border-radius:4px}
+.pw-mx td,.pw-ed td,.pw-crit,.pp-m .body,.pw-ai,.pp-dock,.pp-dock input,#ppBox .pj-card,#pwBox .pj-card{color:var(--pText,#0f1222)}
+#pwBox .ps-row>select,#pwPane select:not([data-ms]){padding:8px 12px;border-radius:12px;border:1px solid var(--pBorder,#e8eaf2);background:var(--pSurf,#fff);color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.pp-res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}@media(max-width:640px){.pp-res{grid-template-columns:1fr;justify-items:center}}
 .hk-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 28px;border-radius:24px;color:#fff;margin-bottom:18px;
   background:linear-gradient(110deg,#0b1220,#0f766e,#4f46e5,#7c3aed,#0b1220);background-size:200% 100%;animation:rmFlow 10s linear infinite;box-shadow:0 18px 40px -18px #4f46e5}
 @keyframes rmFlow{to{background-position:200% 0}}
@@ -3994,7 +4191,7 @@ html.sp-dark .plc-warn{color:#fbbf24}
       <div class="sidebar-section">
         <div class="sidebar-label">Projects</div>
         <div class="sidebar-item" onclick="adminNav('projects')">
-          <span class="si-icon">👥</span> Project Teams
+          <span class="si-icon">👥</span> Team Sets
         </div>
         <div class="sidebar-item" onclick="adminNav('hackathon')">
           <span class="si-icon">⚡</span> Hackathon
@@ -4093,6 +4290,10 @@ html.sp-dark .plc-warn{color:#fbbf24}
       <button class="sdsb-btn student-nav-btn" data-section="project" onclick="studentNav('project')" title="Your project team: members, tasks, weekly updates">
         <span class="sdsb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></span>
         <span class="sdsb-lbl">Team</span>
+      </button>
+      <button class="sdsb-btn student-nav-btn" data-section="pml" onclick="studentNav('pml')" title="Your project: topics, milestones, AI feedback and results">
+        <span class="sdsb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="sdsb-lbl">Project</span>
       </button>
       <button class="sdsb-btn student-nav-btn" data-section="hackathon" onclick="studentNav('hackathon')" title="Live hackathon">
         <span class="sdsb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span>
@@ -6134,7 +6335,7 @@ function showPage(id) {
 // ════════════════════════════════════════════════════════════════
 async function adminNav(section) {
   if (currentUser?.role === 'coordinator' && !coordSections().includes(section)) section = 'dashboard';
-  if ((section === 'projects' || section === 'hackathon') && !_bdaNavApply()) section = 'dashboard'; else _bdaNavApply();
+  if (section === 'hackathon' && !_bdaNavApply()) section = 'dashboard'; else _bdaNavApply();
   adminSection = section;
   document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
   event?.target?.closest('.sidebar-item')?.classList.add('active');
@@ -20214,12 +20415,38 @@ function _pjTeamHTML(d, opts){
     </section></div>`;
 }
 async function renderStudentProject(){
-  const el = document.getElementById('studentContent');
-  let d; try { d = await CG('proj_my', { token: currentUser.token || '' }); } catch (e) { el.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h3>Could not load your team</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
-  if (!d.team) { el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5"><div class="pg2-empty"><div class="pg2-ei">${_PG_IC.tasks}</div><h3>You are not in a project team yet</h3><p>Your coordinator adds the project teams. Check back soon.</p></div></div>`; return; }
-  window._pjData = d; el.innerHTML = _pjTeamHTML(d, {});
+  const el = document.getElementById('studentContent'); const tok = currentUser.token || '';
+  let d, P;
+  try {
+    P = await CG('pset_student', { token: tok }).catch(() => null);
+    try { d = await CG('proj_my', { token: tok, team_id: window._pjTeamSel || undefined }); }
+    catch (e) { if (!window._pjTeamSel) throw e; window._pjTeamSel = null; d = await CG('proj_my', { token: tok }); }
+  } catch (e) { el.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h3>Could not load your team</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
+  const form = P && P.open && P.open.length ? _psFormHTML(P) : '';
+  if (!d.team) { el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5">${form || `<div class="pg2-empty"><div class="pg2-ei">${_PG_IC.tasks}</div><h3>You are not in a team yet</h3><p>Your coordinator adds the teams. Check back soon.</p></div>`}</div>`; return; }
+  window._pjData = d; window._pjTeamSel = d.team.id;
+  const ts = d.teams || [];
+  const sw = ts.length > 1 ? `<div class="ps-sw"><span class="pj-mut">Your teams</span>${ts.map((t, i) => `<button class="ps-chip ux-in ux-lift ${t.team_id === d.team.id ? 'on' : ''}" style="--i:${i}" onclick="window._pjTeamSel=${t.team_id};renderStudentProject()"><span>${_psK(t.kind)[0]}</span><b>${_pjEsc(t.set_name)}</b><small>Team ${t.team_no}${t.lead ? ' · you lead' : ''}</small></button>`).join('')}</div>` : '';
+  el.innerHTML = sw + '<div class="pp2-banner ux-in"><div><b>🧪 Your project space</b><br><span>Topics, milestones, AI feedback and results live on the Project page.</span></div><button onclick="studentNav(\'pml\')">Open Project →</button></div>' + _pjTeamHTML(d, {}) + (form ? `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5;margin-top:18px">${form}</div>` : '');
 }
-async function _pjCall(action, body, okMsg){ try { await CG(action, Object.assign({ token: currentUser.token || '' }, body)); if (okMsg) toast(okMsg, 'success'); renderStudentProject(); } catch (e) { toast(e.message, 'error'); } }
+function _psFormHTML(P){
+  return P.open.map(o => { const s = o.set;
+    return `<section class="pj-card ps-form ux-in"><div class="pj-h"><b>🙋 Form a team · ${_pjEsc(s.name)}</b><span class="pj-mut">${s.min_size}–${s.team_size} members</span></div>
+      ${o.invites.map(iv => `<div class="ps-inv"><div><b>${_pjEsc(iv.name || 'A team')}</b><p class="pj-mut">${iv.names.map(_pjEsc).join(', ')}</p></div>
+        ${o.joined === iv.proposer ? `<span class="ps-f g">You accepted</span><button class="btn btn-outline btn-sm" onclick="_psStu('pset_withdraw',{set_id:${s.id}},'Withdrawn')">Withdraw</button>`
+          : `<button class="btn btn-accent btn-sm" onclick="_psStu('pset_accept',{set_id:${s.id},proposer:'${_pjEsc(iv.proposer)}'},'You joined this proposal')">Accept invitation</button>`}</div>`).join('')}
+      ${o.mine ? `<div class="ps-inv"><div><b>Your proposal: ${_pjEsc(o.mine.name || 'Unnamed team')}</b><p class="pj-mut">${o.mine.status ? (o.mine.status.ready ? 'Everyone accepted. Your coordinator will approve it.' : _pjEsc(o.mine.status.why)) : ''}</p></div>
+        <button class="btn btn-outline btn-sm" onclick="_psStu('pset_withdraw',{set_id:${s.id}},'Proposal withdrawn')">Withdraw</button></div>` : ''}
+      ${o.joined && !o.mine ? '' : `<details ${o.mine ? '' : 'open'}><summary>${o.mine ? 'Change your proposal' : 'Propose a team (you become the lead)'}</summary>
+        <input id="psTn${s.id}" maxlength="60" placeholder="Team name (optional)" value="${_pjEsc((o.mine && o.mine.name) || '')}">
+        <input placeholder="Search classmates" oninput="const q=this.value.toLowerCase();this.nextElementSibling.querySelectorAll('label').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))">
+        <div class="ps-pick">${o.free.map(p => `<label class="ps-ck"><input type="checkbox" value="${_pjEsc(p.id)}" ${o.mine && o.mine.members.includes(p.id) ? 'checked' : ''}> ${_pjEsc(p.name)} <small class="pj-mut">${_pjEsc(p.id)}</small></label>`).join('') || '<div class="pj-empty">Everyone else is already in a team</div>'}</div>
+        <button class="btn btn-accent btn-sm" onclick="_psPropose(${s.id}, this)">Send invitations</button></details>`}</section>`; }).join('');
+}
+async function _psStu(action, body, ok){ try { await CG(action, Object.assign({ token: currentUser.token || '' }, body)); toast(ok, 'success'); renderStudentProject(); } catch (e) { toast(e.message, 'error'); } }
+function _psPropose(setId, btn){ const box = btn.closest('details'); const members = [...box.querySelectorAll('.ps-pick input:checked')].map(i => i.value);
+  _psStu('pset_propose', { set_id: setId, name: document.getElementById('psTn' + setId).value, members }, 'Invitations sent. Each classmate must accept on their Team page.'); }
+async function _pjCall(action, body, okMsg){ try { await CG(action, Object.assign({ token: currentUser.token || '', team_id: window._pjTeamSel || undefined }, body)); if (okMsg) toast(okMsg, 'success'); renderStudentProject(); } catch (e) { toast(e.message, 'error'); } }
 function _pjEditToggle(){ const e = document.getElementById('pjEdit'); if (e) e.style.display = e.style.display === 'none' ? 'grid' : 'none'; }
 function _pjSaveTeam(){ const roles = {}; document.querySelectorAll('.pj-roles select').forEach(s => roles[s.dataset.sid] = s.value);
   _pjCall('proj_team_update', { title: document.getElementById('pjT').value, summary: document.getElementById('pjS').value, repo_url: document.getElementById('pjR').value, roles }, 'Project saved'); }
@@ -20231,23 +20458,555 @@ function _pjTaskDel(id){ if (confirm('Delete this task?')) _pjCall('proj_task_de
 function _pjLogAdd(){ _pjCall('proj_log_add', { did: document.getElementById('pjDid').value, next: document.getElementById('pjNext').value, blockers: document.getElementById('pjBlk').value,
   hours: document.getElementById('pjHrs').value, link: document.getElementById('pjLnk').value }, 'Update posted'); }
 
-// staff: all teams with health
+// ── Team sets (15 Dec 2026): Project teams, Elite team, Module teams, Module project teams or a custom set.
+//    The same students can be in one team per set. Admin manages all sets; coordinators their programme's.
+const _PS_KIND = { project: ['🧩', 'Project team'], elite: ['🏅', 'Elite team'], module: ['📘', 'Module team'], module_project: ['🧪', 'Module project team'], custom: ['✳️', 'Custom'] };
+let _ps = { cur: null, tab: 'teams', edit: false };
+const _psK = k => _PS_KIND[k] || _PS_KIND.custom;
+// "PGCP-BDA" style course labels (code first, like the rest of Saarthi); batches carry their course when no course is chosen
+function _psCLabelRaw(c){ const code = String(c.code || '').trim(), name = String(c.name || '').trim(); return (code.length > name.length ? code : name) || code || name; }
+const _psCN = id => _psCLabel(((_ps.L || {}).courses || []).find(c => String(c.id) === String(id)));
+const _psBLabel = (b, withCourse) => b ? (withCourse ? `${b.name} · ${_psCN(b.course_id)}` : b.name) : '';
+// "PGCP-BDA" style course labels; courses that share a name and have no code are told apart by their batches
+function _psCLabel(c){ if (!c) return ''; const code = String(c.code || '').trim(), name = String(c.name || '').trim();
+  let l = code && name && !code.toUpperCase().includes(name.toUpperCase()) && !name.toUpperCase().includes(code.toUpperCase()) ? `${code} · ${name}` : (code.length > name.length ? code : name) || code || name;
+  const L = _ps.L || {}; if ((L.courses || []).filter(x => x !== c && _psCLabelRaw(x) === _psCLabelRaw(c)).length) { const bs = (L.batches || []).filter(b => String(b.course_id) === String(c.id)).map(b => b.name); l += bs.length ? ` · ${bs.slice(0, 2).join(', ')}${bs.length > 2 ? '…' : ''}` : ` · #${c.id}`; } return l; }
 async function renderAdminProjects(){
   const el = document.getElementById('adminContent');
-  let d; try { d = await CGstaff('proj_admin_list', {}); } catch (e) { el.innerHTML = `<div class="empty-state"><h3>Could not load teams</h3><p>${_pjEsc(e.message)}</p><p class="pj-mut">Has the step 4 SQL been run and the coding-grader function updated?</p></div>`; return; }
-  const health = t => { const a = t.last_log ? (Date.now() - new Date(t.last_log).getTime()) / 864e5 : 99; return a <= 3 ? ['Active', '#0f766e'] : a <= 7 ? ['Quiet', '#d97706'] : ['Silent', '#e5484d']; };
-  const cohorts = [...new Set(d.teams.map(t => t.cohort))];
-  el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5">${_pgHead({ icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg>',
-      kick: 'PROJECT TEAMS', title: 'Projects', em: '', sub: 'Who is working with whom, how active each team is, and where to step in',
-      stats: [{ n: d.teams.length, l: 'Teams' }, { n: d.teams.filter(t => health(t)[0] === 'Active').length, l: 'Active' }, { n: d.teams.filter(t => health(t)[0] === 'Silent').length, l: 'Silent', hl: 1 }] })}
-    ${cohorts.map(c => `<div class="nt-sh"><div class="l"><span class="ic">🎓</span><div><h3>${_pjEsc(c)}</h3><p>${d.teams.filter(t => t.cohort === c).length} teams · health is based on the last weekly update</p></div></div></div>
-      <div class="pjA-grid">${d.teams.filter(t => t.cohort === c).map(t => { const h = health(t), lead = t.members.find(m => m.lead);
-        return `<button class="pjA-card" onclick="_pjAdminOpen(${t.id})" style="--h:${h[1]}"><div class="pjA-top"><b>${_pjEsc(t.name)}</b><span class="pjA-h">${h[0]}</span></div>
-          <div class="pjA-t">${_pjEsc(t.title || 'No title yet')}</div>
-          <div class="pjA-av">${t.members.map((m, i) => _pjAvatar({ name: m.name || m.id, lead: m.lead }, i, 30)).join('')}</div>
-          <div class="pj-mut">Lead: ${_pjEsc(lead ? (lead.name || lead.id) : '—')}${t.guide ? ' · Guide: ' + _pjEsc(t.guide) : ''}</div>
-          <div class="pjA-s"><span>📝 ${t.logs_7d} this week</span><span>✅ ${t.tasks_done}/${t.tasks_total}</span><span>🕑 ${_pjAgo(t.last_log)}</span></div>
-          ${t.members.some(m => !m.name) ? '<div class="pj-blk">Some IDs are not Saarthi students</div>' : ''}</button>`; }).join('')}</div>`).join('') || '<div class="pg2-empty"><h3>No teams yet</h3><p>Run the step 4 SQL to add the PGCP-BDA Aug 2026 teams.</p></div>'}</div>`;
+  let L, H;
+  try { [L, H] = await Promise.all([CGstaff('pset_list', {}), CGstaff('proj_admin_list', {}).catch(() => ({ teams: [] }))]); }
+  catch (e) { el.innerHTML = `<div class="empty-state"><h3>Could not load team sets</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
+  _ps.L = L; _ps.H = {}; (H.teams || []).forEach(t => _ps.H[t.id] = t);
+  if (_ps.fc && !L.courses.some(c => String(c.id) === String(_ps.fc))) _ps.fc = '';
+  if (_ps.fb && !L.batches.some(b => String(b.id) === String(_ps.fb) && (!_ps.fc || String(b.course_id) === String(_ps.fc)))) _ps.fb = '';
+  const inF = s => (!_ps.fc || String(s.course_id) === String(_ps.fc)) && (!_ps.fb || String(s.batch_id) === String(_ps.fb));
+  const sets = L.sets.filter(inF), live = sets.filter(s => s.status !== 'archived'), arch = sets.filter(s => s.status === 'archived');
+  if (!sets.some(s => s.id === _ps.cur)) _ps.cur = (live[0] || sets[0] || {}).id || null;
+  const bN = id => (L.batches.find(b => String(b.id) === String(id)) || {}).name || '';
+  const pill = (s, i) => `<button class="ps2-set ux-in ${s.id === _ps.cur ? 'on' : ''}" style="--i:${i || 0}" onclick="_psPick(${s.id})" title="${_pjEsc(s.name)}"><span class="e">${_psK(s.kind)[0]}</span><span class="t"><b>${_pjEsc(s.name)}</b><small>${_pjEsc(s.batch_id ? bN(s.batch_id) : 'no batch set')} · ${s.teams} team${s.teams === 1 ? '' : 's'}</small></span></button>`;
+  el.innerHTML = `<div class="pg2 ps2" style="--a1:#4f46e5;--a2:#4f46e5">
+    <header class="ps2-top ux-in"><div class="ps2-title"><span class="ps2-ico">👥</span><div><h2>Teams</h2><p>Project, elite and module teams · formed course-wise inside a batch</p></div></div>
+      <div class="ps2-scope"><label><span>Course</span><select onchange="_ps.fc=this.value;_ps.fb='';_ps.cur=null;renderAdminProjects()"><option value="">All courses</option>${L.courses.map(c => `<option value="${c.id}" ${String(c.id) === String(_ps.fc) ? 'selected' : ''}>${_pjEsc(_psCLabel(c))}</option>`).join('')}</select></label>
+        <label><span>Batch</span><select onchange="_ps.fb=this.value;_ps.cur=null;renderAdminProjects()"><option value="">All batches</option>${L.batches.filter(b => !_ps.fc || String(b.course_id) === String(_ps.fc)).map(b => `<option value="${b.id}" ${String(b.id) === String(_ps.fb) ? 'selected' : ''}>${_pjEsc(_psBLabel(b, !_ps.fc))}</option>`).join('')}</select></label></div></header>
+    <nav class="ps2-sets">${live.map(pill).join('')}<button class="ps2-set ps2-new ux-in" style="--i:${live.length}" onclick="_psEdit(null)"><span class="e">＋</span><span class="t"><b>New team set</b><small>${_ps.fb ? 'for ' + _pjEsc(bN(_ps.fb)) : 'pick course & batch'}</small></span></button>
+      ${arch.length ? `<details class="ps2-arch"><summary>Archived · ${arch.length}</summary><div>${arch.map(pill).join('')}</div></details>` : ''}</nav>
+    <div id="psBody">${sets.length ? _uxSkel(3) : `<div class="ps2-empty ux-in"><span>🧩</span><h3>No team sets ${_ps.fb || _ps.fc ? 'here yet' : 'yet'}</h3><p>Create a set for a batch, then build its teams: random, from a list, by copying, or let students propose.</p><button class="btn btn-accent" onclick="_psEdit(null)">＋ New team set</button></div>`}</div></div>`;
+  if (_ps.edit === 'new') return _psEdit(null);
+  if (_ps.cur) _psLoad();
+}
+function _psPick(id){ _ps.cur = id; _ps.tab = 'teams'; _ps.edit = false; document.querySelectorAll('.ps2-set').forEach(b => b.classList.toggle('on', b.getAttribute('onclick') === `_psPick(${id})`)); _psLoad(); }
+function _psDraw(){
+  const box = document.getElementById('psBody'), D = _ps.D, s = D.set, L = _ps.L;
+  const batch = (L.batches.find(b => b.id == s.batch_id) || {}).name, placed = D.teams.reduce((a, t) => a + t.members.length, 0), pct = D.pool.length ? Math.round(placed / D.pool.length * 100) : 0;
+  const tabs = [['teams', '🗂️', 'Teams', D.teams.length], ['pool', '🧍', 'Unassigned', D.unplaced.length], ['build', '🛠️', 'Build', ''], ['props', '🙋', 'Proposals', D.proposals.length || ''], ['flow', '🧪', 'Project workflow', '']];
+  box.innerHTML = `<section class="ps2-hero ux-in"><div class="l"><span class="ps2-kind">${_psK(s.kind)[0]} ${_psK(s.kind)[1]}</span><h3>${_pjEsc(s.name)}</h3>
+      <p>${[batch ? '🎓 ' + batch : '⚠️ No batch: open Settings', `${D.teams.length} teams of ${s.min_size}–${s.team_size}`, s.module ? '📘 ' + s.module : ''].filter(Boolean).map(_pjEsc).join('<i>·</i>')}</p>
+      <div class="ps2-prog"><div class="ux-bar"><i style="width:${pct}%"></i></div><span><b>${placed}</b> / ${D.pool.length} placed</span>${s.locked ? '<span class="ps-f r">🔒 Locked</span>' : ''}${s.self_select ? '<span class="ps-f w">🙋 Team forming open</span>' : ''}${s.status !== 'active' ? `<span class="ps-f">${_pjEsc(s.status)}</span>` : ''}</div></div>
+    <div class="r"><button class="ps2-btn" onclick="_psEdit(${s.id})" title="Set settings">⚙️<span>Settings</span></button><button class="ps2-btn" onclick="_psQuick({locked:${!s.locked}})" title="${s.locked ? 'Unlock' : 'Lock'} the set">${s.locked ? '🔓' : '🔒'}<span>${s.locked ? 'Unlock' : 'Lock'}</span></button><button class="ps2-btn" onclick="_psMenu(event,[['🗑️ Delete this set',()=>_psDel(),1]])" aria-label="More">⋯</button></div></section>
+    <div id="psEdit"></div>
+    <div class="ps2-tabs" role="tablist">${tabs.map(([k, e, t, n]) => `<button role="tab" aria-selected="${_ps.tab === k}" class="${_ps.tab === k ? 'on' : ''}" onclick="_ps.tab='${k}';_psDraw()"><span>${e}</span>${t}${n !== '' ? `<em>${n}</em>` : ''}</button>`).join('')}</div>
+    <div id="psTab" class="ux-fade">${{ teams: _psTeamsHTML, build: _psBuildHTML, pool: _psPoolHTML, props: _psPropsHTML, flow: () => `<div id="pwBox">${_uxSkel(3)}</div>` }[_ps.tab]()}</div>`;
+  if (_ps.tab === 'flow') _pwLoad(); _uxPlay(box);
+}
+// ── one person row (draggable) ──
+function _psPerson(m, t, i){ const lk = _ps.D.set.locked, id = _pjEsc(m.id);
+  return `<li class="ps2-p" ${lk ? '' : `draggable="true" ondragstart="_psDragStart(event,'${id}')"`} data-q="${_pjEsc(((m.name || '') + ' ' + m.id).toLowerCase())}">${_pjAvatar({ name: m.name || m.id }, i || 0, 30)}
+    <span class="n"><b>${_pjEsc(m.name || 'Not a Saarthi student')}</b><small>${id}</small></span>${t && m.lead ? '<span class="ps2-lead" title="Team lead">👑 Lead</span>' : ''}
+    ${t && !lk ? `<button class="ps2-dot" onclick="_psPersonMenu(event,'${id}',${t.id})" aria-label="Options for ${_pjEsc(m.name || m.id)}">⋯</button>` : ''}</li>`; }
+function _psTeamsHTML(){
+  const D = _ps.D, lk = D.set.locked;
+  const health = t => { const h = _ps.H[t.id]; const a = h && h.last_log ? (Date.now() - new Date(h.last_log).getTime()) / 864e5 : 99; return a <= 3 ? ['Active', '#10b981'] : a <= 7 ? ['Quiet', '#f59e0b'] : ['Silent', '#ef4444']; };
+  const tray = D.unplaced.length && !lk ? `<section class="ps2-tray ux-in" ondragover="_psDragOver(event)" ondragleave="_psDragLeave(event)" ondrop="_psDrop(event,0)">
+      <div class="h"><b>🧍 Unassigned <em>${D.unplaced.length}</em></b><span class="pj-mut">Drag a student onto a team</span><input type="search" placeholder="Search name or ID" oninput="_psFilter(this,'.ps2-tray li')"><button class="btn btn-outline btn-sm" onclick="_ps.tab='build';_psDraw()">🎲 Place at random</button></div>
+      <ul>${D.unplaced.map((p, i) => _psPerson(p, null, i)).join('')}</ul></section>` : '';
+  const cards = D.teams.map((t, ti) => { const h = health(t), hs = _ps.H[t.id] || {}, nm = t.name && t.name !== 'Team ' + t.team_no ? t.name : '';
+    return `<article class="ps2-team ux-in" style="--i:${ti};--h:${h[1]}" ${lk ? '' : `ondragover="_psDragOver(event)" ondragleave="_psDragLeave(event)" ondrop="_psDrop(event,${t.id})"`}>
+      <header><span class="no">${t.team_no}</span><div class="tt"><b>${_pjEsc(nm || 'Team ' + t.team_no)}</b><small>${_pjEsc(t.title || 'No project title yet')}${t.guide ? ' · 🧑‍🏫 ' + _pjEsc(t.guide) : ''}</small></div>
+        <span class="hd" title="${h[0]}: based on weekly updates"><i></i>${h[0]}</span><button class="ps2-dot" onclick="_psTeamMenu(event,${t.id})" aria-label="Team ${t.team_no} options">⋯</button></header>
+      <ul class="ml">${t.members.map((m, i) => _psPerson(m, t, i)).join('') || '<li class="ps2-drop">Drop students here</li>'}</ul>
+      <footer>${lk ? '' : `<button class="ps2-add" onclick="_psPicker(event,${t.id})">＋ Add</button>`}<span>📝 ${hs.logs_7d || 0}</span><span>✅ ${hs.tasks_done || 0}/${hs.tasks_total || 0}</span><span class="sz">${t.members.length}/${D.set.team_size}</span><button class="nt-link" onclick="_pjAdminOpen(${t.id})">Open →</button></footer></article>`; }).join('');
+  return `${tray}<div class="ps2-toolbar"><input type="search" placeholder="🔎 Find a student in the teams" oninput="_psFilter(this,'.ps2-team li.ps2-p',true)">${lk ? '<span class="ps-f r">🔒 Locked: unlock to make changes</span>' : `<button class="btn btn-accent btn-sm" onclick="_psDo('pset_team_save',{count:1},'Team added',1)">＋ New team</button>`}</div>
+    ${D.teams.length ? `<div class="ps2-board">${cards}</div>` : '<div class="ps2-empty"><span>🗂️</span><h3>No teams yet</h3><p>Open “Build” to place students at random, paste a list, copy another set, or let students propose.</p></div>'}`;
+}
+function _psPoolHTML(){
+  const D = _ps.D;
+  if (!D.unplaced.length) return '<div class="ps2-empty"><span>🎉</span><h3>Everyone is in a team</h3></div>';
+  return `<div class="ps2-toolbar"><input type="search" placeholder="🔎 Search name or ID" oninput="_psFilter(this,'.ps2-pool li')"><label class="ps-ck"><input type="checkbox" onchange="document.querySelectorAll('.ps2-pool li:not([hidden]) input').forEach(c=>c.checked=this.checked);_psSelCount()"> Select all</label>
+      <span class="pj-mut" id="psSelN">0 selected</span><select id="psSelT" ${D.set.locked ? 'disabled' : ''}><option value="">Add selected to…</option>${_psTeamOpts(null)}</select><button class="btn btn-accent btn-sm" onclick="_psAddSel()" ${D.set.locked ? 'disabled' : ''}>Add</button></div>
+    <ul class="ps2-pool">${D.unplaced.map((p, i) => `<li class="ux-in" style="--i:${Math.min(i, 24)}" data-q="${_pjEsc((p.name + ' ' + p.id).toLowerCase())}"><label><input type="checkbox" value="${_pjEsc(p.id)}" onchange="_psSelCount()">${_pjAvatar({ name: p.name }, i, 30)}<span class="n"><b>${_pjEsc(p.name)}</b><small>${_pjEsc(p.id)}</small></span></label></li>`).join('')}</ul>`;
+}
+function _psSelCount(){ const n = document.querySelectorAll('.ps2-pool input:checked').length; const e = document.getElementById('psSelN'); if (e) e.textContent = n + ' selected'; }
+function _psAddSel(){ const ids = [...document.querySelectorAll('.ps2-pool input:checked')].map(c => c.value), t = document.getElementById('psSelT').value;
+  if (!ids.length) return toast('Select students first', 'error'); if (!t) return toast('Choose the team', 'error');
+  _psDo('pset_place_many', { student_ids: ids, team_id: t }, r => `${r.placed} student${r.placed === 1 ? '' : 's'} added`, 1); }
+function _psFilter(inp, sel, dim){ const q = inp.value.trim().toLowerCase(); document.querySelectorAll(sel).forEach(li => { const hit = !q || (li.dataset.q || '').includes(q); if (dim) li.classList.toggle('hit', !!q && hit), li.classList.toggle('dim', !!q && !hit); else li.hidden = !hit; }); }
+// ── drag and drop ──
+function _psDragStart(ev, sid){ ev.dataTransfer.setData('text/plain', sid); ev.dataTransfer.effectAllowed = 'move'; ev.currentTarget.classList.add('drag'); document.body.classList.add('ps2-dragging'); setTimeout(() => ev.target.classList.remove('drag'), 0); }
+function _psDragOver(ev){ ev.preventDefault(); ev.dataTransfer.dropEffect = 'move'; ev.currentTarget.classList.add('over'); }
+function _psDragLeave(ev){ if (!ev.currentTarget.contains(ev.relatedTarget)) ev.currentTarget.classList.remove('over'); }
+function _psDrop(ev, teamId){ ev.preventDefault(); ev.currentTarget.classList.remove('over'); document.body.classList.remove('ps2-dragging'); const sid = ev.dataTransfer.getData('text/plain'); if (!sid) return; const li = [...document.querySelectorAll('.ps2-p')].find(x => x.querySelector('small') && x.querySelector('small').textContent === sid), ul = ev.currentTarget.querySelector('ul'); if (li && ul && !ul.contains(li)) { ul.querySelector('.ps2-drop')?.remove(); ul.appendChild(li); li.classList.add('ux-pop'); } _psMove(sid, teamId ? String(teamId) : '0'); }
+document.addEventListener('dragend', () => { document.body.classList.remove('ps2-dragging'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); });
+// ── small menus and the student picker ──
+function _psMenu(ev, items){
+  ev.stopPropagation(); document.querySelectorAll('.ps2-pop').forEach(p => p.remove());
+  const pop = document.createElement('div'); pop.className = 'ps2-pop'; pop.setAttribute('role', 'menu');
+  items.forEach(([label, fn, danger]) => { if (label === '—') { pop.insertAdjacentHTML('beforeend', '<hr>'); return; } if (fn === null) { pop.insertAdjacentHTML('beforeend', `<small>${label}</small>`); return; }
+    const b = document.createElement('button'); b.textContent = label; b.setAttribute('role', 'menuitem'); if (danger) b.className = 'dg'; b.onclick = () => { pop.remove(); fn(); }; pop.appendChild(b); });
+  document.body.appendChild(pop); const r = ev.currentTarget.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; pop.style.top = (r.bottom + h + 8 > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  const btn = pop.querySelector('button'); if (btn) btn.focus();
+  setTimeout(() => { const off = e => { if (!pop.contains(e.target)) { pop.remove(); document.removeEventListener('mousedown', off); document.removeEventListener('keydown', esc); } }; const esc = e => { if (e.key === 'Escape') { pop.remove(); document.removeEventListener('keydown', esc); } }; document.addEventListener('mousedown', off); document.addEventListener('keydown', esc); }, 0);
+  return pop;
+}
+function _psPersonMenu(ev, sid, teamId){ const D = _ps.D, t = D.teams.find(x => x.id === teamId), m = t && t.members.find(x => x.id === sid);
+  const items = []; if (m && !m.lead) items.push(['👑 Make team lead', () => _psDo('pset_member', { student_id: sid, team_id: teamId, make_lead: 1 }, 'Lead changed', 1)]);
+  items.push(['—'], ['Move to', null]); D.teams.filter(x => x.id !== teamId).forEach(x => items.push([`→ Team ${x.team_no}${x.name && x.name !== 'Team ' + x.team_no ? ' · ' + x.name : ''} (${x.members.length})`, () => _psMove(sid, String(x.id))]));
+  items.push(['—'], ['Remove from team', () => _psMove(sid, '0'), 1]); _psMenu(ev, items); }
+function _psTeamMenu(ev, teamId){ _psMenu(ev, [['✏️ Rename / set guide', () => _psRename(teamId)], ['📂 Open team page', () => _pjAdminOpen(teamId)], ['—'], ['🗑️ Delete team', () => _psTeamDel(teamId), 1]]); }
+function _psPicker(ev, teamId){
+  const D = _ps.D, t = D.teams.find(x => x.id === teamId); if (!D.unplaced.length) return toast('Everyone in this batch is already in a team', 'info');
+  const pop = _psMenu(ev, []); pop.classList.add('pick');
+  pop.innerHTML = `<b>Add to Team ${t.team_no}</b><input type="search" placeholder="Search name or ID" oninput="_psFilter(this,'.ps2-pop li')"><ul>${D.unplaced.map((p, i) => `<li data-q="${_pjEsc((p.name + ' ' + p.id).toLowerCase())}"><label><input type="checkbox" value="${_pjEsc(p.id)}">${_pjAvatar({ name: p.name }, i, 26)}<span class="n"><b>${_pjEsc(p.name)}</b><small>${_pjEsc(p.id)}</small></span></label></li>`).join('')}</ul>
+    <button class="btn btn-accent btn-sm" onclick="const ids=[...this.parentNode.querySelectorAll('input:checked')].map(c=>c.value);if(!ids.length)return toast('Tick at least one student','error');this.parentNode.remove();_psDo('pset_place_many',{student_ids:ids,team_id:${teamId}},r=>r.placed+' added to Team ${t.team_no}',1)">Add selected</button>`;
+  const r = ev.currentTarget.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + 'px'; pop.style.top = Math.max(8, Math.min(innerHeight - 440, r.bottom + 6)) + 'px'; pop.querySelector('input').focus();
+}
+async function _psLoad(){
+  const box = document.getElementById('psBody'); if (!box) return; if (!_ps.D || _ps.D.set.id !== _ps.cur) box.innerHTML = _uxSkel(3);
+  try { _ps.D = await CGstaff('pset_get', { set_id: _ps.cur }); } catch (e) { box.innerHTML = `<div class="empty-state"><p>${_pjEsc(e.message)}</p></div>`; return; }
+  _psDraw();
+}
+async function _psDo(action, body, okMsg, keepTab){
+  try { const r = await CGstaff(action, Object.assign({ set_id: _ps.cur }, body)); if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg, 'success'); if (!keepTab) { _ps.tab = 'teams'; await renderAdminProjects(); } else { await _psLoad(); CGstaff('pset_list', {}).then(L => { _ps.L = L; document.querySelectorAll('.ps2-set.on small').forEach(e => { const x = L.sets.find(z => z.id === _ps.cur); if (x) e.textContent = e.textContent.replace(/\d+ teams?$/, x.teams + ' team' + (x.teams === 1 ? '' : 's')); }); }).catch(() => {}); } return r; }
+  catch (e) { toast(e.message, 'error'); }
+}
+function _psTeamOpts(cur){ return _ps.D.teams.map(t => `<option value="${t.id}" ${t.id === cur ? 'selected' : ''}>Team ${t.team_no}${t.name && t.name !== 'Team ' + t.team_no ? ' · ' + _pjEsc(t.name) : ''}</option>`).join(''); }
+function _psBuildHTML(){
+  const D = _ps.D, s = D.set, others = _ps.L.sets.filter(x => x.id !== s.id && x.teams);
+  return `<div class="ps-build">
+    <section class="pj-card ux-in ux-lift" style="--i:0"><h4>🎲 Random by team size</h4><p class="pj-mut">Shuffles the students of this set's ${s.batch_id ? 'batch' : s.course_id ? 'course' : 'class list'} into teams. Leftovers join existing teams one each, so no team is smaller than the minimum.</p>
+      <div class="ps-f2"><label>Team size<input id="psRs" type="number" min="2" max="15" value="${s.team_size}"></label><label>Minimum<input id="psRm" type="number" min="1" max="15" value="${s.min_size}"></label></div>
+      <label class="ps-ck"><input type="radio" name="psRmode" value="free" checked> Only students without a team (${D.unplaced.length})</label>
+      <label class="ps-ck"><input type="radio" name="psRmode" value="all"> Reshuffle everyone (teams with updates or tasks keep their number)</label>
+      <button class="btn btn-accent btn-sm" onclick="_psRandom()">Make random teams</button></section>
+    <section class="pj-card ux-in ux-lift" style="--i:1"><h4>📋 Copy from another set</h4><p class="pj-mut">Start with the same teams as another set, then edit. Works only while this set is empty.</p>
+      <select id="psCf">${others.map(x => `<option value="${x.id}">${_psK(x.kind)[0]} ${_pjEsc(x.name)}${x.cohort ? ' · ' + _pjEsc(x.cohort) : ''} (${x.teams} teams)</option>`).join('') || '<option value="">No other set has teams</option>'}</select>
+      <label class="ps-ck"><input type="checkbox" id="psCn" checked> Keep the team names</label>
+      <button class="btn btn-accent btn-sm" onclick="_psCopy()" ${others.length ? '' : 'disabled'}>Copy teams</button></section>
+    <section class="pj-card ux-in ux-lift" style="--i:2"><h4>📥 Paste a list (from Excel)</h4><p class="pj-mut">One student per line: team number, student ID, and “lead” for the lead. Students already in this set are moved.</p>
+      <textarea id="psImp" rows="6" placeholder="1, 260840325001, lead&#10;1, 260840325014&#10;2, 260840325007, lead"></textarea>
+      <button class="btn btn-accent btn-sm" onclick="_psImport()">Place students</button></section>
+    <section class="pj-card ux-in ux-lift" style="--i:3"><h4>🙋 Students propose teams</h4><p class="pj-mut">Students see “Form a team” on their Team page, invite classmates, and each invitee accepts. You approve ready proposals, then place the rest at random.</p>
+      <button class="btn ${s.self_select ? 'btn-outline' : 'btn-accent'} btn-sm" onclick="_psQuick({self_select:${!s.self_select}})">${s.self_select ? 'Close team forming' : 'Open team forming for students'}</button>
+      <button class="btn btn-outline btn-sm" onclick="_ps.tab='props';_psDraw()">See proposals (${D.proposals.filter(p => p.ready).length} ready)</button></section></div>`;
+}
+function _psPropsHTML(){
+  const D = _ps.D, s = D.set, ready = D.proposals.filter(p => p.ready).length;
+  return `<div class="ps-row"><span class="pj-mut">${s.self_select ? 'Team forming is open for students.' : 'Team forming is closed. Open it under Build teams.'} A proposal is ready when every invited student has accepted.</span>
+      <button class="btn btn-accent btn-sm" onclick="_psDo('pset_approve',{},r=>'Approved '+r.teams+' team'+(r.teams===1?'':'s'))" ${ready && !s.locked ? '' : 'disabled'}>Approve ${ready} ready</button>
+      <button class="btn btn-outline btn-sm" onclick="_psRandom('free')" ${D.unplaced.length && !s.locked ? '' : 'disabled'}>Place the rest at random</button></div>
+    ${D.proposals.length ? `<div class="ps-props">${D.proposals.map((p, i) => `<div class="ux-in ux-lift" style="--i:${i}"><b>${_pjEsc(p.name || 'Unnamed team')}</b><span class="pj-mut">by ${_pjEsc(p.names[p.members.indexOf(p.proposer)] || p.proposer)} · ${p.members.length} members</span>
+      <p>${p.names.map(_pjEsc).join(', ')}</p><span class="ps-f ${p.ready ? 'g' : 'w'}">${p.ready ? 'Ready' : _pjEsc(p.why)}</span></div>`).join('')}</div>` : '<div class="pj-empty">No proposals yet</div>'}`;
+}
+function _psMove(sid, teamId){ return _psDo('pset_member', { student_id: sid, team_id: teamId && teamId !== '0' ? teamId : null }, teamId && teamId !== '0' ? 'Student placed' : 'Removed from the set', 1); }
+function _psAddMany(){ const n = parseInt(prompt('How many empty teams to add?', '5')); if (n > 0) _psDo('pset_team_save', { count: n }, `${n} teams added`, 1); }
+function _psRename(id){ const t = _ps.D.teams.find(x => x.id === id); const n = prompt('Team name', t.name || ''); if (n === null) return; const g = prompt('Guide (mentor) name, or leave empty', t.guide || ''); if (g === null) return;
+  _psDo('pset_team_save', { team_id: id, name: n, guide: g }, 'Team saved', 1); }
+function _psTeamDel(id){ if (confirm('Delete this team? Its members become “without a team” in this set.')) _psDo('pset_team_delete', { team_id: id }, 'Team deleted', 1); }
+function _psRandom(mode){ const m = mode || (document.querySelector('input[name=psRmode]:checked') || {}).value || 'free';
+  if (m === 'all' && !confirm('Reshuffle everyone in this set? Current teams are emptied first.')) return;
+  _psDo('pset_random', { mode: m, size: (document.getElementById('psRs') || {}).value, min: (document.getElementById('psRm') || {}).value }, r => `Placed ${r.placed} students${r.new_teams ? ' · ' + r.new_teams + ' new teams' : ''}`); }
+function _psCopy(){ const f = document.getElementById('psCf').value; if (!f) return; _psDo('pset_copy', { from_set_id: f, keep_names: document.getElementById('psCn').checked }, r => `Copied ${r.teams} teams (${r.placed} students)`); }
+function _psImport(){ const t = document.getElementById('psImp').value.trim(); if (!t) return toast('Paste the list first', 'error'); _psDo('pset_import', { text: t }, r => `Placed ${r.placed} students`); }
+async function _psQuick(p){ const s = _ps.D.set; await _psDo('pset_save', { set: Object.assign({}, s, p) }, 'Set updated', 1); }
+function _psDel(){ const s = _ps.D.set; if (!confirm(`Delete the team set “${s.name}”? This cannot be undone. Sets whose teams have updates, tasks or hackathon entries cannot be deleted: archive them instead.`)) return;
+  _ps.cur = null; _psDo('pset_delete', { set_id: s.id }, 'Team set deleted'); }
+function _psEdit(id){
+  const L = _ps.L, fb = _ps.fb ? L.batches.find(b => String(b.id) === String(_ps.fb)) : null;
+  const s = id ? _ps.D.set : { name: '', kind: 'project', cohort: '', module: '', course_id: _ps.fc || (fb ? fb.course_id : null), batch_id: _ps.fb || null, team_size: 5, min_size: 4, status: 'active', self_select: false, locked: false };
+  const box = id ? document.getElementById('psEdit') : document.getElementById('psBody'); _ps.edit = id ? id : 'new';
+  box.innerHTML = `<section class="pj-card ps-edit ux-in"><h4>${id ? 'Set settings' : 'New team set'}</h4>
+    <div class="ps-kinds">${Object.entries(_PS_KIND).map(([k, v]) => `<label class="${s.kind === k ? 'on' : ''}"><input type="radio" name="psK" value="${k}" ${s.kind === k ? 'checked' : ''} onchange="document.querySelectorAll('.ps-kinds label').forEach(l=>l.classList.toggle('on', l.contains(this)));_psAutoName()"><span>${v[0]}</span>${v[1]}</label>`).join('')}</div>
+    <div class="ps-f2"><label>Name (your own wording)<input id="psN" maxlength="80" value="${_pjEsc(s.name)}" oninput="this.dataset.typed=1" placeholder="e.g. Elite team · Dec 2026, PML project teams"></label>
+      <label>Cohort / label<input id="psC" maxlength="80" value="${_pjEsc(s.cohort || '')}" oninput="this.dataset.typed=1" placeholder="PGCP-BDA Aug 2026"></label>
+      <label>Module (optional)<input id="psM" maxlength="80" value="${_pjEsc(s.module || '')}" placeholder="Practical Machine Learning"></label>
+      <label>Course *<select id="psCo" onchange="_psBatchOpts();_psAutoName()"><option value="">Choose the course…</option>${L.courses.map(c => `<option value="${c.id}" ${c.id == s.course_id ? 'selected' : ''}>${_pjEsc(_psCLabel(c))}</option>`).join('')}</select></label>
+      <label>Batch *<select id="psBa" data-cur="${s.batch_id || ''}" onchange="_psAutoName()"></select></label>
+      <label>Team size<input id="psTs" type="number" min="2" max="15" value="${s.team_size}"></label>
+      <label>Minimum size<input id="psMs" type="number" min="1" max="15" value="${s.min_size}"></label>
+      <label>Status<select id="psSt">${[['forming', 'Forming'], ['active', 'Active'], ['archived', 'Archived']].map(([v, t]) => `<option value="${v}" ${s.status === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <label class="ps-ck"><input type="checkbox" id="psSs" ${s.self_select ? 'checked' : ''}> Students can propose their own teams</label>
+    <label class="ps-ck"><input type="checkbox" id="psLk" ${s.locked ? 'checked' : ''}> Lock this set (no more moves)</label>
+    <p class="pj-mut">Project teams are formed course-wise, inside one batch: only that batch's students can be placed in this set. A student can be in one team per set, so the same class can have project, elite and module teams side by side.</p>
+    <div class="ps-row"><button class="btn btn-accent btn-sm" onclick="_psSave(${id || 0})">${id ? 'Save settings' : 'Create set'}</button><button class="btn btn-outline btn-sm" onclick="_ps.edit=false;${id ? '_psDraw()' : 'renderAdminProjects()'}">Cancel</button></div></section>`;
+  _psBatchOpts(); if (!id) _psAutoName();
+}
+function _psAutoName(){   // "Project teams · Aug 2026" and "PGCP-BDA · Aug 2026" until the admin types their own
+  const n = document.getElementById('psN'), c = document.getElementById('psC'); if (!n) return;
+  const k = (document.querySelector('input[name=psK]:checked') || {}).value || 'project', co = document.getElementById('psCo'), ba = document.getElementById('psBa');
+  const cn = co && co.value ? co.options[co.selectedIndex].text : '', bn = ba && ba.value ? ba.options[ba.selectedIndex].text : '';
+  if (!n.dataset.typed && k !== 'custom') n.value = _psK(k)[1] + 's' + (bn ? ' · ' + bn : '');
+  if (!c.dataset.typed) c.value = [cn, bn].filter(Boolean).join(' · ');
+}
+function _psBatchOpts(){ const c = document.getElementById('psCo').value, el = document.getElementById('psBa'), cur = el.dataset.cur;
+  el.innerHTML = `<option value="">${c ? 'Choose the batch…' : 'Choose the course first'}</option>` + _ps.L.batches.filter(b => !c || String(b.course_id) === String(c)).map(b => `<option value="${b.id}" ${String(b.id) === String(cur) ? 'selected' : ''}>${_pjEsc(b.name)}</option>`).join(''); }
+async function _psSave(id){
+  const v = x => document.getElementById(x).value;
+  const set = { id: id || undefined, name: v('psN').trim(), kind: (document.querySelector('input[name=psK]:checked') || {}).value || 'custom', cohort: v('psC'), module: v('psM'),
+    course_id: v('psCo') || null, batch_id: v('psBa') || null, team_size: v('psTs'), min_size: v('psMs'), status: v('psSt'),
+    self_select: document.getElementById('psSs').checked, locked: document.getElementById('psLk').checked };
+  if (!set.name) return toast('Give the set a name', 'error');
+  if (!set.course_id || (!set.batch_id && !id)) return toast('Choose the course and the batch: project teams are formed inside one batch', 'error');
+  try { const r = await CGstaff('pset_save', { set }); _ps.cur = r.id; _ps.edit = false; _ps.tab = id ? _ps.tab : 'build'; toast(id ? 'Settings saved' : 'Team set created. Now build its teams.', 'success'); renderAdminProjects(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+// ── Motion helpers (shared standard) ──
+function _uxSkel(n = 3){ return `<div class="ux-skg">${Array.from({ length: n }, (_, i) => `<div class="ux-sk" style="animation-delay:${i * 120}ms"></div>`).join('')}</div>`; }
+function _uxRing(pct, size = 120, color = '#4f46e5', label = ''){
+  const r = size / 2 - 9, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, +pct || 0));
+  return `<span class="ux-ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--pBorder,#e8eaf2)" stroke-width="10"/><circle class="rv" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${color}" stroke-width="10" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c * (1 - p / 100)}"/></svg><b style="font-size:${Math.round(size / 4.2)}px">${label || Math.round(p)}</b></span>`;
+}
+function _uxPlay(root){   // start rings and count-ups after the HTML is in place
+  const r = root || document; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => r.querySelectorAll('.ux-ring .rv[data-off]').forEach(el => el.style.strokeDashoffset = el.dataset.off));
+  r.querySelectorAll('[data-count]').forEach(el => { const to = parseFloat(el.dataset.count) || 0, dec = String(el.dataset.count).includes('.') ? 1 : 0;
+    if (still) { el.textContent = to.toFixed(dec); return; } const t0 = performance.now(), d = 900;
+    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+const _uxDue = s => s ? new Date(s + 'T23:59:59+05:30').getTime() : 0;
+function _uxLeft(ms){ if (ms <= 0) return 'deadline passed'; const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return d ? `${d}d ${h}h left` : `${h}h ${m}m left`; }
+function _uxTimeline(ms){
+  const now = Date.now(), idx = ms.findIndex(m => _uxDue(m.due) > now), done = idx < 0 ? ms.length : idx;
+  const pct = ms.length > 1 ? Math.min(100, Math.max(0, (done - (idx < 0 ? 1 : .5)) / (ms.length - 1) * 100)) : 0;
+  return `<div class="pw-tl" style="--n:${ms.length}"><span class="fill" data-p="${pct}%"></span>${ms.map((m, i) => `<div class="${i < done ? 'done' : i === done ? 'next' : ''}"><b>${_pjEsc(m.k)}</b>${_pjEsc(m.t)}<br>${m.due ? new Date(m.due + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}</div>`).join('')}</div>`;
+}
+function _uxTimelinePlay(root){ requestAnimationFrame(() => (root || document).querySelectorAll('.pw-tl .fill[data-p]').forEach(f => f.style.width = f.dataset.p)); }
+
+// ── Project workflow on a team set (admin / coordinator) ──
+let _pw = { sub: 'overview', team: null, ms: null, sub_cache: {} };
+const _pwTopic = n => (_pw.D.program.topics || []).find(t => t.n === +n);
+const _pwBucket = k => (_pw.D.program.buckets || []).find(b => b.key === k) || { color: '#4f46e5', name: '' };
+const _pwChip = n => { const t = _pwTopic(n); if (!t) return ''; return `<span class="pw-tp" style="--c:${_pwBucket(t.b).color}">#${t.n} ${_pjEsc(t.t)}</span>`; };
+async function _pwLoad(){
+  const box = document.getElementById('pwBox'); if (!box) return;
+  try { _pw.D = await CGstaff('pp_get', { set_id: _ps.cur }); } catch (e) { box.innerHTML = `<div class="empty-state"><p>${_pjEsc(e.message)}</p><p class="pj-mut">Has the step 7 SQL (project workflow) been run?</p></div>`; return; }
+  _pwDraw();
+}
+async function _pwCall(action, body, okMsg, after){
+  try { const r = await CGstaff(action, Object.assign({ set_id: _ps.cur }, body)); if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg, 'success'); if (after) after(r); await _pwLoad(); return r; }
+  catch (e) { toast(e.message, 'error'); }
+}
+function _pwDraw(){
+  const box = document.getElementById('pwBox'), D = _pw.D; if (!box) return;
+  if (!D.enabled) {
+    const T = D.template;
+    box.innerHTML = `<section class="pw-hero ux-in"><i class="a"></i><i class="b"></i><small>PROJECT WORKFLOW</small><h3>Turn “${_pjEsc(_ps.D.set.name)}” into a guided project</h3>
+        <p>Each team picks one topic per bucket (first-come, first-served, with backups), submits milestones, gets AI feedback, and is marked on a rubric with peer-rated contribution.</p>
+        <div class="pw-stats">${[[T.buckets.length, 'topic buckets'], [T.topics.length, 'ready topics'], [T.milestones.length, 'milestones'], [T.rubric.length, 'rubric criteria']].map(([n, l]) => `<div><b data-count="${n}">0</b><span>${l}</span></div>`).join('')}</div>
+        ${_uxTimeline(T.milestones)}</section>
+      <div class="pw-grid">${T.buckets.map((b, i) => `<section class="pj-card ux-in ux-lift" style="--i:${i + 1}"><h4 style="margin:0;color:${b.color}">${_pjEsc(b.name)}</h4>${T.topics.filter(t => t.b === b.key).map(t => `<div class="pj-mut">#${t.n} ${_pjEsc(t.t)}</div>`).join('')}</section>`).join('')}</div>
+      <div class="ps-row"><button class="btn btn-accent" onclick="_pwEnable()">✨ Use the PML template</button><span class="pj-mut">You can edit every topic, rule, date and rubric line afterwards.</span></div>`;
+    _uxPlay(box); _uxTimelinePlay(box); return;
+  }
+  const P = D.program, teams = D.teams, subs = D.subs, now = Date.now();
+  const next = P.milestones.find(m => _uxDue(m.due) > now);
+  const picked = D.picks.length, allotted = Object.values(D.allot).filter(r => r.topics).length, pub = D.grades.filter(g => g.published_at).length;
+  const subNow = next ? subs.filter(s => s.milestone === next.k && s.at).length : subs.filter(s => s.at).length;
+  const tabs = [['overview', '📊 Overview'], ['setup', '⚙️ Topics & rules'], ['allot', '🎯 Allotment'], ['review', '🤖 Review & AI'], ['scores', '🧮 Scores'], ['board', '🏆 Leaderboard']];
+  box.innerHTML = `<section class="pw-hero ux-in"><i class="a"></i><i class="b"></i><small>PROJECT WORKFLOW · ${_pjEsc(_ps.D.set.name).toUpperCase()}</small><h3>${_pjEsc(P.title)}</h3>
+      <p>${P.pick_open ? '🟢 Topic picking is open' : P.allot_published ? '✅ Topics are allotted' : '⏸ Topic picking is closed'} · ${P.results_published ? 'Leaderboard visible to students' : 'Results hidden from students'}</p>
+      <div class="pw-stats">${[[teams.length, 'teams'], [picked, 'picked topics'], [allotted, 'allotted'], [subNow, next ? next.k + ' submitted' : 'submissions'], [pub, 'results published']].map(([n, l]) => `<div><b data-count="${n}">0</b><span>${l}</span></div>`).join('')}</div>
+      ${next ? `<span class="pw-cd">⏳ ${_pjEsc(next.k)} · ${_uxLeft(_uxDue(next.due) - now)}</span>` : ''}${_uxTimeline(P.milestones)}</section>
+    <div class="pw-sub ux-seg">${tabs.map(([k, t]) => `<button class="${_pw.sub === k ? 'on' : ''}" onclick="_pw.sub='${k}';_pwDraw()">${t}</button>`).join('')}</div>
+    <div id="pwPane" class="ux-fade">${{ overview: _pwOverview, setup: _pwSetup, allot: _pwAllot, review: _pwReview, scores: _pwScores, board: _pwBoard }[_pw.sub]()}</div>`;
+  _uxPlay(box); _uxTimelinePlay(box);
+  if (_pw.sub === 'review') _pwReviewLoad();
+  if (_pw.sub === 'scores') _pwScoreCalc();
+}
+function _pwEnable(){ const T = _pw.D.template; _pwCall('pp_config', { program: Object.assign({}, T, { enabled: true }) }, 'Project workflow is on. Check the dates under “Topics & rules”.', () => { _pw.sub = 'setup'; }); }
+function _pwOverview(){
+  const D = _pw.D, P = D.program, now = Date.now(), T = D.teams.length || 1;
+  const stat = (tid, m) => { const s = D.subs.find(x => x.team_id === tid && x.milestone === m.k && x.at); return s ? (s.late ? 'late' : 'ok') : (_uxDue(m.due) && _uxDue(m.due) < now ? 'miss' : ''); };
+  return `<div class="pw-grid">${P.milestones.map((m, i) => { const n = D.subs.filter(s => s.milestone === m.k && s.at).length, l = D.subs.filter(s => s.milestone === m.k && s.at && s.late).length;
+      return `<section class="pj-card ux-in ux-lift" style="--i:${i}"><div class="pj-h"><b>${_pjEsc(m.k)} · ${_pjEsc(m.t)}</b><span class="pj-mut">${m.due ? 'due ' + _pjEsc(m.due) : ''}</span></div>
+        <div style="font-size:26px;font-weight:800"><span data-count="${n}">0</span><small class="pj-mut"> / ${D.teams.length} teams</small></div>
+        <div class="ux-bar"><i style="width:${n / T * 100}%;--i:${i}"></i></div><span class="pj-mut">${l ? l + ' late · ' : ''}${_uxDue(m.due) > now ? _uxLeft(_uxDue(m.due) - now) : 'closed'}</span></section>`; }).join('')}</div>
+    <section class="pj-card ux-in" style="margin-top:14px;--i:3"><div class="pj-h"><b>Team progress</b><span class="pj-mut">● on time ● late ● missed</span></div><div style="overflow-x:auto">
+      <table class="pw-mx"><tr><th>Team</th><th>Topics</th>${P.milestones.map(m => `<th>${_pjEsc(m.k)}</th>`).join('')}<th>Score</th></tr>
+      ${D.teams.map((t, i) => { const g = D.grades.find(x => x.team_id === t.id); const tp = (D.allot[t.id] || {}).topics || t.topics || [];
+        return `<tr class="ux-in" style="--i:${i}"><td><b>Team ${t.team_no}</b><br><span class="pj-mut">${_pjEsc((t.members.find(m => m.lead) || {}).name || '')}</span></td><td>${tp.map(_pwChip).join('') || '<span class="pj-mut">not picked</span>'}</td>
+          ${P.milestones.map(m => `<td><span class="pw-dot ${stat(t.id, m)}" title="${stat(t.id, m) || 'not yet'}"></span></td>`).join('')}<td>${g && g.team_score != null ? `<b>${g.team_score}</b>${g.published_at ? ' ✅' : ''}` : '—'}</td></tr>`; }).join('')}</table></div></section>`;
+}
+function _pwSetup(){
+  const P = _pw.D.program;
+  const tog = (id, on, t) => `<label class="pw-tog"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${t}</label>`;
+  return `<div class="pw-ed"><section class="pj-card ux-in"><div class="pj-h"><b>Rules</b></div>
+      <div class="ps-f2"><label>Project title<input id="pwTi" value="${_pjEsc(P.title)}"></label><label>Teams per topic<input id="pwMx" type="number" min="1" max="20" value="${P.max_per_topic}"></label>
+        <label>Max topics two teams may share<input id="pwSh" type="number" min="0" max="5" value="${P.max_shared}"></label><label>Milestones weight (%)<input id="pwW" type="number" min="0" max="100" value="${P.ms_weight}"></label>
+        <label>AI feedback checks per milestone (students)<input id="pwAi" type="number" min="0" max="10" value="${P.ai_checks}"></label></div>
+      <div class="ps-row" style="gap:18px">${tog('pwPo', P.pick_open, 'Topic picking open for team leads')}${tog('pwAp', P.allot_published, 'Allotment published (final)')}${tog('pwPe', P.peer_open, 'Peer rating open')}${tog('pwRp', P.results_published, 'Leaderboard visible to students')}</div></section>
+    <section class="pj-card ux-in" style="--i:1"><div class="pj-h"><b>Milestones</b><span class="pj-mut">deadline 11:59 PM IST · the last one is the final submission, marked on the rubric</span></div>
+      <table><tr><th>Key</th><th>Title</th><th>Due</th><th>Max</th><th>What to submit</th></tr>${P.milestones.map((m, i) => `<tr data-ms="${i}"><td style="width:60px"><input value="${_pjEsc(m.k)}"></td><td><input value="${_pjEsc(m.t)}"></td><td style="width:150px"><input type="date" value="${_pjEsc(m.due)}"></td>
+        <td style="width:70px">${m.final ? '<span class="pj-mut">rubric</span>' : `<input type="number" min="0" max="100" value="${m.max}">`}</td><td><textarea rows="2">${_pjEsc(m.need)}</textarea></td></tr>`).join('')}</table></section>
+    <section class="pj-card ux-in" style="--i:2"><div class="pj-h"><b>Topics</b><span class="pj-mut">${P.topics.length} topics · each team picks one per bucket</span></div>
+      ${P.buckets.map(b => `<h4 style="color:${b.color};margin:12px 0 6px">${_pjEsc(b.name)}</h4><table data-b="${_pjEsc(b.key)}"><tr><th>#</th><th>Topic</th><th>Methods</th><th>Dataset</th><th>Dataset link (https)</th><th></th></tr>
+        ${P.topics.filter(t => t.b === b.key).map(t => _pwTopicRow(t)).join('')}</table><button class="nt-link" onclick="_pwAddTopic(this,'${_pjEsc(b.key)}')">＋ Add topic</button>`).join('')}</section>
+    <section class="pj-card ux-in" style="--i:3"><div class="pj-h"><b>Final rubric</b><span class="pj-mut">total ${P.rubric.reduce((a, r) => a + r.m, 0)} marks</span></div>
+      <table><tr><th>Criterion</th><th>Max</th><th>AI pre-score</th><th>What examiners check</th></tr>${P.rubric.map((r, i) => `<tr data-rb="${i}"><td><input value="${_pjEsc(r.t)}"></td><td style="width:70px"><input type="number" min="1" max="100" value="${r.m}"></td>
+        <td style="width:90px"><label class="pw-tog"><input type="checkbox" ${r.ai ? 'checked' : ''}></label></td><td><input value="${_pjEsc(r.d)}"></td></tr>`).join('')}</table></section>
+    <div class="pp-dock"><button class="btn btn-accent" onclick="_pwSaveSetup()">Save topics & rules</button><button class="btn btn-outline btn-sm" onclick="if(confirm('Turn the project workflow off for this set? Saved picks, submissions and marks stay in the database.'))_pwCall('pp_config',{program:Object.assign({},_pw.D.program,{enabled:false})},'Workflow turned off')">Turn workflow off</button></div></div>`;
+}
+function _pwTopicRow(t){ return `<tr data-t><td style="width:60px"><input type="number" min="1" max="999" value="${t.n || ''}"></td><td><input value="${_pjEsc(t.t || '')}"></td><td><input value="${_pjEsc(t.a || '')}"></td><td><input value="${_pjEsc(t.dn || '')}"></td><td><input value="${_pjEsc(t.du || '')}" placeholder="https://…"></td><td><button class="nt-link" style="color:#e5484d" onclick="this.closest('tr').remove()" aria-label="Remove topic">✕</button></td></tr>`; }
+function _pwAddTopic(btn, b){ const max = Math.max(0, ..._pw.D.program.topics.map(t => t.n), ...[...document.querySelectorAll('tr[data-t] input[type=number]')].map(i => +i.value || 0));
+  btn.previousElementSibling.insertAdjacentHTML('beforeend', _pwTopicRow({ n: max + 1, b })); }
+function _pwSaveSetup(){
+  const P = _pw.D.program, v = id => document.getElementById(id);
+  const topics = []; document.querySelectorAll('table[data-b]').forEach(tb => tb.querySelectorAll('tr[data-t]').forEach(tr => { const i = tr.querySelectorAll('input'); topics.push({ n: +i[0].value, b: tb.dataset.b, t: i[1].value, a: i[2].value, dn: i[3].value, du: i[4].value }); }));
+  const milestones = [...document.querySelectorAll('tr[data-ms]')].map(tr => { const i = tr.querySelectorAll('input'), m = P.milestones[+tr.dataset.ms]; return { k: i[0].value, t: i[1].value, due: i[2].value, max: m.final ? 0 : +i[3].value, need: tr.querySelector('textarea').value }; });
+  const rubric = [...document.querySelectorAll('tr[data-rb]')].map(tr => { const i = tr.querySelectorAll('input'); return { t: i[0].value, m: +i[1].value, ai: i[2].checked, d: i[3].value }; });
+  _pwCall('pp_config', { program: Object.assign({}, P, { title: v('pwTi').value, max_per_topic: v('pwMx').value, max_shared: v('pwSh').value, ms_weight: v('pwW').value, ai_checks: v('pwAi').value,
+    pick_open: v('pwPo').checked, allot_published: v('pwAp').checked, peer_open: v('pwPe').checked, results_published: v('pwRp').checked, topics, milestones, rubric }) }, 'Topics and rules saved');
+}
+function _pwAllot(){
+  const D = _pw.D, P = D.program;
+  const pk = {}; D.picks.forEach(p => pk[p.team_id] = p);
+  return `<section class="pj-card ux-in"><div class="pj-h"><b>${P.allot_published ? 'Final topics' : 'Provisional allotment'}</b><span class="pj-mut">in order of save time · at most ${P.max_per_topic} teams a topic · no two teams share more than ${P.max_shared}</span></div>
+      <div class="ps-row">${P.allot_published ? '<span class="ps-f g">Published</span><span class="pj-mut">You can still change a team’s topics below.</span>'
+        : `<button class="btn btn-accent" onclick="if(confirm('Publish the allotment? Topic picking closes and teams see their final topics.'))_pwCall('pp_allot_publish',{},r=>'Topics allotted to '+r.teams+' teams',()=>{try{_hkConfetti()}catch(e){}})">🎯 Publish allotment</button>
+           <button class="btn btn-outline btn-sm" onclick="_pwCall('pp_config',{program:Object.assign({},_pw.D.program,{pick_open:${!P.pick_open}})},'${P.pick_open ? 'Picking closed' : 'Picking opened for team leads'}')">${P.pick_open ? '⏸ Close picking' : '▶ Open picking'}</button>`}</div>
+      <div style="overflow-x:auto"><table class="pw-mx"><tr><th>Team</th><th>Saved</th><th>First choice</th><th>Backups</th><th>Result</th></tr>
+      ${D.teams.map((t, i) => { const p = pk[t.id], r = D.allot[t.id];
+        return `<tr class="ux-in" style="--i:${i}"><td><b>Team ${t.team_no}</b>${p && p.story ? `<br><span class="pj-mut">${_pjEsc(p.story).slice(0, 140)}</span>` : ''}</td><td class="pj-mut">${p ? new Date(p.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'not yet'}</td>
+          <td>${p ? (p.first || []).map(_pwChip).join('') : ''}</td><td>${p ? (p.backup || []).filter(Boolean).map(_pwChip).join('') : ''}</td>
+          <td>${r ? (r.topics ? r.topics.map(_pwChip).join('') + `<span class="ps-f ${r.how === 'first choice' || r.how === 'final' ? 'g' : 'w'}">${_pjEsc(r.how)}</span>` : '<span class="ps-f r">No valid combination</span>') : '—'}
+            ${P.allot_published ? `<div class="ps-row">${P.buckets.map((b, bi) => `<select data-ed="${t.id}" aria-label="${_pjEsc(b.name)}">${P.topics.filter(x => x.b === b.key).map(x => `<option value="${x.n}" ${((t.topics || [])[bi]) === x.n ? 'selected' : ''}>#${x.n} ${_pjEsc(x.t)}</option>`).join('')}</select>`).join('')}<button class="nt-link" onclick="_pwCall('pp_team_topics',{team_id:${t.id},topics:[...document.querySelectorAll('select[data-ed=&quot;${t.id}&quot;]')].map(s=>s.value)},'Topics changed')">Save</button></div>` : ''}</td></tr>`; }).join('')}</table></div></section>`;
+}
+function _pwReview(){
+  const D = _pw.D, P = D.program; if (!_pw.team && D.teams[0]) _pw.team = D.teams[0].id; if (!_pw.ms) _pw.ms = (P.milestones.find(m => D.subs.some(s => s.milestone === m.k && s.at)) || P.milestones[0]).k;
+  return `<div class="ps-row"><select onchange="_pw.team=+this.value;_pwDraw()" aria-label="Team">${D.teams.map(t => `<option value="${t.id}" ${t.id === _pw.team ? 'selected' : ''}>Team ${t.team_no}${t.name && t.name !== 'Team ' + t.team_no ? ' · ' + _pjEsc(t.name) : ''}</option>`).join('')}</select>
+      <span class="ux-seg">${P.milestones.map(m => { const s = D.subs.find(x => x.team_id === _pw.team && x.milestone === m.k && x.at); return `<button class="${_pw.ms === m.k ? 'on' : ''}" onclick="_pw.ms='${_pjEsc(m.k)}';_pwDraw()">${_pjEsc(m.k)} ${s ? (s.late ? '🟠' : '🟢') : '⚪'}</button>`; }).join('')}</span></div>
+    <div class="pw-grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))"><section class="pj-card ux-in" id="pwSub">${_uxSkel(1)}</section><section class="pw-ai ux-in" style="--i:1" id="pwAI">${_uxSkel(1)}</section></div>`;
+}
+async function _pwReviewLoad(){
+  const D = _pw.D, P = D.program, m = P.milestones.find(x => x.k === _pw.ms), t = D.teams.find(x => x.id === _pw.team); if (!t || !m) return;
+  let sub = null; try { sub = (await CGstaff('pp_sub_get', { set_id: _ps.cur, team_id: t.id, milestone: m.k })).sub; } catch (e) { toast(e.message, 'error'); }
+  const box = document.getElementById('pwSub'); if (!box) return;
+  const lk = (u, l) => u && /^https:\/\//.test(u) ? `<a href="${_pjEsc(u)}" target="_blank" rel="noopener">${l} ↗</a>` : '';
+  box.innerHTML = sub && sub.at ? `<div class="pj-h"><b>Team ${t.team_no} · ${_pjEsc(m.k)} ${_pjEsc(m.t)}</b><span class="ps-f ${sub.late ? 'w' : 'g'}">${sub.late ? 'Late' : 'On time'} · v${sub.version}</span></div>
+      <p class="pj-mut">Submitted ${new Date(sub.at).toLocaleString('en-IN')} by ${_pjEsc(D.names[sub.by] || sub.by || '')}</p><div class="ps-row">${lk(sub.repo, '🐙 Repository')}${lk(sub.demo, '🎬 Demo')}${lk(sub.report, '📄 Report')}</div>
+      <h4 style="margin:10px 0 4px">Summary</h4><p style="white-space:pre-wrap;font-size:13.5px;margin:0">${_pjEsc(sub.text)}</p>
+      ${sub.results ? `<h4 style="margin:10px 0 4px">Results</h4><pre style="white-space:pre-wrap;font-size:12px;background:var(--pBg2,#f6f7fb);padding:10px;border-radius:10px">${_pjEsc(sub.results)}</pre>` : ''}${sub.notes ? `<h4 style="margin:10px 0 4px">Notes</h4><p class="pj-mut">${_pjEsc(sub.notes)}</p>` : ''}`
+    : `<div class="pg2-empty"><h3>Not submitted yet</h3><p>${_pjEsc(m.need)}</p></div>`;
+  _pwAIDraw(t, m, !!(sub && sub.at));
+}
+function _pwAIDraw(t, m, has){
+  const box = document.getElementById('pwAI'); if (!box) return; const D = _pw.D, g = D.grades.find(x => x.team_id === t.id) || {}, a = g.ai && g.ai[m.k];
+  if (!D.ai_ready) { box.innerHTML = '<div class="pj-empty">AI checking needs GROQ_API_KEY in the edge function secrets.</div>'; return; }
+  const r = a && a.first, two = a && a.second;
+  const head = `<div class="pj-h"><b>🤖 AI pre-check</b><span class="pj-mut">a suggestion: you decide the marks</span></div>
+    <div class="ps-row"><button class="btn btn-accent btn-sm" ${has ? '' : 'disabled'} onclick="_pwRunAI(this,0)">${r ? 'Run again' : 'Run AI check'}</button>${r ? `<button class="btn btn-outline btn-sm" onclick="_pwRunAI(this,1)">Consistency check</button><button class="btn btn-outline btn-sm" onclick="_pwApplyAI()">Apply to Scores →</button>` : ''}</div>`;
+  if (!r) { box.innerHTML = head + `<p class="pj-mut">${has ? 'Reads the summary, results and the GitHub repository (file list + README).' : 'Available once the team submits.'}</p>`; return; }
+  let body = '';
+  if (r.kind === 'milestone') body = `<div class="pp-res">${_uxRing(r.marks / r.max * 100, 120, '#7c3aed', r.marks + '/' + r.max)}<div><p style="margin:0">${_pjEsc(r.summary)}</p>
+      <b class="pj-mut">Done</b><ul class="pw-ul">${r.done.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul><b class="pj-mut">Missing</b><ul class="pw-ul">${r.missing.map(x => `<li>${_pjEsc(x)}</li>`).join('') || '<li>Nothing</li>'}</ul></div></div>`;
+  else { const P = D.program; body = P.rubric.filter(c => c.ai).map((c, i) => { const v = r.scores[c.k] || 0; return `<div class="pw-crit"><span><b style="font-size:13px">${_pjEsc(c.t)}</b><div class="ux-bar" style="margin-top:4px"><i style="width:${v / c.m * 100}%;--i:${i}"></i></div></span><b style="text-align:right">${v}/${c.m}</b><small>${_pjEsc(r.reasons[c.k] || '')}</small></div>`; }).join('')
+      + `<p style="font-size:13.5px">${_pjEsc(r.summary)}</p><b class="pj-mut">Strengths</b><ul class="pw-ul">${r.strengths.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul><b class="pj-mut">Improve</b><ul class="pw-ul">${r.improve.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul>`; }
+  const flags = r.flags && r.flags.length ? `<b class="pw-flag">⚠ Flags</b><ul class="pw-ul pw-flag">${r.flags.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul>` : '';
+  let cons = ''; if (two) { if (r.kind === 'milestone') { const d = Math.abs(r.marks - two.marks); cons = `<div class="ps-f ${d > 2 ? 'r' : 'g'}" style="display:inline-block;margin-top:8px">Second run: ${two.marks}/${two.max} · ${d > 2 ? 'differs by more than 2, mark it yourself' : 'agrees within 2'}</div>`; }
+    else { const bad = Object.keys(r.scores).filter(k => Math.abs((r.scores[k] || 0) - ((two.scores || {})[k] || 0)) > 2); cons = `<div class="ps-f ${bad.length ? 'r' : 'g'}" style="display:inline-block;margin-top:8px">${bad.length ? 'Runs differ by more than 2 on ' + bad.join(', ') + ': mark those yourself' : 'Both runs agree within 2 marks'}</div>`; } }
+  box.innerHTML = head + `<div class="ux-fade">${body}${flags}${cons}<p class="pj-mut">${r.repo_read ? '🐙 Repository read' : '⚠ Repository could not be read'} · ${new Date(r.at).toLocaleString('en-IN')}</p></div>`; _uxPlay(box);
+}
+async function _pwRunAI(btn, second){ btn.disabled = true; btn.innerHTML = '<span class="ux-spin"></span>Checking…';
+  try { const r = await CGstaff('pp_ai_score', { set_id: _ps.cur, team_id: _pw.team, milestone: _pw.ms, second: !!second }); const g = _pw.D.grades.find(x => x.team_id === _pw.team); if (g) { g.ai = g.ai || {}; g.ai[_pw.ms] = r.ai; } else _pw.D.grades.push({ team_id: _pw.team, ai: { [_pw.ms]: r.ai } });
+    _pwAIDraw(_pw.D.teams.find(x => x.id === _pw.team), _pw.D.program.milestones.find(x => x.k === _pw.ms), true); toast('AI check ready', 'success'); }
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = 'Try again'; } }
+function _pwApplyAI(){ const D = _pw.D, g = D.grades.find(x => x.team_id === _pw.team) || {}, r = g.ai && g.ai[_pw.ms] && g.ai[_pw.ms].first; if (!r) return;
+  const ms = Object.assign({}, g.ms || {}), rb = Object.assign({}, g.rb || {}); if (r.kind === 'milestone') ms[_pw.ms] = r.marks; else Object.assign(rb, r.scores);
+  _pwCall('pp_grade_save', { team_id: _pw.team, ms, rb, factors: g.factors || {}, feedback: g.feedback || '' }, 'AI marks applied as a draft. Confirm them on Scores.', () => { _pw.sub = 'scores'; }); }
+function _pwScores(){
+  const D = _pw.D, P = D.program; if (!_pw.team && D.teams[0]) _pw.team = D.teams[0].id; const t = D.teams.find(x => x.id === _pw.team); if (!t) return '<div class="pj-empty">No teams yet</div>';
+  const g = D.grades.find(x => x.team_id === t.id) || {}, ai = g.ai || {}, fin = P.milestones.find(m => m.final);
+  const peer = sid => { const v = D.peer.filter(p => p.team_id === t.id && p.student_id !== sid).map(p => (p.ratings || {})[sid]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : null; };
+  const sug = a => a == null ? '—' : a >= 4.5 ? '1.05–1.10' : a >= 3.5 ? '1.00' : a >= 2.5 ? '0.90–0.95' : '0.80–0.85';
+  const aiTag = v => v != null ? `<span class="ps-f" style="background:#efe7ff;color:#6d28d9">AI ${v}</span>` : '';
+  return `<div class="ps-row"><select onchange="_pw.team=+this.value;_pwDraw()" aria-label="Team">${D.teams.map(x => `<option value="${x.id}" ${x.id === t.id ? 'selected' : ''}>Team ${x.team_no}${D.grades.find(y => y.team_id === x.id && y.published_at) ? ' ✅' : ''}</option>`).join('')}</select>
+      <span class="pj-mut">${(D.allot[t.id] || {}).topics ? D.allot[t.id].topics.map(_pwChip).join('') : ''}</span></div>
+    <div class="pw-grid pw-ed" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <section class="pj-card ux-in"><div class="pj-h"><b>Milestones</b><span class="pj-mut">${P.ms_weight}% of the team score</span></div>
+        ${P.milestones.filter(m => !m.final).map(m => `<label class="pw-crit"><span>${_pjEsc(m.k)} · ${_pjEsc(m.t)} ${aiTag(ai[m.k] && ai[m.k].first && ai[m.k].first.marks)}</span><input type="number" step="0.5" min="0" max="${m.max}" data-ms="${_pjEsc(m.k)}" value="${g.ms && g.ms[m.k] != null ? g.ms[m.k] : ''}" placeholder="/${m.max}" oninput="_pwScoreCalc()"></label>`).join('')}
+        <div class="pj-h" style="margin-top:12px"><b>Final rubric</b><span class="pj-mut">${100 - P.ms_weight}% of the team score</span></div>
+        ${P.rubric.map(r => { const av = fin && ai[fin.k] && ai[fin.k].first && ai[fin.k].first.scores ? ai[fin.k].first.scores[r.k] : null;
+          return `<label class="pw-crit"><span>${_pjEsc(r.t)} ${aiTag(av)}</span><input type="number" step="0.5" min="0" max="${r.m}" data-rb="${r.k}" value="${g.rb && g.rb[r.k] != null ? g.rb[r.k] : ''}" placeholder="/${r.m}" oninput="_pwScoreCalc()"></label>`; }).join('')}</section>
+      <section class="pj-card ux-in" style="--i:1"><div class="pp-res"><span id="pwRing">${_uxRing(0, 128, '#4f46e5', '0')}</span><div><b style="font-size:15px">Team score</b><p class="pj-mut" id="pwTot"></p></div></div>
+        <div class="pj-h" style="margin-top:12px"><b>Members</b><span class="pj-mut">individual = team × factor (0.80–1.10), max 100</span></div>
+        <table><tr><th>Student</th><th>Peer avg</th><th>Suggested</th><th>Factor</th><th>Score</th></tr>${t.members.map(m => { const pa = peer(m.id); return `<tr><td>${_pjEsc(m.name)}${m.lead ? ' <span class="ps-lead">Lead</span>' : ''}</td><td>${pa ? '⭐ ' + pa : '—'}</td><td class="pj-mut">${sug(pa == null ? null : +pa)}</td>
+          <td style="width:90px"><input type="number" step="0.05" min="0.8" max="1.1" data-f="${_pjEsc(m.id)}" value="${(g.factors || {})[m.id] || 1}" oninput="_pwScoreCalc()"></td><td><b data-ind="${_pjEsc(m.id)}">—</b></td></tr>`; }).join('')}</table>
+        ${D.peer.some(p => p.team_id === t.id && p.comment) ? `<details style="margin-top:8px"><summary>Peer comments</summary>${D.peer.filter(p => p.team_id === t.id && p.comment).map(p => `<p class="pj-mut"><b>${_pjEsc(D.names[p.student_id] || p.student_id)}:</b> ${_pjEsc(p.comment)}</p>`).join('')}</details>` : ''}
+        <label style="display:block;margin-top:10px">Feedback for the team<textarea id="pwFb" rows="3">${_pjEsc(g.feedback || '')}</textarea></label>
+        <div class="ps-row"><button class="btn btn-outline btn-sm" onclick="_pwSaveScore()">Save draft</button><button class="btn btn-accent btn-sm" onclick="_pwSaveScore(true)">${g.published_at ? 'Save & keep published' : 'Save & publish'}</button>${g.published_at ? `<button class="btn btn-outline btn-sm" onclick="_pwSaveScore(false)">Unpublish</button>` : ''}</div></section></div>`;
+}
+function _pwScoreRead(){ const o = { ms: {}, rb: {}, factors: {} }; document.querySelectorAll('[data-ms]').forEach(i => { if (i.value !== '') o.ms[i.dataset.ms] = +i.value; }); document.querySelectorAll('input[data-rb]').forEach(i => { if (i.value !== '') o.rb[i.dataset.rb] = +i.value; });
+  document.querySelectorAll('[data-f]').forEach(i => o.factors[i.dataset.f] = +i.value || 1); o.feedback = (document.getElementById('pwFb') || {}).value || ''; return o; }
+function _pwScoreCalc(){
+  const P = _pw.D.program, o = _pwScoreRead(); if (!document.getElementById('pwRing')) return;
+  const ms = P.milestones.filter(m => !m.final), mM = ms.reduce((a, m) => a + m.max, 0) || 1, mG = ms.reduce((a, m) => a + Math.min(m.max, Math.max(0, o.ms[m.k] || 0)), 0);
+  const rM = P.rubric.reduce((a, r) => a + r.m, 0) || 1, rG = P.rubric.reduce((a, r) => a + Math.min(r.m, Math.max(0, o.rb[r.k] || 0)), 0), w = P.ms_weight / 100;
+  const team = Math.round((w * mG / mM * 100 + (1 - w) * rG / rM * 100) * 10) / 10;
+  document.getElementById('pwRing').innerHTML = _uxRing(team, 128, team >= 75 ? '#10b981' : team >= 50 ? '#4f46e5' : '#f59e0b', team.toFixed(1)); _uxPlay(document.getElementById('pwRing'));
+  document.getElementById('pwTot').textContent = `Milestones ${mG}/${mM} · Rubric ${rG}/${rM}`;
+  document.querySelectorAll('[data-ind]').forEach(el => { const f = Math.max(.8, Math.min(1.1, o.factors[el.dataset.ind] || 1)); el.textContent = Math.min(100, Math.round(team * f * 10) / 10); });
+}
+function _pwSaveScore(pub){ const o = _pwScoreRead(); _pwCall('pp_grade_save', Object.assign({ team_id: _pw.team, publish: pub }, o), pub === true ? 'Saved and published' : pub === false ? 'Unpublished' : 'Draft saved', r => { if (pub === true) try { _hkConfetti(); } catch (e) {} }); }
+function _pwBoard(){
+  const D = _pw.D, P = D.program; const rows = D.teams.map(t => { const g = D.grades.find(x => x.team_id === t.id); return { t, g, s: g && g.team_score != null ? +g.team_score : null }; }).filter(r => r.s != null).sort((a, b) => b.s - a.s);
+  const top = rows.slice(0, 3), ord = [top[1], top[0], top[2]];
+  return `<div class="ps-row"><label class="pw-tog"><input type="checkbox" ${P.results_published ? 'checked' : ''} onchange="_pwCall('pp_config',{program:Object.assign({},_pw.D.program,{results_published:this.checked})},this.checked?'Students can now see the leaderboard':'Leaderboard hidden')"> Show the leaderboard to students (only published teams appear)</label></div>
+    ${rows.length ? `<div class="pw-pod">${ord.map((r, i) => r ? `<div class="p${[2, 1, 3][i]}"><div class="nm">${['🥈', '🥇', '🥉'][i]} Team ${r.t.team_no}</div><div class="col"><b data-count="${r.s}">0</b><span style="font-size:11px">${r.g.published_at ? 'published' : 'draft'}</span></div></div>` : '<div></div>').join('')}</div>
+      <table class="pw-mx"><tr><th>#</th><th>Team</th><th>Topics</th><th>Score</th><th>Status</th></tr>${rows.map((r, i) => `<tr class="ux-in" style="--i:${i}"><td><b>${i + 1}</b></td><td>Team ${r.t.team_no}</td><td>${((D.allot[r.t.id] || {}).topics || []).map(_pwChip).join('')}</td><td><b>${r.s}</b></td><td>${r.g.published_at ? '<span class="ps-f g">Published</span>' : '<span class="ps-f w">Draft</span>'}</td></tr>`).join('')}</table>`
+      : '<div class="pg2-empty"><h3>No scores yet</h3><p>Mark teams on the Scores tab.</p></div>'}`;
+}
+// ── Student project space (project workflow on a team set) ──
+let _pp = { tab: 'topics', mode: 'first', sel: null, open: null, rate: {} };
+const _ppT = n => (_pp.D.program.topics || []).find(t => t.n === +n);
+const _ppB = k => (_pp.D.program.buckets || []).find(b => b.key === k) || { color: '#4f46e5', name: '' };
+async function _ppLoad(teamId){
+  const box = document.getElementById('ppBox'); if (!box) return;
+  try { _pp.D = await CG('pp_my', { token: currentUser.token || '', team_id: teamId }); } catch (e) { box.innerHTML = ''; return; }
+  if (!_pp.D.enabled) { box.innerHTML = ''; return; }
+  const D = _pp.D; if (!_pp.sel || _pp.sel.team !== D.team.id) _pp.sel = { team: D.team.id, first: (D.pick && D.pick.first) || [], backup: (D.pick && D.pick.backup) || [], story: (D.pick && D.pick.story) || '' };
+  if (!_pp.tabSet) { _pp.tab = D.team.topics || (D.program.allot_published) ? 'milestones' : 'topics'; _pp.tabSet = 1; }
+  _ppDraw();
+}
+function _ppDraw(){
+  const box = document.getElementById('ppBox'), D = _pp.D, P = D.program, now = Date.now(); if (!box) return;
+  const next = P.milestones.find(m => _uxDue(m.due) > now), tops = D.team.topics || null;
+  const tabs = [['topics', '🎯 Topics'], ['milestones', '🚀 Milestones'], ['peer', '⭐ Peer rating'], ['results', '🏆 Results']];
+  box.innerHTML = `<section class="pp-hero ux-in"><i class="a"></i><i class="b"></i><small>${_pjEsc(D.set.name).toUpperCase()} · TEAM ${D.team.no}</small><h3>${_pjEsc(P.title)}</h3>
+      <p>${D.team.topics ? 'Your topics are final.' : P.pick_open ? (D.lead ? 'Pick one topic from each bucket for your team.' : 'Your team lead is picking the topics.') : P.allot_published ? 'Topics are allotted.' : 'Topic picking opens soon.'}</p>
+      <div style="margin-top:10px">${(tops || []).map(n => { const t = _ppT(n); return t ? `<span class="pw-tp ux-pop" style="--c:#fff;background:rgba(255,255,255,.16);color:#fff">#${t.n} ${_pjEsc(t.t)}</span>` : ''; }).join('')}</div>
+      ${next ? `<span class="pw-cd" id="ppCd" data-due="${_uxDue(next.due)}" data-l="${_pjEsc(next.k + ' ' + next.t)}">⏳ ${_pjEsc(next.k)} ${_pjEsc(next.t)} · ${_uxLeft(_uxDue(next.due) - now)}</span>` : ''}${_uxTimeline(P.milestones)}</section>
+    <div class="ux-seg pp-tabs">${tabs.map(([k, t]) => `<button class="${_pp.tab === k ? 'on' : ''}" onclick="_pp.tab='${k}';_ppDraw()">${t}</button>`).join('')}</div>
+    <div class="ux-fade" style="margin-top:12px">${{ topics: _ppTopics, milestones: _ppMilestones, peer: _ppPeer, results: _ppResults }[_pp.tab]()}</div>`;
+  _uxPlay(box); _uxTimelinePlay(box);
+  clearInterval(_pp.tick); _pp.tick = setInterval(() => { const c = document.getElementById('ppCd'); if (!c) return clearInterval(_pp.tick); c.textContent = '⏳ ' + c.dataset.l + ' · ' + _uxLeft(+c.dataset.due - Date.now()); }, 30000);
+}
+function _ppTopics(){
+  const D = _pp.D, P = D.program, final = D.team.topics || (P.allot_published && D.result_topics && D.result_topics.topics);
+  if (final && final.length) {
+    const key = 'pp_reveal_' + D.team.id; let first = false; try { first = !localStorage.getItem(key); localStorage.setItem(key, '1'); } catch (e) {}
+    if (first) setTimeout(() => { try { _hkConfetti(); } catch (e) {} }, 700);
+    return `<div class="pp-reveal">${final.map((n, i) => { const t = _ppT(n), b = t ? _ppB(t.b) : {}; return t ? `<div class="ux-flip" style="--i:${i};--c:${b.color}"><small>${_pjEsc(b.name).toUpperCase()}</small><h4>#${t.n} ${_pjEsc(t.t)}</h4><p style="margin:0 0 8px;opacity:.9">${_pjEsc(t.a)}</p>${t.du ? `<a href="${_pjEsc(t.du)}" target="_blank" rel="noopener">📦 ${_pjEsc(t.dn || 'Dataset')} ↗</a>` : _pjEsc(t.dn || '')}</div>` : ''; }).join('')}</div>
+      <p class="pj-mut" style="margin-top:10px">Teams sharing a topic work separately; faculty compares their code.</p>`;
+  }
+  const S = _pp.sel, lead = D.lead && P.pick_open, nb = P.buckets.length;
+  if (_pp.step == null) { const k = P.buckets.findIndex((b, i) => !S.first[i]); _pp.step = k < 0 ? nb : k; }
+  const st = Math.min(_pp.step, nb);
+  const steps = `<div class="pp2-steps">${P.buckets.map((b, i) => { const f = S.first[i] && _ppT(S.first[i]); return `<button class="${st === i ? 'on' : ''} ${f ? 'ok' : ''}" style="--c:${b.color}" onclick="_pp.step=${i};_ppDraw()"><span class="k">${f ? '✓' : i + 1}</span><span class="t"><small>${_pjEsc(b.name)}</small><b>${f ? '#' + f.n + ' ' + _pjEsc(f.t) : 'Not chosen'}</b></span></button>`; }).join('')}
+    <button class="${st === nb ? 'on' : ''} rv" onclick="_pp.step=${nb};_ppDraw()"><span class="k">★</span><span class="t"><small>${lead ? 'Step ' + (nb + 1) : 'Summary'}</small><b>${lead ? 'Review & save' : 'Live result'}</b></span></button></div>`;
+  if (st < nb) {
+    const b = P.buckets[st], i = st;
+    const tiles = P.topics.filter(t => t.b === b.key).map((t, k) => { const n = D.load[t.n] || 0, full = n >= P.max_per_topic, f1 = S.first[i] === t.n, f2 = S.backup[i] === t.n;
+      return `<article class="pp2-tile ux-in ${f1 ? 'f1' : f2 ? 'f2' : ''} ${full && !f1 && !f2 ? 'full' : ''}" style="--i:${k};--c:${b.color}">
+        <div class="top"><span class="no">#${t.n}</span>${f1 ? '<span class="tag">1st choice</span>' : f2 ? '<span class="tag b">Backup</span>' : ''}<span class="cap" title="${n} of ${P.max_per_topic} places taken">${Array.from({ length: P.max_per_topic }, (_, x) => `<i class="${x < n ? 'on' : ''}"></i>`).join('')}</span></div>
+        <h5>${_pjEsc(t.t)}</h5><p>${_pjEsc(t.a)}</p>
+        <div class="bot">${t.du ? `<a href="${_pjEsc(t.du)}" target="_blank" rel="noopener">📦 ${_pjEsc(t.dn || 'Dataset')}</a>` : `<span>📦 ${_pjEsc(t.dn || '')}</span>`}<span class="left">${full ? 'Full' : (P.max_per_topic - n) + ' left'}</span></div>
+        ${lead ? `<div class="act"><button class="${f1 ? 'on' : ''}" onclick="_ppPick(${i},${t.n},'first')" ${full && !f1 ? 'title="Full: pick only if a team gives it up"' : ''}>${f1 ? '✓ 1st choice' : 'Pick as 1st'}</button><button class="b ${f2 ? 'on' : ''}" onclick="_ppPick(${i},${t.n},'backup')">${f2 ? '✓ Backup' : 'Backup'}</button></div>` : ''}</article>`; }).join('');
+    return `${steps}<div class="pp2-head"><div><h4 style="--c:${b.color}"><i></i>${_pjEsc(b.name)}</h4><p class="pj-mut">${lead ? 'Pick one topic as your 1st choice and another as a backup. Grey bars show how many teams already took it (max ' + P.max_per_topic + ').' : P.pick_open ? 'Your team lead picks. Browse the topics here.' : 'Topic picking is closed right now.'}</p></div>
+        <div class="nav">${i > 0 ? `<button class="btn btn-outline btn-sm" onclick="_pp.step=${i - 1};_ppDraw()">← Back</button>` : ''}<button class="btn btn-accent btn-sm" onclick="_pp.step=${i + 1};_ppDraw()">${i + 1 < nb ? 'Next: ' + _pjEsc(P.buckets[i + 1].name.split(/[\/(]/)[0].trim()) + ' →' : (lead ? 'Review →' : 'Summary →')}</button></div></div>
+      <div class="pp2-grid">${tiles}</div>`;
+  }
+  const res = D.result_topics, ready = P.buckets.every((b, i) => S.first[i]);
+  return `${steps}<div class="pp2-review">${P.buckets.map((b, i) => { const f = S.first[i] && _ppT(S.first[i]), k = S.backup[i] && _ppT(S.backup[i]);
+      return `<section class="ux-in" style="--i:${i};--c:${b.color}"><small>${_pjEsc(b.name)}</small><b>${f ? '#' + f.n + ' ' + _pjEsc(f.t) : '— not chosen —'}</b><span>Backup: ${k ? '#' + k.n + ' ' + _pjEsc(k.t) : 'none'}</span>${lead ? `<button class="nt-link" onclick="_pp.step=${i};_ppDraw()">Change</button>` : ''}</section>`; }).join('')}</div>
+    ${lead ? `<label class="pp-f" style="margin-top:14px">Product story: how your topics become one app for one kind of user<textarea id="ppStory" rows="2" maxlength="800" oninput="_pp.sel.story=this.value" placeholder="e.g. Smart Campus: flags at-risk students, forecasts power use and reads handwritten marks">${_pjEsc(S.story)}</textarea></label>
+      <div class="ps-row"><button class="btn btn-accent" onclick="_ppSavePick(this)" ${ready ? '' : 'disabled'}>${D.pick ? 'Update choices' : 'Save choices'}</button><span class="pj-mut">${ready ? 'Topics go to teams in order of save time. Saving again moves you to the back of the queue.' : 'Choose a 1st choice in every bucket first.'}</span></div>` : ''}
+    ${res ? `<div class="pp2-live ux-in"><b>${res.topics ? '⚡ If topics were allotted right now, your team gets:' : '⚠️ No valid combination yet'}</b><div>${res.topics ? res.topics.map(n => `<span class="pw-tp" style="--c:${_ppB((_ppT(n) || {}).b).color}">#${n} ${_pjEsc((_ppT(n) || {}).t || '')}</span>`).join('') + `<span class="ps-f ${res.how === 'first choice' ? 'g' : 'w'}">${_pjEsc(res.how)}</span>` : '<span class="pj-mut">Change a choice or add backups.</span>'}</div>${D.pick ? `<small class="pj-mut">Saved ${new Date(D.pick.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>` : ''}</div>` : ''}`;
+}
+function _ppPick(bi, n, k){ const S = _pp.sel, o = k === 'first' ? 'backup' : 'first';
+  S[k] = [...S[k]]; S[k][bi] = S[k][bi] === n ? null : n; if (S[o][bi] === n) { S[o] = [...S[o]]; S[o][bi] = null; }
+  if (k === 'first' && S.first[bi] && S.backup[bi]) { const nb = _pp.D.program.buckets.length; setTimeout(() => { _pp.step = Math.min(nb, bi + 1); _ppDraw(); }, 380); }
+  _ppDraw(); }
+async function _ppSavePick(btn){ btn.disabled = true; btn.innerHTML = '<span class="ux-spin"></span>Saving…'; const S = _pp.sel, nb = _pp.D.program.buckets.length;
+  try { await CG('pp_pick', { token: currentUser.token || '', team_id: _pp.D.team.id, first: Array.from({ length: nb }, (_, i) => S.first[i] || null), backup: Array.from({ length: nb }, (_, i) => S.backup[i] || null), story: S.story }); toast('Choices saved', 'success'); _pp.step = null; _ppLoad(_pp.D.team.id); }
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = 'Save choices'; } }
+function _ppMilestones(){
+  const D = _pp.D, P = D.program, now = Date.now(); if (_pp.open == null) { const nx = P.milestones.find(m => _uxDue(m.due) > now); _pp.open = nx ? nx.k : P.milestones[P.milestones.length - 1].k; }
+  return `<div class="pp-ms">${P.milestones.map((m, i) => { const s = D.subs.find(x => x.milestone === m.k) || {}, done = !!s.at, due = _uxDue(m.due), open = _pp.open === m.k;
+    const st = done ? (s.late ? 'late' : 'ok') : '', left = due ? due - now : 0;
+    return `<div class="pp-m ux-in ${st} ${open ? 'open' : ''}" style="--i:${i}"><button onclick="_pp.open=_pp.open==='${_pjEsc(m.k)}'?'':'${_pjEsc(m.k)}';_ppDraw()" aria-expanded="${open}"><span class="pp-mk">${done ? '✓' : _pjEsc(m.k)}</span>
+        <span><b>${_pjEsc(m.k)} · ${_pjEsc(m.t)}</b><br><span class="pj-mut">${m.due ? 'Due ' + new Date(m.due + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', 11:59 PM · ' : ''}${done ? `submitted ${new Date(s.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${s.late ? ' (late)' : ''} · v${s.version}` : due ? _uxLeft(left) : ''}</span></span>
+        <span class="ps-f ${done ? (s.late ? 'w' : 'g') : left < 0 && due ? 'r' : left < 2 * 864e5 && due ? 'w' : ''}">${done ? (s.late ? 'Late' : 'Submitted') : left < 0 && due ? 'Missed' : 'Open'}</span></button>
+      <div class="body">${open ? _ppMsForm(m, s) : ''}</div></div>`; }).join('')}</div>`;
+}
+function _ppMsForm(m, s){
+  const P = _pp.D.program, left = P.ai_checks - (s.ai_count || 0), pv = s.preview;
+  return `<p style="margin:0 0 10px;font-size:13.5px">${_pjEsc(m.need)}</p><div class="pp-f">
+    <div class="pp-f3"><label>GitHub repository<input id="ppR" value="${_pjEsc(s.repo || '')}" placeholder="https://github.com/team/project"></label><label>Demo or video<input id="ppD" value="${_pjEsc(s.demo || '')}" placeholder="https://…"></label><label>Report or slides<input id="ppP" value="${_pjEsc(s.report || '')}" placeholder="https://…"></label></div>
+    <label>Summary: what you did for each topic, key findings and numbers<textarea id="ppT" rows="7" maxlength="20000">${_pjEsc(s.text || '')}</textarea></label>
+    <label>Results (results.json or a metrics table)<textarea id="ppJ" rows="3" maxlength="4000">${_pjEsc(s.results || '')}</textarea></label>
+    <label>Notes for faculty (optional)<input id="ppN" maxlength="2000" value="${_pjEsc(s.notes || '')}"></label>
+    <div class="ps-row"><button class="btn btn-accent" onclick="_ppSubmit(this,'${_pjEsc(m.k)}')">${s.at ? 'Resubmit' : 'Submit'} ${_pjEsc(m.k)}</button>
+      ${P.ai_checks ? `<button class="btn btn-outline" ${left > 0 ? '' : 'disabled'} onclick="_ppPreview(this,'${_pjEsc(m.k)}')">🤖 AI feedback before submitting</button><span class="pj-mut">${left} of ${P.ai_checks} checks left · reads your summary and GitHub repo</span>` : ''}</div>
+    <div id="ppPv">${pv ? _ppPreviewHTML(pv) : ''}</div><p class="pj-mut">Any team member can submit for the team. The last version before the deadline counts.</p></div>`;
+}
+function _ppPreviewHTML(pv){ const c = pv.readiness === 'Ready' ? '#10b981' : pv.readiness === 'Not ready' ? '#ef4444' : '#f59e0b';
+  return `<div class="pw-ai ux-pop" style="margin-top:6px"><div class="pj-h"><b>🤖 ${_pjEsc(pv.readiness)}</b><span class="ps-f" style="background:${c}22;color:${c}">${pv.repo_read ? 'repo read' : 'repo not read'}</span></div>
+    ${pv.missing.length ? `<b class="pj-mut">Missing</b><ul class="pw-ul">${pv.missing.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul>` : ''}${pv.tips.length ? `<b class="pj-mut">Tips</b><ul class="pw-ul">${pv.tips.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul>` : ''}</div>`; }
+const _ppForm = () => ({ repo: document.getElementById('ppR').value, demo: document.getElementById('ppD').value, report: document.getElementById('ppP').value, text: document.getElementById('ppT').value, results: document.getElementById('ppJ').value, notes: document.getElementById('ppN').value });
+async function _ppSubmit(btn, k){ btn.disabled = true; btn.innerHTML = '<span class="ux-spin"></span>Submitting…';
+  try { const r = await CG('pp_submit', Object.assign({ token: currentUser.token || '', team_id: _pp.D.team.id, milestone: k }, _ppForm())); toast(r.late ? 'Submitted (after the deadline)' : 'Submitted 🎉', 'success'); if (!r.late) try { _hkConfetti(); } catch (e) {} _ppLoad(_pp.D.team.id); }
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = 'Submit ' + k; } }
+async function _ppPreview(btn, k){ btn.disabled = true; btn.innerHTML = '<span class="ux-spin"></span>AI is reading your work…';
+  try { const r = await CG('pp_preview', Object.assign({ token: currentUser.token || '', team_id: _pp.D.team.id, milestone: k }, _ppForm())); document.getElementById('ppPv').innerHTML = _ppPreviewHTML(r.preview);
+    const s = _pp.D.subs.find(x => x.milestone === k); if (s) { s.preview = r.preview; s.ai_count = (s.ai_count || 0) + 1; } else _pp.D.subs.push({ milestone: k, preview: r.preview, ai_count: 1 });
+    btn.textContent = r.left > 0 ? `🤖 AI feedback (${r.left} left)` : 'No AI checks left'; btn.disabled = r.left <= 0; }
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = '🤖 AI feedback before submitting'; } }
+function _ppPeer(){
+  const D = _pp.D, P = D.program, mates = ((window._pjData && window._pjData.members) || []).filter(m => String(m.id) !== String(D.me));
+  if (!P.peer_open) return '<div class="pg2-empty"><h3>Peer rating is closed</h3></div>';
+  const r = Object.assign({}, (D.peer && D.peer.ratings) || {}, _pp.rate);
+  const lab = ['', 'Did very little', 'Below expectations', 'Fair share', 'Strong contributor', 'Carried key parts'];
+  return `<section class="pj-card ux-in"><div class="pj-h"><b>Rate your teammates</b><span class="pj-mut">private · only faculty sees ratings · they guide each member's contribution factor</span></div>
+    ${mates.map((m, i) => `<div class="ps-row ux-in" style="--i:${i};justify-content:space-between;border-bottom:1px solid var(--pBorder,#e8eaf2);padding-bottom:8px"><span>${_pjAvatar(m, i, 30)} <b>${_pjEsc(m.name)}</b></span>
+      <span class="pp-stars" role="radiogroup" aria-label="Rating for ${_pjEsc(m.name)}">${[1, 2, 3, 4, 5].map(v => `<button class="${(r[m.id] || 0) >= v ? 'on' : ''}" role="radio" aria-checked="${r[m.id] === v}" aria-label="${v} – ${lab[v]}" onclick="_pp.rate['${_pjEsc(m.id)}']=${v};_ppDraw()">★</button>`).join('')}</span>
+      <span class="pj-mut" style="min-width:130px">${r[m.id] ? lab[r[m.id]] : 'Not rated'}</span></div>`).join('') || '<div class="pj-empty">No teammates to rate</div>'}
+    <label class="pp-f" style="margin-top:10px">Comment for faculty (optional)<textarea id="ppC" rows="2" maxlength="600">${_pjEsc((D.peer && D.peer.comment) || '')}</textarea></label>
+    <div class="ps-row"><button class="btn btn-accent" onclick="_ppSavePeer(this)">Save ratings</button>${D.peer ? `<span class="pj-mut">Saved ${new Date(D.peer.at).toLocaleString('en-IN')}</span>` : ''}</div></section>`;
+}
+async function _ppSavePeer(btn){ btn.disabled = true; const ratings = Object.assign({}, (_pp.D.peer && _pp.D.peer.ratings) || {}, _pp.rate);
+  try { await CG('pp_peer', { token: currentUser.token || '', team_id: _pp.D.team.id, ratings, comment: document.getElementById('ppC').value }); toast('Ratings saved', 'success'); _pp.rate = {}; _ppLoad(_pp.D.team.id); }
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; } }
+function _ppResults(){
+  const D = _pp.D, P = D.program, R = D.results;
+  const mine = R ? `<section class="pj-card ux-in"><div class="pp-res">${_uxRing(R.team, 140, '#4f46e5', R.team)}<div><b style="font-size:16px">Team score</b><p class="pj-mut">Your score: <b style="color:#4f46e5;font-size:18px" data-count="${R.mine}">0</b> / 100 (team score × your contribution factor)</p>
+      ${P.milestones.filter(m => !m.final).map((m, i) => `<div class="pw-crit"><span>${_pjEsc(m.k)} ${_pjEsc(m.t)}<div class="ux-bar"><i style="width:${((R.ms || {})[m.k] || 0) / m.max * 100}%;--i:${i}"></i></div></span><b>${(R.ms || {})[m.k] ?? '—'}/${m.max}</b></div>`).join('')}
+      ${P.rubric.map((r, i) => `<div class="pw-crit"><span>${_pjEsc(r.t)}<div class="ux-bar"><i style="width:${((R.rb || {})[r.k] || 0) / r.m * 100}%;--i:${i + 4};--bc:linear-gradient(90deg,#0f8a90,#22d3ee)"></i></div></span><b>${(R.rb || {})[r.k] ?? '—'}/${r.m}</b></div>`).join('')}</div></div>
+      ${R.feedback ? `<div class="pw-ai" style="margin-top:10px"><b>💬 Faculty feedback</b><p style="margin:6px 0 0">${_pjEsc(R.feedback)}</p></div>` : ''}</section>`
+    : '<div class="pg2-empty"><h3>Results are not published yet</h3><p>Faculty publishes each team\'s marks after the final review.</p></div>';
+  const b = D.board || [], top = b.slice(0, 3), ord = [top[1], top[0], top[2]];
+  const board = b.length ? `<section class="pj-card ux-in" style="margin-top:14px;--i:2"><div class="pj-h"><b>🏆 Leaderboard</b><span class="pj-mut">published teams</span></div>
+      <div class="pw-pod">${ord.map((r, i) => r ? `<div class="p${[2, 1, 3][i]}"><div class="nm">${['🥈', '🥇', '🥉'][i]} Team ${r.team_no}${r.team_id === D.team.id ? ' (you)' : ''}</div><div class="col"><b data-count="${r.score}">0</b></div></div>` : '<div></div>').join('')}</div>
+      <table class="pw-mx"><tr><th>#</th><th>Team</th><th>Topics</th><th>Score</th></tr>${b.map((r, i) => `<tr style="${r.team_id === D.team.id ? 'outline:2px solid #4f46e5;outline-offset:-2px' : ''}"><td><b>${i + 1}</b></td><td>Team ${r.team_no}</td><td>${(r.topics || []).map(n => `<span class="pw-tp" style="--c:${_ppB((_ppT(n) || {}).b).color}">#${n}</span>`).join('')}</td><td><b>${r.score}</b></td></tr>`).join('')}</table></section>` : '';
+  return mine + board;
+}
+// ── Student "Project" page: the project space of the team(s) whose set has the workflow on ──
+function _ppEmpty(icon, title, text, detail){
+  return `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5"><section class="pp-hero ux-in"><i class="a"></i><i class="b"></i><small>PROJECT</small><h3>${icon} ${_pjEsc(title)}</h3><p>${_pjEsc(text)}</p>${detail ? `<p style="margin-top:8px;font-size:12px;opacity:.7">${_pjEsc(detail)}</p>` : ''}</section></div>`;
+}
+async function renderStudentPml(){
+  const el = document.getElementById('studentContent'), tok = currentUser.token || '';
+  el.innerHTML = `<div class="pg2">${_uxSkel(3)}</div>`;
+  let d; try { d = await CG('pset_student', { token: tok }); }
+  catch (e) { el.innerHTML = _ppEmpty('🛠️', 'The project space is being set up', 'Your faculty is switching it on. Check back soon.', e.message); return; }
+  const teams = d.teams || [];
+  if (!teams.length) { el.innerHTML = _ppEmpty('👥', 'You are not in a project team yet', (d.open && d.open.length) ? 'Team forming is open: go to the Team page to propose a team or accept an invitation.' : 'Your coordinator adds you to a team. Your topics, milestones and results will appear here.'); return; }
+  const res = await Promise.all(teams.map(t => CG('pp_my', { token: tok, team_id: t.team_id }).then(r => ({ t, r })).catch(() => ({ t, r: null }))));
+  const on = res.filter(x => x.r && x.r.enabled);
+  if (!on.length) { el.innerHTML = _ppEmpty('🧪', 'Your project has not started yet', 'Faculty turns on the project workflow for your team set. Then you will pick topics, submit milestones and see your results here.'); return; }
+  const cur = on.find(x => x.t.team_id === window._ppSel) || on[0]; window._ppSel = cur.t.team_id;
+  try { window._pjData = await CG('proj_my', { token: tok, team_id: cur.t.team_id }); } catch (e) {}
+  const sw = on.length > 1 ? `<div class="ps-sw"><span class="pj-mut">Your projects</span>${on.map((x, i) => `<button class="ps-chip ux-in ux-lift ${x.t.team_id === cur.t.team_id ? 'on' : ''}" style="--i:${i}" onclick="window._ppSel=${x.t.team_id};_pp.tabSet=0;renderStudentPml()"><span>${_psK(x.t.kind)[0]}</span><b>${_pjEsc(x.t.set_name)}</b><small>Team ${x.t.team_no}${x.t.lead ? ' · you lead' : ''}</small></button>`).join('')}</div>` : '';
+  el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5">${sw}<div id="ppBox"></div></div>`;
+  _ppLoad(cur.t.team_id);
 }
 async function _pjAdminOpen(id, refresh){
   const el = document.getElementById('adminContent');
@@ -20515,7 +21274,7 @@ function _hkRenderTab(){ const box = document.getElementById('hkTab'); if (!box 
   document.querySelectorAll('.hk-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === _hkTab)); }
 async function renderStudentHackathon(soft){
   const el = document.getElementById('studentContent');
-  let d; try { d = await CG('hack_get', { token: currentUser.token || '' }); } catch (e) { if (!soft) el.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h3>Could not load the hackathon</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
+  let d; try { d = await CG('hack_get', { token: currentUser.token || '', fresh: !soft }); } catch (e) { if (!soft) el.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h3>Could not load the hackathon</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
   _hkData = d; _hkPops(d.feed);
   if (!d.event) { el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5"><div class="pg2-empty"><div class="pg2-ei">⚡</div><h3>No hackathon right now</h3><p>When your coordinator announces one, it appears here with a live countdown.</p></div></div>`; return; }
   const ev = d.event, p = d.entry && d.entry.problem ? _hkProblem(d.entry.problem) : null, prog = d.entry ? d.entry.progress : 0;
@@ -20544,7 +21303,7 @@ async function renderStudentHackathon(soft){
   clearInterval(_hkTimer);
   _hkTimer = setInterval(() => { if (studentSection !== 'hackathon' || !document.getElementById('hkHero')) { clearInterval(_hkTimer); return; } _hkTick(); }, 1000);
   clearInterval(window._hkPoll);
-  window._hkPoll = setInterval(() => { if (studentSection !== 'hackathon' || !document.getElementById('hkHero')) { clearInterval(window._hkPoll); return; } if (!document.hidden && !document.querySelector('.hk-rev') && !(document.getElementById('hkRail') || {}).dataset?.lock) renderStudentHackathon(true); }, 10000);
+  window._hkPoll = setInterval(() => { if (studentSection !== 'hackathon' || !document.getElementById('hkHero')) { clearInterval(window._hkPoll); return; } if (!document.hidden && !document.querySelector('.hk-rev') && !(document.getElementById('hkRail') || {}).dataset?.lock) renderStudentHackathon(true); }, 30000);
 }
 function _hkRing(pct){ const r = 46, c = 2 * Math.PI * r; return `<div class="hk-ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
   <circle cx="60" cy="60" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s"/></svg><b>${pct}%</b><small>progress</small></div>`; }
@@ -20639,7 +21398,7 @@ async function _hkAdminLoad(soft){
     <div id="hkGrid"></div><div id="hkCell"></div>`;
   _hkAdminTab();
   clearInterval(window._hkAPoll);
-  window._hkAPoll = setInterval(() => { if (!document.getElementById('hkGrid')) { clearInterval(window._hkAPoll); return; } if (!document.hidden) _hkAdminLoad(true); }, 10000);
+  window._hkAPoll = setInterval(() => { if (!document.getElementById('hkGrid')) { clearInterval(window._hkAPoll); return; } if (!document.hidden) _hkAdminLoad(true); }, 20000);
 }
 async function _hkSaveEvent(patch, feed, msg){
   const ev = _hkA.data.event;
@@ -20862,7 +21621,7 @@ function _hkProjector(){
         return `<div class="hkP-l" style="--i:${i}"><span class="hk-rk">${i + 1}</span><b>${_pjEsc((t.team || {}).name)}${live ? ' <i class="hk-dot"></i>' : ''}</b><span>${p ? p.icon + ' ' + _pjEsc(p.title) : ''}</span>
           <div class="hk-track"><i style="width:${t.progress}%;background:${p ? p.color : '#6366f1'}"></i><em style="left:${t.progress}%">${p ? p.icon : '🚀'}</em></div><b>${t.progress}%</b></div>`; }).join('')}</div>
       <div class="hkP-f">${_hkTicker(dd.feed)}</div>`; };
-  draw(); clearInterval(window._hkPT); window._hkPT = setInterval(() => { if (!document.getElementById('hkProj')) return clearInterval(window._hkPT); _hkAdminLoad(true).then(draw); }, 5000);
+  draw(); clearInterval(window._hkPT); window._hkPT = setInterval(() => { if (!document.getElementById('hkProj')) return clearInterval(window._hkPT); _hkAdminLoad(true).then(draw); }, 15000);
 }
 
 // Project teams and the hackathon are for PGCP-BDA only (11 Dec 2026). Students of other
@@ -20878,12 +21637,15 @@ function _bdaAllowed(){
 }
 function _bdaNavApply(){
   const ok = _bdaAllowed();
-  document.querySelectorAll('.student-nav-btn[data-section="project"],.student-nav-btn[data-section="hackathon"]').forEach(b => { b.style.display = ok ? '' : 'none'; });
-  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'projects\')"]').forEach(i => { const sec = i.closest('.sidebar-section'); if (sec) sec.style.display = ok ? '' : 'none'; });
+  // Team sets and project work are course-wise (every course, inside a batch); only the Hackathon stays BDA-only.
+  document.querySelectorAll('.student-nav-btn[data-section="project"],.student-nav-btn[data-section="pml"]').forEach(b => { b.style.display = ''; });
+  document.querySelectorAll('.student-nav-btn[data-section="hackathon"]').forEach(b => { b.style.display = ok ? '' : 'none'; });
+  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'projects\')"]').forEach(i => { const sec = i.closest('.sidebar-section'); if (sec) sec.style.display = ''; });
+  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'hackathon\')"]').forEach(i => { i.style.display = ok ? '' : 'none'; });
   return ok;
 }
 async function studentNav(section) {
-  if ((section === 'project' || section === 'hackathon') && !_bdaNavApply()) section = 'modules'; else _bdaNavApply();
+  if (section === 'hackathon' && !_bdaNavApply()) section = 'modules'; else _bdaNavApply();
   studentSection = section;
   document.documentElement.style.zoom = ''; // restore fit-to-screen zoom (removed by the coding solve overlay)
   // Highlight active nav btn
@@ -20913,6 +21675,7 @@ async function studentNav(section) {
     interview:   renderStudentInterview,
     qbank:      renderStudentQBank,
     project:     renderStudentProject,
+    pml:         renderStudentPml,
     hackathon:   renderStudentHackathon,
   };
   try {
