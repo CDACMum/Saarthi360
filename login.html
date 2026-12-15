@@ -2515,7 +2515,7 @@ button.mic-tile:not(:disabled){cursor:pointer;transition:transform .2s}button.mi
 .mic-mini{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#10b981,#0ea5e9);animation:miGlow 2.4s ease-in-out infinite;--c:#10b981}.mic-mini:focus-visible{outline:2px solid #10b981}
 .mic-box ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.mic-box li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--text,#0f1222) 4%,transparent);animation:miUp .4s ease both}
 .mic-box li:nth-child(2){animation-delay:.05s}.mic-box li:nth-child(3){animation-delay:.1s}.mic-box li:nth-child(4){animation-delay:.15s}.mic-box li:nth-child(5){animation-delay:.2s}
-.mic-box li b{display:block;font-size:13px}.mic-box li small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mic-box li b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35}.plc-aiq-sc.na{background:#94a3b8;color:#fff}.mic-box li small{font-size:11.5px;color:var(--text3,#6b7190)}
 .mic-sub{display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;gap:10px;align-items:center;font-size:13px;padding:5px 0}.mic-sub i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text,#0f1222) 10%,transparent);overflow:hidden}
 .mic-sub u{display:block;height:100%;border-radius:99px;transform-origin:left;animation:miGrow 1s cubic-bezier(.22,1,.36,1) .3s both}.mic-sub span{font-weight:800;font-size:12.5px;white-space:nowrap}
 .mic-tips{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#6366f1 8%,transparent)}.mic-tips h6{margin:0 0 4px;font-size:12.5px}.mic-tips ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
@@ -2523,6 +2523,51 @@ button.mic-tile:not(:disabled){cursor:pointer;transition:transform .2s}button.mi
 .mic-alert{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fef3c7;color:#78350f;font-size:13px}.mic-alert small{opacity:.75}
 .mic-first{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#6366f1 8%,transparent);font-size:13px}
 @media(max-width:860px){.mic-tiles{grid-template-columns:repeat(2,1fr)}.mic-grid{grid-template-columns:1fr}.mic-cta{align-items:stretch;width:100%}}
+/* Interview insights (staff) + faculty tasks (student) · 15 Dec 2026 */
+.pin{padding:18px 20px}.pin-h h4{margin:0 0 2px}.pin-h .d{margin:0}
+.pin-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--text,#0f1222) 7%,transparent);width:max-content;max-width:100%;overflow-x:auto;margin:12px 0 14px}
+.pin-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;color:var(--text2,#55607a);white-space:nowrap}.pin-tabs button.on{background:var(--card,#fff);color:var(--text,#0f1222);box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}.pin-tabs button:focus-visible{outline:2px solid #7c3aed}
+.pin-empty{padding:22px;border-radius:14px;border:1.5px dashed var(--border,#e5e7f0);text-align:center;color:var(--text3,#6b7190);font-size:13.5px}
+.pin-weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.pin-wk{padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--border,#e5e7f0);display:flex;flex-direction:column;gap:6px;animation:miUp .4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*50ms)}
+.pin-wk .t{display:flex;justify-content:space-between;gap:8px}.pin-wk .t b{font-size:13.5px}.pin-wk .t span{font-weight:800;font-size:13px}.pin-wk small{font-size:11.5px;color:var(--text3,#6b7190)}
+.pin-wk .bar,.pin-t .bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text,#0f1222) 9%,transparent);overflow:hidden}.pin-wk .bar i,.pin-t .bar i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:miGrow .9s cubic-bezier(.22,1,.36,1) .2s both}
+.pin-t .bar i{background:linear-gradient(90deg,#10b981,#0ea5e9)}
+.pin-sub{margin:16px 0 8px;font-size:13px}
+.pin-hm-wrap{overflow:auto;max-height:420px;border:1px solid var(--border,#e5e7f0);border-radius:14px}
+.pin-hm{border-collapse:collapse;width:100%;font-size:12.5px}.pin-hm th{position:sticky;top:0;background:var(--card,#fff);padding:8px 6px;font-size:11px;text-align:center;white-space:nowrap;color:var(--text3,#6b7190);z-index:1}
+.pin-hm th:first-child,.pin-hm td.nm{text-align:left;position:sticky;left:0;background:var(--card,#fff);padding-left:12px;white-space:nowrap}.pin-hm td{padding:4px 6px;text-align:center;border-top:1px solid var(--border,#eef0f6)}
+.pin-hm .cell{display:inline-block;min-width:34px;padding:4px 0;border-radius:8px;font-weight:800;color:#fff;background:var(--c)}.pin-hm .na{color:var(--text3,#9aa1bd)}
+.pin-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11.5px;color:var(--text3,#6b7190)}.pin-legend span{display:inline-flex;gap:5px;align-items:center}.pin-legend i{width:10px;height:10px;border-radius:3px}.pin-legend small{margin-left:auto}
+.pin-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.pin-bar .d{flex:1;margin:0;font-size:13px}
+.pin-chip{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--border,#e5e7f0)}.pin-chip em{font-style:normal;font-size:11px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--text,#0f1222) 9%,transparent);margin-left:4px}
+.pin-chip.on{background:#4f46e5;color:#fff;border-color:#4f46e5}.pin-chip.on em{background:rgba(255,255,255,.25)}.pin-chip:focus-visible{outline:2px solid #7c3aed}
+.pin-mini{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;background:#4f46e5;white-space:nowrap;align-self:flex-start}.pin-mini:disabled{opacity:.6}.pin-mini:focus-visible{outline:2px solid #7c3aed}
+.pin-mini.ghost{background:none;color:var(--text,#0f1222);border:1px solid var(--border,#e5e7f0)}.pin-mini.hot{background:linear-gradient(135deg,#e11d48,#7c3aed)}
+.pin-rv{display:flex;flex-direction:column;gap:6px}.pin-rvr{display:grid;grid-template-columns:minmax(180px,1.3fr) 1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--border,#e5e7f0);background:var(--card,#fff)}
+.pin-rvr .who b{display:block;font-size:13.5px}.pin-rvr small{font-size:11.5px;color:var(--text3,#6b7190)}.pin-rvr .fl{display:flex;flex-wrap:wrap;gap:4px}.pin-rvr .fl span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e}
+.pin-rvr .sc{text-align:right}.pin-rvr .sc b{display:block;font-size:18px}.pin-rvr .ac{display:flex;gap:6px}
+.pin-rvr .adj[hidden]{display:none}.pin-rvr .adj{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;border-top:1px dashed var(--border,#e5e7f0)}.pin-rvr .adj input{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--border,#e3e6f0);background:var(--card,#fff);color:var(--text,#0f1222)}
+.pin-rvr .adj input[type=number]{width:70px;margin:0 4px}.pin-rvr .adj .note{flex:1;min-width:220px}.pin-rvr .adj small{width:100%}
+.pin-tasks{display:flex;flex-direction:column;gap:10px}.pin-t{padding:14px 16px;border-radius:16px;border:1px solid var(--border,#e5e7f0);background:var(--card,#fff);animation:miUp .4s ease both}.pin-t.closed{opacity:.65}
+.pin-t header{display:flex;justify-content:space-between;gap:10px}.pin-t header b{font-size:14.5px;display:block}.pin-t header small{font-size:12px;color:var(--text3,#6b7190)}.pin-t .late{color:#dc2626;font-weight:800}.pin-t .acts{display:flex;gap:6px;align-items:flex-start}
+.pin-closed{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e5e7eb;color:#374151}
+.pin-t .prog{display:flex;gap:10px;align-items:center;margin:10px 0 4px}.pin-t .prog .bar{flex:1}.pin-t .prog span{font-size:12.5px;white-space:nowrap}
+.pin-t details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:6px}
+.pin-who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.pin-who h6{margin:0 0 6px;font-size:12.5px}.pin-pp{all:unset;display:inline-block;margin:0 4px 4px 0;padding:3px 9px;border-radius:999px;font-size:12px;background:color-mix(in srgb,var(--text,#0f1222) 7%,transparent)}
+button.pin-pp{cursor:pointer}.pin-pp.ok{background:#dcfce7;color:#14532d}
+.pin-sl table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}.pin-sl th{font-size:11px;color:var(--text3,#6b7190);text-align:left;padding:6px}.pin-sl td{padding:6px;border-top:1px solid var(--border,#eef0f6)}.pin-sl td small{display:block;color:var(--text3,#6b7190);font-size:11px}
+.pin-sl tr.inel{opacity:.5}.pin-link{all:unset;cursor:pointer;color:#6366f1;font-weight:800}
+.pin-form{padding:16px;border-radius:16px;border:1.5px solid #8b5cf6;background:color-mix(in srgb,#8b5cf6 5%,var(--card,#fff));margin-bottom:12px}.pin-form h5{margin:0 0 10px;font-size:14.5px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.pin-grid label,.pin-grid>div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700}.pin-grid .wide{grid-column:1/-1}.pin-grid .lbl{font-size:12.5px}
+.pin-grid input,.pin-grid select,.pin-grid textarea{font:inherit;font-weight:400;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--border,#e3e6f0);background:var(--card,#fff);color:var(--text,#0f1222)}
+.pin-pills{display:flex;flex-wrap:wrap;gap:5px}.pin-pill{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border,#e5e7f0)}.pin-pill.on{background:#4f46e5;color:#fff;border-color:#4f46e5}.pin-pill:focus-visible{outline:2px solid #7c3aed}
+@media(max-width:800px){.pin-rvr{grid-template-columns:1fr auto}.pin-who{grid-template-columns:1fr}}
+.mic-tasks{margin-top:14px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#f59e0b 9%,var(--card,#fff));border:1px solid color-mix(in srgb,#f59e0b 35%,transparent)}.mic-tasks h5{margin:0 0 8px;font-size:14px}
+.mic-task{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--card,#fff);margin-top:6px;animation:miUp .4s ease both;animation-delay:calc(var(--i)*60ms)}.mic-task .ic{font-size:20px}.mic-task .tx{flex:1;min-width:0}.mic-task .tx b{display:block;font-size:13.5px}.mic-task .tx small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mic-task .due{font-size:11.5px;font-weight:800;color:var(--text3,#6b7190)}.mic-task .due.soon{color:#dc2626}.mic-task.done{opacity:.85}.mic-tdone{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:#047857;padding:6px 10px;border-radius:10px;background:#d1fae5}
+.mi3-taskban{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin-bottom:12px;background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(225,29,72,.2));border:1px solid rgba(245,158,11,.5);animation:miPop .4s ease both}
+.mi3-taskban b{display:block;font-size:13.5px}.mi3-taskban small{font-size:11.5px;color:#fde68a}.mi3-taskban button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:700;color:#cdd1e4}
 /* ── v8c lobby: full screen, Trisha's office ── */
 #plcAiRoom:has(.mi3){padding:0!important;max-width:none!important;margin:0!important}
 .mi3{position:fixed;inset:0;width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);grid-template-rows:auto 1fr;gap:16px 18px;padding:14px 18px 18px;box-sizing:border-box;color:#f1f2fa;overflow:clip;font-size:14px;isolation:isolate;--text:#f1f2fa;--text2:#cdd1e4;--text3:#9aa1bd;--card:rgba(17,20,38,.72);--border:rgba(255,255,255,.12)}
@@ -28382,6 +28427,7 @@ async function renderAdminPlacement() {
       ${settingsCard}
     </div>
     ${role === 'faculty' ? '' : '<div id="plcFacultyCard" class="plc-card" style="margin-bottom:16px"><div class="spinner"></div></div>'}
+    <div id="plcInsights" class="plc-card pin" style="margin-bottom:16px"></div>
     <div class="plc-card" style="padding:6px 6px 0;overflow:auto;max-height:72vh">
       <table class="plc-tbl"><thead><tr>
         <th onclick="window._plcSort='name';renderAdminPlacement()">Student</th>
@@ -28622,7 +28668,7 @@ function _plcSolvedFor(rows, cfg, bid) {
 }
 
 // ── Readiness index with mock mode ──
-function _plcAiPct(a) { return a && a.data ? (+a.data.pct || 0) : null; }
+function _plcAiPct(a) { return a && a.data ? (a.data.override && a.data.override.pct != null ? +a.data.override.pct : (+a.data.pct || 0)) : null; }
 function _plcPRI(P, sv, reviews, cfg) {
   if (typeof sv === 'number') sv = { n: sv, target: cfg.codingTarget || 25 };
   const w = _plcWeights(cfg), mode = cfg.mockMode || 'ai';
@@ -28695,11 +28741,12 @@ const MI_TYPES = [
   { k: 'drill',   ic: '🎯',   t: 'Fix my gaps',       d: 'A quick round on the points you missed last time', m: '~5 min' },
 ];
 const MI_ROUND_TAG = { tech: '🧑‍💻 TECHNICAL ROUND', hr: '🤝 HR ROUND', project: '📁 PROJECT DEEP-DIVE', jd: '💼 JOB DESCRIPTION ROUND', drill: '🎯 GAP DRILL' };
-function _miGaps(revs) {   // same rule as the server: recent spoken answers below 7, newest first, max 5
+const _miAnswered = it => !!(it && ((String(it.answer || '').replace(/^\(no[^)]*\)$/i, '').trim().split(/\s+/).filter(Boolean).length >= 3) || String(it.code || '').trim().length > 15));
+function _miGaps(revs) {   // recent answers below 7, newest first, max 5; questions that were really answered come first
   const out = [], seen = new Set();
   (revs || []).filter(r => r.kind === 'ai_mock' || r.kind === 'ai_practice').sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 5)
-    .forEach(r => ((r.data || {}).items || []).forEach(it => { if (out.length < 5 && !it.lang && +it.score < 7 && it.q && !seen.has(it.q)) { seen.add(it.q); out.push(it); } }));
-  return out;
+    .forEach(r => ((r.data || {}).items || []).forEach(it => { if (!it.lang && +it.score < 7 && it.q && !seen.has(it.q)) { seen.add(it.q); out.push(it); } }));
+  return out.filter(_miAnswered).concat(out.filter(it => !_miAnswered(it))).slice(0, 5);
 }
 // ── 10-second device check: microphone level, server round-trip, voice support ──
 function _miDevChips(r) {
@@ -28749,7 +28796,7 @@ function _miType(k) {
   if (dt) dt.textContent = { tech: 'Your role', project: 'Which project?', jd: 'Which job?', hr: 'HR round', drill: 'Your gaps' }[k];
   if (!p) return; if (S._last !== k) { _miSwap(p); _miSwap(dt); if (S._last) _miType_say(MI_SAY[k]); } S._last = k;
   if (k === 'tech') {
-    const r = PLC_ROLES.find(x => x.c === window._miRole0) || PLC_ROLES[0];
+    const r0 = PLC_ROLES.find(x => x.c === window._miRole0) || PLC_ROLES[0], r = (S.task && window._miTaskAreas) ? Object.assign({}, r0, { a: window._miTaskAreas }) : r0;
     p.innerHTML = `<div id="plcAiRole" class="mi-pills">${PLC_ROLES.map(x => `<button type="button" class="mi-pill plc-tgl ${x.c === r.c ? 'on' : ''}" data-r="${x.c}" onclick="window._miRole0='${x.c}';_plcAiRolePick(this);_miSubjSum()">${x.ic} ${escHtml(x.n)}</button>`).join('')}</div>
       <details class="mi2-subj"><summary><span id="miSubjSum"></span><em>Change subjects</em></summary>
         <div id="plcAiDom" class="mi-pills" style="margin-top:8px">${PLC_AI_AREAS.map(a => `<button type="button" class="mi-pill plc-tgl ${r.a.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on');_miSubjSum()">${escHtml(a.n)}</button>`).join('')}</div></details>`;
@@ -28951,12 +28998,12 @@ async function _plcAiOpen(pre) {
   const practiceOn = am.practice !== false, revs = window._plcRevs || [];
   try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
   const gaps = _miGaps(revs), rec = _miRecommend(gaps, revs);
-  window._plcAiSel = Object.assign({ psrc: 'team', ctype: 'any', jdPick: -1 }, window._plcAiSel || {}, { round: MI_TYPES.some(t => t.k === pre) ? pre : rec.k, mode: practiceOn ? 'practice' : 'graded' });
+  window._plcAiSel = Object.assign({ psrc: 'team', ctype: 'any', jdPick: -1 }, window._plcAiSel || {}, { round: MI_TYPES.some(t => t.k === pre) ? pre : rec.k, mode: (window._plcAiSel && window._plcAiSel.task) ? window._plcAiSel.mode : (practiceOn ? 'practice' : 'graded') });
   if (!window._miGh) try { window._miGh = localStorage.getItem('miGh') || ''; } catch (e) {}
   const role0 = _plcDefaultRole(_plcBatchCourseCode(currentUser.batch_id));
   window._miRoleAreas = (PLC_ROLES.find(r => r.c === role0) || {}).a || mine; window._miRole0 = window._miRole0 || role0;
   const ai = revs.filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && r.data).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
-  const best = ai.length ? Math.max(...ai.map(r => +r.data.pct || 0)) : null, last = ai[0] ? +ai[0].data.pct || 0 : null;
+  const best = ai.length ? Math.max(...ai.map(r => _plcAiPct(r))) : null, last = ai[0] ? _plcAiPct(ai[0]) : null;
   const first = String(currentUser.name || '').split(' ')[0] || 'there', pn = escHtml(am.panelistName || 'Trisha'), RT = MI_TYPES.find(t => t.k === rec.k);
   const office = typeof PLC_TRISHA_OFFICE === 'string' ? PLC_TRISHA_OFFICE : (typeof PLC_PAN_IMG === 'string' ? PLC_PAN_IMG : '');
   const seg = (g, v, t) => `<button type="button" class="mi-seg-b" data-g="${g}" data-v="${v}" onclick="_miSet(this)">${t}</button>`;
@@ -28979,10 +29026,11 @@ async function _plcAiOpen(pre) {
         <button type="button" class="mi2-rec mi3-rec" style="--c:${MI_COL[rec.k]}" onclick="_miType('${rec.k}');document.getElementById('plcAiGo').focus()"><small>⚡ RECOMMENDED</small><b>${RT.ic} ${RT.t}</b><span>${escHtml(rec.why)}</span></button>
       </div>
       ${ai.length ? `<div class="mi3-hist"><span class="mi3-hist-h">📜 Your interviews</span><div class="mi3-hist-l">${ai.slice(0, 12).map(r => { const d = r.data || {}, T = MI_TYPES.find(t => t.k === (d.round || 'tech')) || MI_TYPES[0];
-        return `<button type="button" class="mi3-h ${(+d.pct || 0) >= 70 ? 'hi' : (+d.pct || 0) >= 50 ? 'mid' : 'lo'}" onclick='_miOpenRep(${JSON.stringify(String(r.id))})'><b>${+d.pct || 0}%</b><span>${T.ic} ${T.t}</span><small>${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${r.kind === 'ai_mock' ? 'graded' : 'practice'}</small></button>`; }).join('')}</div></div>`
+        return `<button type="button" class="mi3-h ${(_plcAiPct(r)) >= 70 ? 'hi' : (_plcAiPct(r)) >= 50 ? 'mid' : 'lo'}" onclick='_miOpenRep(${JSON.stringify(String(r.id))})'><b>${_plcAiPct(r)}%</b><span>${T.ic} ${T.t}</span><small>${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${r.kind === 'ai_mock' ? 'graded' : 'practice'}</small></button>`; }).join('')}</div></div>`
         : `<div class="mi3-hist"><span class="mi3-hist-h">📜 Your interviews</span><span class="mi3-hist-e">${window._plcRevErr ? '⚠️ Could not load your earlier interviews right now (they are safe). ' + escHtml(window._plcRevErr) : 'Your first interview will appear here.'}</span></div>`}
     </section>
     <aside class="mi3-panel mi2-main">
+      ${window._plcAiSel.task ? `<div class="mi3-taskban" id="miTaskBan"><span style="font-size:22px">${window._plcAiSel.taskKind === 'drive' ? '🏢' : '📌'}</span><div><b>${escHtml(window._plcAiSel.taskTitle || 'Assigned interview')}</b><small>Set by your faculty: type, subjects and mode are fixed for this one.</small></div><button onclick="_miTaskOff()">Not now ✕</button></div>` : ''}
       <div class="mi2-h">Pick an interview</div>
       <div class="mi3-types" role="radiogroup">${MI_TYPES.map(t => { const off = t.k === 'drill' && !gaps.length;
         return `<button type="button" role="radio" class="mi-type mi3-type" style="--c:${MI_COL[t.k]}" data-v="${t.k}" ${off ? 'disabled' : ''} onclick="_miType('${t.k}')"><span class="i">${t.ic}</span><span class="t"><b>${t.t}</b><small>${t.k === 'drill' ? (gaps.length ? `${gaps.length} answer${gaps.length > 1 ? 's' : ''} to fix` : 'Unlocks after your first interview') : t.d}</small></span><em>${t.m}</em></button>`; }).join('')}</div>
@@ -29065,15 +29113,15 @@ function _miProgressHTML(revs) {
   if (!ai.length) return '';
   const last = ai.slice(-12), W = 320, H = 86, P = 10, x = i => P + (last.length === 1 ? (W - 2 * P) / 2 : i * (W - 2 * P) / (last.length - 1)), y = v => H - P - (Math.max(0, Math.min(100, v)) / 100) * (H - 2 * P);
   const col = { hr: '#f59e0b', project: '#8b5cf6', jd: '#0ea5e9', drill: '#10b981' };
-  const pts = last.map((r, i) => `${x(i).toFixed(1)},${y(+r.data.pct || 0).toFixed(1)}`).join(' ');
+  const pts = last.map((r, i) => `${x(i).toFixed(1)},${y(_plcAiPct(r)).toFixed(1)}`).join(' ');
   const chart = `<svg viewBox="0 0 ${W} ${H}" class="mi-chart" role="img" aria-label="Interview scores over time"><line x1="${P}" x2="${W - P}" y1="${y(70)}" y2="${y(70)}" class="mi-goal"/><text x="${W - P}" y="${y(70) - 4}" text-anchor="end" class="mi-goal-t">ready 70</text>
-    <polyline points="${pts}" class="mi-line" pathLength="1000"/>${last.map((r, i) => `<circle style="animation-delay:${(0.25 + i * 1.4 / Math.max(1, last.length)).toFixed(2)}s" cx="${x(i).toFixed(1)}" cy="${y(+r.data.pct || 0).toFixed(1)}" r="4" fill="${col[r.data.round] || '#6366f1'}"><title>${(MI_ROUND_TAG[r.data.round] || 'TECHNICAL').replace(/^\S+ /, '')} · ${+r.data.pct || 0}% · ${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</title></circle>`).join('')}</svg>`;
+    <polyline points="${pts}" class="mi-line" pathLength="1000"/>${last.map((r, i) => `<circle style="animation-delay:${(0.25 + i * 1.4 / Math.max(1, last.length)).toFixed(2)}s" cx="${x(i).toFixed(1)}" cy="${y(_plcAiPct(r)).toFixed(1)}" r="4" fill="${col[r.data.round] || '#6366f1'}"><title>${(MI_ROUND_TAG[r.data.round] || 'TECHNICAL').replace(/^\S+ /, '')} · ${_plcAiPct(r)}% · ${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</title></circle>`).join('')}</svg>`;
   // subject trend: average score per subject in each interview, last 4 interviews that had it
   const by = {};
-  ai.forEach(r => { const g = {}; ((r.data.items || [])).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario)$/.test(n)) return; (g[n] = g[n] || []).push(+it.score || 0); });
+  ai.forEach(r => { const g = {}; ((r.data.items || [])).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario)$/.test(n) || !_miAnswered(it)) return; (g[n] = g[n] || []).push(+it.score || 0); });
     Object.entries(g).forEach(([n, v]) => (by[n] = by[n] || []).push(Math.round(v.reduce((a, b) => a + b, 0) / v.length))); });
   const tiles = Object.entries(by).map(([n, v]) => ({ n, v: v.slice(-4) })).sort((a, b) => a.v[a.v.length - 1] - b.v[b.v.length - 1]).slice(0, 6);
-  const best = Math.max(...ai.map(r => +r.data.pct || 0)), wk = ai.filter(r => Date.now() - Date.parse(r.created_at) < 7 * 864e5).length;
+  const best = Math.max(...ai.map(r => _plcAiPct(r))), wk = ai.filter(r => Date.now() - Date.parse(r.created_at) < 7 * 864e5).length;
   const gaps = _miGaps(revs).length;
   return `<div class="mi-prog">
     <div class="mi-prog-h"><div><h4>📈 Your progress</h4><p class="d">${ai.length} interview${ai.length > 1 ? 's' : ''} · best ${best}% · ${wk} this week</p></div>
@@ -29087,6 +29135,8 @@ function _miProgressHTML(revs) {
 // ── Extra report sections (project, JD, drill, fairness) ──
 function _miReportExtra(d, forStaff) {
   let h = '';
+  if (d.override) h += `<div class="mi-x" style="border-color:#8b5cf6"><h5>✍️ Checked by faculty: final score ${d.override.pct}% <span class="mi-chip">AI gave ${d.override.orig}%</span></h5><p>${escHtml(d.override.note || '')} <small class="d">· ${escHtml(d.override.by_name || '')}, ${new Date(d.override.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small></p></div>`;
+  if (d.task_title) h += `<div class="mi-x"><h5>${d.task_kind === 'drive' ? '🏢 Company drive' : '📌 Assigned by faculty'}: ${escHtml(d.task_title)}</h5></div>`;
   if (d.project) { const o = d.project.ownership, oc = { high: 'ok', medium: 'warn', low: 'bad' }[o] || '';
     h += `<div class="mi-x"><h5>📁 ${escHtml(d.project.title || 'Your project')}${d.project.repo ? ` <a href="https://github.com/${escHtml(d.project.repo)}" target="_blank" rel="noopener">github.com/${escHtml(d.project.repo)} ↗</a>` : ''}</h5>
       ${o ? `<p><span class="mi-chip ${oc}">Ownership: ${o}</span> ${escHtml(d.project.ownershipNote || '')}</p>` : '<p class="d">Ownership could not be judged this time.</p>'}</div>`; }
@@ -29100,6 +29150,217 @@ function _miReportExtra(d, forStaff) {
   if (!forStaff && (d.items || []).some(x => !x.lang && +x.score < 7)) h += `<div class="plc-row" style="justify-content:center;margin:12px 0 0"><button class="mi-btn2 hot" onclick="_plcAiOpen('drill')">🎯 Practise the gaps from this interview</button></div>`;
   return h;
 }
+
+// ════════ Interview insights for admin, coordinators and faculty (15 Dec 2026) ════════
+// Weak-topic heatmap · faculty review of AI scores · assigned mocks with a tracker · company drives with a shortlist
+window._pin = window._pin || { tab: 'weak', f: 'need', tasks: null, form: null };
+const PIN_SKIP = new Set(['hr', 'scn', 'proj', 'jd']);
+function _pinData() { return window._plcAdminData || []; }
+function _pinAi(d) { return (d.rev || []).filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && r.data); }
+function _pinMatrix(data) {   // latest answered score per student and subject
+  const cols = {}, cells = {};
+  data.forEach(d => { const mine = {};
+    _pinAi(d).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).forEach(r => { const g = {};
+      (r.data.items || []).forEach(it => { if (!it.a || PIN_SKIP.has(it.a) || !_miAnswered(it)) return; (g[it.a] = g[it.a] || { n: it.area || it.a, v: [] }).v.push(+it.score || 0); });
+      Object.entries(g).forEach(([a, x]) => { mine[a] = Math.round(x.v.reduce((p, q) => p + q, 0) / x.v.length * 10) / 10; cols[a] = cols[a] || { a, n: x.n }; }); });
+    cells[d.s.id] = mine; });
+  const list = Object.values(cols).map(c => { const v = data.map(d => cells[d.s.id][c.a]).filter(x => x != null);
+    return { ...c, assessed: v.length, weak: v.filter(x => x < 5).length, avg: v.length ? Math.round(v.reduce((p, q) => p + q, 0) / v.length * 10) / 10 : 0 }; })
+    .filter(c => c.assessed).sort((x, y) => (y.weak / y.assessed) - (x.weak / x.assessed) || x.avg - y.avg);
+  return { cols: list, cells };
+}
+function _pinInit() {
+  const host = document.getElementById('plcInsights'); if (!host) return;
+  host.innerHTML = `<div class="pin-h"><div><h4>🎤 Interview insights</h4><p class="d">From the AI mock interviews of ${window._plcBatch ? 'this batch' : 'all batches'}: what to re-teach, scores to check, mocks to assign and company drives.</p></div></div>
+    <div class="pin-tabs" role="tablist">${[['weak', '🔥', 'Weak topics'], ['review', '✍️', 'Review AI scores'], ['assign', '📌', 'Assigned mocks'], ['drive', '🏢', 'Company drives']].map(([k, i, t]) => `<button role="tab" class="${_pin.tab === k ? 'on' : ''}" onclick="_pin.tab='${k}';_pin.form=null;_pinInit()">${i} ${t}</button>`).join('')}</div>
+    <div id="pinBody" class="ux-fade"></div>`;
+  _pinDraw();
+}
+async function _pinDraw() {
+  const b = document.getElementById('pinBody'); if (!b) return;
+  if (_pin.tab === 'weak') return b.innerHTML = _pinWeakHTML();
+  if (_pin.tab === 'review') return b.innerHTML = _pinReviewHTML();
+  if (!_pin.tasks) { b.innerHTML = _uxSkel ? _uxSkel(2) : '…'; try { _pin.tasks = (await _plcAiCall('task_list', {})).tasks || []; } catch (e) { b.innerHTML = `<div class="pin-empty">⚠️ ${escHtml(e.message)}</div>`; return; } }
+  b.innerHTML = _pin.tab === 'assign' ? _pinTasksHTML('assign') : _pinTasksHTML('drive');
+}
+// ── 1. weak topics ──
+function _pinWeakHTML() {
+  const data = _pinData(), M = _pinMatrix(data);
+  if (!M.cols.length) return '<div class="pin-empty">No technical interview answers yet in this batch. Assign a mock to get the picture.</div>';
+  const col = v => v == null ? '' : v < 3 ? '#ef4444' : v < 5 ? '#f97316' : v < 7 ? '#f59e0b' : v < 8.5 ? '#84cc16' : '#10b981';
+  const shown = M.cols.slice(0, 10), rows = data.filter(d => shown.some(c => M.cells[d.s.id][c.a] != null));
+  return `<div class="pin-weak">${M.cols.slice(0, 8).map((c, i) => { const p = Math.round(c.weak / c.assessed * 100);
+      return `<div class="pin-wk" style="--i:${i}"><div class="t"><b>${escHtml(c.n)}</b><span>${p}% weak</span></div><div class="bar"><i style="width:${p}%;background:${p >= 50 ? '#ef4444' : p >= 25 ? '#f59e0b' : '#10b981'}"></i></div>
+        <small>${c.weak} of ${c.assessed} students below 5/10 · batch average ${c.avg}/10</small>${c.weak ? `<button class="pin-mini" onclick="_pinNew('assign',{areas:['${c.a}'],title:${escHtml(JSON.stringify('Practice: ' + c.n))}})">📌 Assign a mock on this</button>` : ''}</div>`; }).join('')}</div>
+    <h5 class="pin-sub">Heatmap · latest answered score per student (out of 10)</h5>
+    <div class="pin-hm-wrap"><table class="pin-hm"><thead><tr><th>Student</th>${shown.map(c => `<th title="${escHtml(c.n)}">${escHtml(c.n.length > 14 ? c.n.slice(0, 13) + '…' : c.n)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(d => `<tr><td class="nm">${escHtml(d.s.name || d.s.id)}</td>${shown.map(c => { const v = M.cells[d.s.id][c.a]; return `<td>${v == null ? '<span class="na">·</span>' : `<span class="cell" style="--c:${col(v)}" title="${escHtml(c.n)}: ${v}/10">${v}</span>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="pin-legend"><span><i style="background:#ef4444"></i>below 3</span><span><i style="background:#f97316"></i>3–5</span><span><i style="background:#f59e0b"></i>5–7</span><span><i style="background:#84cc16"></i>7–8.5</span><span><i style="background:#10b981"></i>8.5+</span><small>Only questions the student actually answered count.</small></div>`;
+}
+// ── 2. review AI scores ──
+function _pinReviewHTML() {
+  const all = []; _pinData().forEach(d => _pinAi(d).forEach(r => all.push({ d, r })));
+  all.sort((x, y) => String(y.r.created_at).localeCompare(String(x.r.created_at)));
+  const flag = r => { const D = r.data, f = []; if ((D.integrity && (D.integrity.flags || []).length)) f.push('🛡️ fairness note'); if (D.project && D.project.ownership === 'low') f.push('📁 low ownership'); if (Math.abs((+D.pct || 0) - (+D.pass || 70)) <= 5) f.push('⚖️ near pass mark'); if (D.engine && D.engine !== 'groq') f.push('🔑 keyword grading'); return f; };
+  const need = x => x.r.kind === 'ai_mock' && !x.r.data.override && flag(x.r).length;
+  const F = { need: ['Needs a look', need], graded: ['All graded', x => x.r.kind === 'ai_mock'], done: ['Checked by faculty', x => !!x.r.data.override], sample: ['Spot-check sample', x => (_pin.sample || []).includes(String(x.r.id))], all: ['Everything', () => true] };
+  const list = all.filter(F[_pin.f] ? F[_pin.f][1] : F.all[1]).slice(0, 120);
+  return `<div class="pin-bar">${Object.entries(F).map(([k, [t, fn]]) => `<button class="pin-chip ${_pin.f === k ? 'on' : ''}" onclick="_pin.f='${k}';_pinDraw()">${t} <em>${all.filter(fn).length}</em></button>`).join('')}
+      <button class="pin-mini" onclick="_pinSample()">🎲 Pick 5 to spot-check</button></div>
+    ${list.length ? `<div class="pin-rv">${list.map(({ d, r }) => { const D = r.data, ov = D.override, T = (MI_TYPES.find(t => t.k === (D.round || 'tech')) || MI_TYPES[0]);
+      return `<div class="pin-rvr" id="pinR${escHtml(String(r.id))}"><div class="who"><b>${escHtml(d.s.name || d.s.id)}</b><small>${T.ic} ${T.t} · ${r.kind === 'ai_mock' ? 'graded' : 'practice'} · ${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}${D.task_title ? ' · 📌 ' + escHtml(D.task_title) : ''}</small></div>
+        <div class="fl">${flag(r).map(f => `<span>${f}</span>`).join('')}</div>
+        <div class="sc"><b>${ov ? ov.pct : +D.pct || 0}%</b>${ov ? `<small>AI ${ov.orig}% · ✍️ ${escHtml(ov.by_name || '')}</small>` : '<small>AI score</small>'}</div>
+        <div class="ac"><button class="pin-mini ghost" onclick='_pinOpenRep(${JSON.stringify(String(r.id))})'>Open report</button><button class="pin-mini" onclick='_pinAdj(${JSON.stringify(String(r.id))})'>${ov ? 'Change' : 'Check & adjust'}</button></div>
+        <div class="adj" hidden></div></div>`; }).join('')}</div>` : `<div class="pin-empty">${_pin.f === 'need' ? '✅ Nothing needs a look: no flagged graded interviews are waiting.' : 'No interviews here yet.'}</div>`}`;
+}
+function _pinFind(id) { for (const d of _pinData()) for (const r of (d.rev || [])) if (String(r.id) === String(id)) return { d, r }; return null; }
+function _pinOpenRep(id) { const x = _pinFind(id); if (x) _plcAiShowReport(x.r); }
+function _pinSample() { const all = []; _pinData().forEach(d => _pinAi(d).filter(r => r.kind === 'ai_mock' && !r.data.override).forEach(r => all.push(String(r.id))));
+  _pin.sample = all.sort(() => Math.random() - .5).slice(0, 5); _pin.f = 'sample'; _pinDraw(); if (!_pin.sample.length) toast('No unchecked graded interviews to sample', 'info'); }
+function _pinAdj(id) {
+  const x = _pinFind(id), row = document.getElementById('pinR' + id); if (!x || !row) return; const box = row.querySelector('.adj'), D = x.r.data, ov = D.override;
+  box.hidden = !box.hidden; if (box.hidden) return;
+  box.innerHTML = `<label>Final score <input type="number" min="0" max="100" value="${ov ? ov.pct : +D.pct || 0}" id="pinP${escHtml(id)}">%</label>
+    <input class="note" id="pinN${escHtml(id)}" maxlength="300" placeholder="Reason, e.g. answered Spark joins correctly; AI missed it" value="${escHtml(ov ? ov.note || '' : '')}">
+    <button class="pin-mini" onclick='_pinAdjSave(${JSON.stringify(id)})'>Save</button><button class="pin-mini ghost" onclick='_pinAdjSave(${JSON.stringify(id)},"ok")' title="Keep the AI score and mark it checked">✓ AI score is right</button>
+    ${ov ? `<button class="pin-mini ghost" onclick='_pinAdjSave(${JSON.stringify(id)},"clear")'>Undo change</button>` : ''}
+    <small>The student sees the final score and your reason; the AI score stays in the report.</small>`;
+}
+async function _pinAdjSave(id, how) {
+  const x = _pinFind(id); if (!x) return; const D = x.r.data;
+  const body = { review_id: id, pct: how === 'ok' ? +D.pct || 0 : +(document.getElementById('pinP' + id) || {}).value, note: how === 'ok' ? 'Checked by faculty: AI score confirmed' : ((document.getElementById('pinN' + id) || {}).value || '').trim() };
+  if (how === 'clear') body.clear = true;
+  try { const r = await _plcAiCall('review_override', body); x.r.data = r.data; toast(how === 'clear' ? 'Score change undone' : 'Saved', 'success'); _pinDraw(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+// ── 3 & 4. assigned mocks and company drives ──
+function _pinBatches() { return (cache.batches || []).filter(b => (cache.students || []).some(s => String(s.batch_id) === String(b.id))); }
+function _pinBLabel(b) { return `${(typeof courseCode === 'function' && courseCode(b.course_id)) ? courseCode(b.course_id) + ' · ' : ''}${b.name}`; }
+function _pinTaskStudents(t) { const bs = new Set((t.batch_ids || []).map(String)); return _pinData().filter(d => bs.has(String(d.s.batch_id))); }
+function _pinTaskDone(t, d) { const v = _pinAi(d).filter(r => +r.data.task_id === +t.id); return v.length ? v.sort((a, b) => _plcAiPct(b) - _plcAiPct(a))[0] : null; }
+function _pinTasksHTML(kind) {
+  const all = (_pin.tasks || []).filter(t => t.kind === kind && (!window._plcBatch || (t.batch_ids || []).map(String).includes(window._plcBatch)));
+  const head = `<div class="pin-bar"><span class="d">${kind === 'drive' ? 'Paste a company JD: students practise that exact interview, and you export a ranked shortlist.' : 'Give a batch a mock with a deadline and watch who has done it.'}</span>
+      <button class="pin-mini hot" onclick="_pinNew('${kind}')">＋ ${kind === 'drive' ? 'New company drive' : 'Assign a mock'}</button></div>`;
+  const form = _pin.form && _pin.form.kind === kind ? _pinFormHTML() : '';
+  if (!all.length) return head + form + `<div class="pin-empty">${kind === 'drive' ? 'No company drives yet.' : 'No assigned mocks yet.'}</div>`;
+  return head + form + `<div class="pin-tasks">${all.map(t => { const studs = _pinTaskStudents(t), done = studs.map(d => ({ d, r: _pinTaskDone(t, d) })), n = done.filter(x => x.r).length, p = studs.length ? Math.round(n / studs.length * 100) : 0;
+      const sc = done.filter(x => x.r).map(x => _plcAiPct(x.r)), avg = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null, over = t.due && new Date(t.due) < new Date() && t.status === 'open', sp = t.spec || {};
+      const T = MI_TYPES.find(x => x.k === sp.round) || MI_TYPES[0];
+      return `<article class="pin-t ${t.status}"><header><div><b>${kind === 'drive' ? '🏢' : '📌'} ${escHtml(t.title)}</b>
+          <small>${kind === 'drive' ? `${escHtml(sp.role || 'Role')} · ${escHtml(sp.company || '')} · ${escHtml(sp.ctype || 'any')}${sp.driveDate ? ' · drive on ' + new Date(sp.driveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}${sp.minReady ? ' · readiness ' + sp.minReady + '+' : ''}`
+            : `${T.ic} ${T.t} · ${sp.mode === 'practice' ? 'practice' : 'graded'} · level ${sp.level || 2}${(sp.areas || []).length ? ' · ' + sp.areas.map(a => escHtml((PLC_AI_AREAS.find(x => x.c === a) || { n: a }).n)).join(', ') : ''}`}
+            ${t.due ? ` · <span class="${over ? 'late' : ''}">due ${new Date(t.due).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>` : ''} · by ${escHtml(t.created_by_name || '')}</small></div>
+          <div class="acts">${t.status === 'open' ? '' : '<span class="pin-closed">Closed</span>'}<button class="pin-mini ghost" onclick="_pinStatus(${t.id},'${t.status === 'open' ? 'closed' : 'open'}')">${t.status === 'open' ? 'Close' : 'Reopen'}</button><button class="pin-mini ghost" onclick="_pinStatus(${t.id},'delete')" aria-label="Delete">🗑️</button></div></header>
+        <div class="prog"><div class="bar"><i style="width:${p}%"></i></div><span><b>${n}</b> / ${studs.length} done${avg != null ? ` · average ${avg}%` : ''}</span></div>
+        <details ${kind === 'drive' ? 'open' : ''}><summary>${kind === 'drive' ? '🏆 Shortlist' : '👥 Who has done it'}</summary>${kind === 'drive' ? _pinShortHTML(t, done) : _pinWhoHTML(t, done)}</details></article>`; }).join('')}</div>`;
+}
+function _pinWhoHTML(t, done) {
+  const pend = done.filter(x => !x.r), fin = done.filter(x => x.r).sort((a, b) => _plcAiPct(b.r) - _plcAiPct(a.r));
+  return `<div class="pin-who"><div><h6>⏳ Not done yet · ${pend.length}</h6>${pend.map(x => `<span class="pin-pp">${escHtml(x.d.s.name || x.d.s.id)}</span>`).join('') || '<span class="d">Everyone has done it 🎉</span>'}
+      ${pend.length ? `<button class="pin-mini ghost" onclick='_pinCsv(${JSON.stringify(t.title + " - pending")},${JSON.stringify(pend.map(x => [x.d.s.id, x.d.s.name]))},["ID","Name"])'>⬇ Pending list</button>` : ''}</div>
+    <div><h6>✅ Done · ${fin.length}</h6>${fin.map(x => `<button class="pin-pp ok" onclick='_plcAiShowReport(_pinFind(${JSON.stringify(String(x.r.id))}).r)'>${escHtml(x.d.s.name || x.d.s.id)} · ${_plcAiPct(x.r)}%</button>`).join('') || '<span class="d">No one yet.</span>'}</div></div>`;
+}
+function _pinShortHTML(t, done) {
+  const min = +(t.spec || {}).minReady || 0;
+  const rows = done.map(x => ({ ...x, pri: x.d.R ? x.d.R.pri : 0, mock: x.r ? _plcAiPct(x.r) : null })).map(x => ({ ...x, elig: x.pri >= min, score: x.mock == null ? null : Math.round(x.mock * .6 + x.pri * .4) }))
+    .sort((a, b) => (b.elig - a.elig) || ((b.score ?? -1) - (a.score ?? -1)) || (b.pri - a.pri));
+  const id = 'pinS' + t.id; window[id] = rows;
+  return `<div class="pin-sl"><p class="d">Rank = 60% drive mock + 40% readiness. ${min ? `Eligible = readiness ${min} or more.` : ''} Tick who goes on the list, then export.</p>
+    <table><thead><tr><th></th><th>#</th><th>Student</th><th>Readiness</th><th>Drive mock</th><th>Rank score</th><th>Weakest JD skill</th></tr></thead><tbody>
+    ${rows.map((x, i) => { const sk = x.r && x.r.data.jd ? (x.r.data.jd.skills || []).filter(s => s.score != null).sort((a, b) => a.score - b.score)[0] : null;
+      return `<tr class="${x.elig ? '' : 'inel'}"><td><input type="checkbox" data-i="${i}" ${x.elig && x.score != null && (x.r.data.verdict === 'ready' || x.score >= 60) ? 'checked' : ''} aria-label="Include ${escHtml(x.d.s.name || '')}"></td><td>${i + 1}</td>
+        <td><b>${escHtml(x.d.s.name || x.d.s.id)}</b><small>${escHtml(String(x.d.s.id))}${x.elig ? '' : ' · below readiness'}</small></td><td>${x.pri}</td>
+        <td>${x.mock == null ? '<span class="d">not taken</span>' : `<button class="pin-link" onclick='_plcAiShowReport(_pinFind(${JSON.stringify(String(x.r.id))}).r)'>${x.mock}%</button>`}</td><td><b>${x.score ?? '—'}</b></td>
+        <td>${sk ? `${escHtml(sk.name)} ${sk.score}%` : '<span class="d">—</span>'}</td></tr>`; }).join('')}</tbody></table>
+    <div class="pin-bar" style="margin-top:8px"><button class="pin-mini hot" onclick="_pinShortCsv(${t.id})">⬇ Export shortlist (ticked)</button></div></div>`;
+}
+function _pinShortCsv(tid) {
+  const t = (_pin.tasks || []).find(x => x.id === tid), rows = window['pinS' + tid] || [], box = document.querySelectorAll(`#pinBody .pin-t input[type=checkbox]`);
+  const art = [...document.querySelectorAll('#pinBody .pin-t')].find(a => a.querySelector('.pin-sl') && a.innerHTML.includes(`_pinShortCsv(${tid})`)); void box;
+  const pick = art ? [...art.querySelectorAll('input[type=checkbox]:checked')].map(c => rows[+c.dataset.i]).filter(Boolean) : [];
+  if (!pick.length) return toast('Tick at least one student', 'error');
+  _pinCsv(`${t ? t.title : 'drive'} - shortlist`, pick.map((x, i) => [i + 1, x.d.s.id, x.d.s.name, (cache.batches || []).find(b => String(b.id) === String(x.d.s.batch_id))?.name || '', x.pri, x.mock ?? '', x.score ?? '', x.r ? (x.r.data.verdict || '') : '']),
+    ['Rank', 'ID', 'Name', 'Batch', 'Readiness', 'Drive mock %', 'Rank score', 'AI verdict']);
+}
+function _pinCsv(name, rows, head) {
+  const q = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const csv = [head, ...rows].map(r => r.map(q).join(',')).join('\n'), a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = name.replace(/[^\w .-]+/g, '') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function _pinStatus(id, st) {
+  if (st === 'delete' && !confirm('Delete this? Interviews already done stay in the students\' reports.')) return;
+  try { await _plcAiCall('task_status', st === 'delete' ? { id, delete: true } : { id, status: st }); _pin.tasks = null; _pinDraw(); toast('Saved', 'success'); } catch (e) { toast(e.message, 'error'); }
+}
+function _pinNew(kind, pre) {
+  const due = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  _pin.form = Object.assign({ kind, round: kind === 'drive' ? 'jd' : 'tech', mode: 'graded', level: 2, areas: [], due, batches: window._plcBatch ? [window._plcBatch] : [], title: '', ctype: 'service', minReady: 40 }, pre || {});
+  if (_pin.tab !== kind) { _pin.tab = kind; return _pinInit(); } _pinDraw();
+  setTimeout(() => document.getElementById('pinForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+}
+function _pinFormHTML() {
+  const F = _pin.form, drive = F.kind === 'drive', bs = _pinBatches();
+  const opt = (v, t, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${t}</option>`;
+  return `<div class="pin-form ux-in" id="pinForm"><h5>${drive ? '🏢 New company drive' : '📌 Assign a mock'}</h5>
+    <div class="pin-grid">
+      <label class="wide">Title<input id="pfTitle" maxlength="120" value="${escHtml(F.title)}" placeholder="${drive ? 'e.g. Accenture drive · Data Engineer' : 'e.g. SQL graded mock'}"></label>
+      ${drive ? `<label>Company<input id="pfCo" maxlength="80" value="${escHtml(F.company || '')}" placeholder="Accenture"></label><label>Role<input id="pfRole" maxlength="80" value="${escHtml(F.role || '')}" placeholder="Associate Data Engineer"></label>
+        <label>Company type<select id="pfCt">${opt('service', 'Service (pass 60%)', F.ctype)}${opt('startup', 'Startup (pass 70%)', F.ctype)}${opt('product', 'Product (pass 75%)', F.ctype)}${opt('any', 'Not sure (70%)', F.ctype)}</select></label>
+        <label>Minimum readiness<input id="pfMin" type="number" min="0" max="100" value="${F.minReady}"></label><label>Drive date<input id="pfDd" type="date" value="${escHtml(F.driveDate || '')}"></label>
+        <label class="wide">Job description <span class="d">paste it, or <a href="#" onclick="event.preventDefault();this.nextElementSibling.click()">upload PDF / Word</a><input type="file" hidden accept=".pdf,.docx,.txt" onchange="_pinJdFile(this.files[0])"></span><textarea id="pfJd" rows="6" maxlength="8000" placeholder="Paste the company's JD">${escHtml(F.jd || '')}</textarea></label>`
+      : `<label>Interview type<select id="pfRound" onchange="_pin.form.round=this.value;_pinFormKeep();_pinDraw()">${MI_TYPES.map(t => opt(t.k, t.ic + ' ' + t.t, F.round)).join('')}</select></label>
+        <label>Mode<select id="pfMode">${opt('graded', '🔵 Graded (counts in readiness)', F.mode)}${opt('practice', '🟢 Practice', F.mode)}</select></label>
+        ${F.round === 'tech' ? `<div class="wide"><span class="lbl">Subjects</span><div class="pin-pills" id="pfAreas">${PLC_AI_AREAS.map(a => `<button type="button" class="pin-pill ${F.areas.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</button>`).join('')}</div></div>` : ''}
+        ${F.round === 'jd' ? `<label class="wide">Job description<textarea id="pfJd" rows="5" maxlength="8000">${escHtml(F.jd || '')}</textarea></label>` : ''}`}
+      <label>Level<select id="pfLvl">${opt(1, '🌱 Basics', F.level)}${opt(2, '⚙️ Intermediate', F.level)}${opt(3, '🔥 Advanced', F.level)}</select></label>
+      <label>${drive ? 'Practise by' : 'Due'}<input id="pfDue" type="date" value="${escHtml(F.due || '')}"></label>
+      <div class="wide"><span class="lbl">Batches</span><div class="pin-pills" id="pfB">${bs.map(b => `<button type="button" class="pin-pill ${F.batches.includes(String(b.id)) ? 'on' : ''}" data-b="${b.id}" onclick="this.classList.toggle('on')">${escHtml(_pinBLabel(b))}</button>`).join('')}</div></div>
+    </div>
+    <div class="pin-bar" style="justify-content:flex-end"><button class="pin-mini ghost" onclick="_pin.form=null;_pinDraw()">Cancel</button><button class="pin-mini hot" id="pfSave" onclick="_pinSave()">${drive ? 'Create drive' : 'Assign to students'}</button></div></div>`;
+}
+function _pinFormKeep() { const F = _pin.form, g = id => (document.getElementById(id) || {}).value;
+  if (!F) return; F.title = g('pfTitle') ?? F.title; F.mode = g('pfMode') || F.mode; F.level = +(g('pfLvl') || F.level); F.due = g('pfDue') ?? F.due; F.jd = g('pfJd') ?? F.jd;
+  F.areas = [...document.querySelectorAll('#pfAreas .on')].map(x => x.dataset.a); F.batches = [...document.querySelectorAll('#pfB .on')].map(x => x.dataset.b); }
+async function _pinJdFile(f) { if (!f) return; try { const t = await _miReadFile(f); const ta = document.getElementById('pfJd'); if (ta) ta.value = t.slice(0, 8000); toast('Read ' + f.name, 'success'); } catch (e) { toast(e.message, 'error'); } }
+async function _pinSave() {
+  _pinFormKeep(); const F = _pin.form, drive = F.kind === 'drive', g = id => ((document.getElementById(id) || {}).value || '').trim();
+  if (!F.batches.length) return toast('Choose at least one batch', 'error');
+  const spec = drive ? { company: g('pfCo'), role: g('pfRole'), ctype: g('pfCt'), jd: g('pfJd'), minReady: +g('pfMin') || 0, driveDate: g('pfDd'), level: F.level }
+    : { round: F.round, mode: F.mode, level: F.level, areas: F.areas, ...(F.round === 'jd' ? { jd: g('pfJd') } : {}) };
+  if ((drive || F.round === 'jd') && (spec.jd || '').length < 80) return toast('Paste the job description', 'error');
+  if (!drive && F.round === 'tech' && !F.areas.length) return toast('Pick at least one subject', 'error');
+  const title = F.title || (drive ? `${spec.company || 'Company'} drive${spec.role ? ' · ' + spec.role : ''}` : `${(MI_TYPES.find(t => t.k === F.round) || {}).t || 'Mock'}${F.areas.length ? ': ' + F.areas.map(a => (PLC_AI_AREAS.find(x => x.c === a) || { n: a }).n).join(', ') : ''}`);
+  const b = document.getElementById('pfSave'); if (b) { b.disabled = true; b.textContent = 'Saving…'; }
+  try { await _plcAiCall('task_save', { kind: F.kind, title, batch_ids: F.batches, spec, due: F.due ? F.due + 'T23:59:00+05:30' : null }); _pin.form = null; _pin.tasks = null; toast(drive ? 'Drive created: students can practise it now' : 'Mock assigned: students see it on their Placement page', 'success'); _pinDraw(); }
+  catch (e) { toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = drive ? 'Create drive' : 'Assign to students'; } }
+}
+// mount after the Placement Readiness page renders
+if (typeof renderAdminPlacement === 'function' && !window._pinWrapped) { window._pinWrapped = true; const _orig = renderAdminPlacement;
+  renderAdminPlacement = async function () { await _orig.apply(this, arguments); try { _pinInit(); } catch (e) { console.warn('insights', e); } }; }
+
+// ── Student: mocks assigned by faculty and company drives (15 Dec 2026) ──
+async function _miLoadTasks() {
+  const box = document.getElementById('micTasks'); if (!box) return;
+  let t = []; try { t = (await _plcAiCall('tasks_my', {})).tasks || []; } catch (e) { return; }
+  window._miTasks = t; if (!t.length) { box.innerHTML = ''; return; }
+  const revs = window._plcRevs || [], doneOf = x => revs.filter(r => r.data && +r.data.task_id === +x.id).sort((a, b) => _plcAiPct(b) - _plcAiPct(a))[0];
+  const items = t.map(x => ({ x, d: doneOf(x) })).sort((a, b) => (!!a.d - !!b.d) || String(a.x.due || '9').localeCompare(String(b.x.due || '9')));
+  box.innerHTML = `<div class="mic-tasks"><h5>📌 From your faculty</h5>${items.map(({ x, d }, i) => { const sp = x.spec || {}, T = MI_TYPES.find(k => k.k === sp.round) || MI_TYPES[0];
+      const due = x.due ? new Date(x.due) : null, left = due ? Math.ceil((due - Date.now()) / 864e5) : null;
+      return `<div class="mic-task ${d ? 'done' : ''} ${x.kind}" style="--i:${i}"><span class="ic">${x.kind === 'drive' ? '🏢' : T.ic}</span>
+        <div class="tx"><b>${escHtml(x.title)}</b><small>${x.kind === 'drive' ? `${escHtml(sp.role || '')}${sp.company ? ' at ' + escHtml(sp.company) : ''}${sp.driveDate ? ' · drive on ' + new Date(sp.driveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''}${sp.minReady ? ' · readiness ' + sp.minReady + '+ needed' : ''}`
+          : `${T.t} · ${sp.mode === 'practice' ? 'practice' : 'graded'}${(sp.areas || []).length ? ' · ' + sp.areas.map(a => escHtml((PLC_AI_AREAS.find(z => z.c === a) || { n: a }).n)).join(', ') : ''}`} · by ${escHtml(x.by || 'faculty')}</small></div>
+        ${d ? `<button class="mic-tdone" onclick='_plcAiShowReport(${JSON.stringify(String(d.id))})'>✓ Done · ${_plcAiPct(d)}%</button>${x.kind === 'drive' ? `<button class="mic-mini" onclick="_miStartTask(${x.id})">Try again</button>` : ''}`
+          : `${due ? `<span class="due ${left != null && left <= 1 ? 'soon' : ''}">${left < 0 ? 'overdue' : left === 0 ? 'due today' : left === 1 ? 'due tomorrow' : 'due in ' + left + ' days'}</span>` : ''}<button class="mic-mini" onclick="_miStartTask(${x.id})">Start →</button>`}</div>`; }).join('')}</div>`;
+}
+function _miStartTask(id) {
+  const x = (window._miTasks || []).find(t => +t.id === +id); if (!x) return; const sp = x.spec || {};
+  window._plcAiSel = Object.assign({}, window._plcAiSel || {}, { task: x.id, taskTitle: x.title, taskKind: x.kind, round: sp.round || 'tech', mode: sp.mode === 'practice' ? 'practice' : 'graded' });
+  if (sp.areas && sp.areas.length) window._miTaskAreas = sp.areas;
+  _plcAiOpen(sp.round || 'tech');
+}
+function _miTaskOff() { const S = window._plcAiSel || {}; S.task = null; S.taskTitle = ''; window._miTaskAreas = null; const b = document.getElementById('miTaskBan'); if (b) b.remove(); document.querySelectorAll('.mi-type').forEach(x => x.disabled = x.dataset.v === 'drill' && !_miGaps(window._plcRevs).length); }
 
 // ── STUDENT: AI mock card + report ──
 function _plcAiCardHTML(cfg, P, R) {
@@ -29115,28 +29376,30 @@ function _plcAiCardHTML(cfg, P, R) {
   const tile = (r, n, ic) => `<button type="button" class="mic-tile ${r ? (_plcAiPct(r) >= 70 ? 'hi' : _plcAiPct(r) >= 50 ? 'mid' : 'lo') : 'none'}" ${r ? `onclick='_plcAiShowReport(${JSON.stringify(String(r.id))})'` : 'disabled'}>
       <span>${ic} ${n}</span><b>${r ? _plcAiPct(r) + '%' : '—'}</b><small>${r ? 'best · ' + new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'not taken yet'}</small></button>`;
   // subjects to improve: latest average per subject, weakest first (HR and scenario excluded)
-  const subj = {}; ai.slice().reverse().forEach(r => { const g = {}; (r.data.items || []).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario|Project)$/.test(n)) return; (g[n] = g[n] || []).push(+it.score || 0); });
+  const subj = {}; ai.slice().reverse().forEach(r => { const g = {}; (r.data.items || []).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario|Project)$/.test(n) || !_miAnswered(it)) return; (g[n] = g[n] || []).push(+it.score || 0); });
     Object.entries(g).forEach(([n, v]) => (subj[n] = subj[n] || []).push(Math.round(v.reduce((a, b) => a + b, 0) / v.length))); });
   const weak = Object.entries(subj).map(([n, v]) => ({ n, v: v.slice(-3), now: v[v.length - 1] })).filter(x => x.now < 7).sort((a, b) => a.now - b.now).slice(0, 5);
   const tips = last ? (last.data.improve || []).slice(0, 3) : [];
+  if (!gated) setTimeout(_miLoadTasks, 0);
   const empty = !ai.length;
   return `<div class="plc-card mic ${empty ? 'empty' : ''}" style="margin-bottom:22px">
     <div class="mic-head"><div class="mic-ic">🎙️</div><div class="mic-t"><h4>AI mock interview</h4>
         <p>${pn} interviews you like a real panel: <b>Technical</b>, <b>Project deep-dive</b>, <b>Job description</b>, <b>HR</b> and <b>Fix my gaps</b>. Practice is unlimited; graded: ${per} per round per week. Your <b>best</b> score counts.</p>
         ${hasSR ? '' : '<p class="mic-warn">⚠️ Use Chrome or Edge for voice answers.</p>'}</div>
       <div class="mic-cta">${start}${last ? `<button class="mic-link" onclick='_plcAiShowReport(${JSON.stringify(String(last.id))})'>Last feedback →</button>` : ''}</div></div>
+    <div id="micTasks"></div>
     ${empty ? (window._plcRevErr ? `<div class="mic-alert">⚠️ Your earlier interviews could not be loaded right now. They are <b>safe</b> and will show again shortly. <small>(${escHtml(window._plcRevErr)})</small></div>`
         : `<div class="mic-first"><b>👋 Start with a 15-minute practice technical round.</b> After it, this card shows your scores, the exact points you missed and the subjects to improve.</div>`)
     : `<div class="mic-tiles">${tile(R.aiT, 'Technical', '🧑‍💻')}${tile(R.aiH, 'HR', '🤝')}
         <div class="mic-tile none"><span>📊 Interviews</span><b>${ai.length}</b><small>${ai.filter(r => r.kind === 'ai_mock').length} graded · ${ai.filter(r => r.kind !== 'ai_mock').length} practice</small></div>
-        <div class="mic-tile none"><span>🕒 Last</span><b>${+last.data.pct || 0}%</b><small>${(MI_TYPES.find(t => t.k === (last.data.round || 'tech')) || MI_TYPES[0]).t} · ${new Date(last.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small></div></div>
+        <div class="mic-tile none"><span>🕒 Last</span><b>${_plcAiPct(last)}%</b><small>${(MI_TYPES.find(t => t.k === (last.data.round || 'tech')) || MI_TYPES[0]).t} · ${new Date(last.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small></div></div>
       <div class="mic-grid">
         <section class="mic-box gap"><div class="mic-bh"><h5>🎯 Gaps to fix <em>${gaps.length}</em></h5>${gaps.length ? `<button class="mic-mini" onclick="_plcAiOpen('drill')">Fix them now · 5 min →</button>` : ''}</div>
-          ${gaps.length ? `<ol>${gaps.map(g => `<li><span class="plc-aiq-sc ${+g.score >= 4 ? 'mid' : 'lo'}">${+g.score}/10</span><div><b>${escHtml(g.q)}</b><small>${escHtml(g.area || '')}${(g.missed || []).length ? ' · missed: ' + escHtml(g.missed.slice(0, 2).join('; ')) : ''}</small></div></li>`).join('')}</ol>`
+          ${gaps.length ? `<ol>${gaps.map(g => { const ans = _miAnswered(g); return `<li><span class="plc-aiq-sc ${ans ? (+g.score >= 4 ? 'mid' : 'lo') : 'na'}">${ans ? +g.score + '/10' : 'skip'}</span><div><b title="${escHtml(g.q)}">${escHtml(g.q)}</b><small>${escHtml(g.area || '')}${ans ? ((g.missed || []).length ? ' · missed: ' + escHtml(g.missed.slice(0, 2).join('; ')) : '') : ' · not answered: try it in the drill'}</small></div></li>`; }).join('')}</ol>`
             : '<p class="mic-none">🎉 No gaps: every recent answer scored 7 or more.</p>'}</section>
         <section class="mic-box imp"><div class="mic-bh"><h5>📈 Subjects to improve</h5></div>
           ${weak.length ? weak.map(w => `<div class="mic-sub"><b>${escHtml(w.n)}</b><i><u style="width:${w.now * 10}%;background:${w.now >= 5 ? '#f59e0b' : '#ef4444'}"></u></i><span>${w.v.join(' → ')}/10</span></div>`).join('')
-            : '<p class="mic-none">All your subjects are at 7/10 or more. Try a harder level.</p>'}
+            : `<p class="mic-none">${Object.keys(subj).length ? 'All your answered subjects are at 7/10 or more. Try a harder level.' : 'Answer a few technical questions fully and your subject scores appear here.'}</p>`}
           ${tips.length ? `<div class="mic-tips"><h6>💡 Your interviewer's advice from the last interview</h6><ul>${tips.map(t => `<li>${escHtml(t)}</li>`).join('')}</ul></div>` : ''}</section>
       </div>`}
     ${_miProgressHTML(revs)}
@@ -29148,7 +29411,7 @@ function _plcAiReportHTML(rv, forStaff) {
   const s = d.scores || {};
   const missedN = items.reduce((a, x) => a + (x.missed || []).length, 0);
   return `<div class="plc-airep" data-verdict="${escHtml(d.verdict || '')}">
-    <div class="plc-airep-top"><div class="plc-ring">${_plcRing(+d.pct || 0, 104, 10)}<div class="v"><b>${+d.pct || 0}</b><small>out of 100</small></div></div>
+    <div class="plc-airep-top"><div class="plc-ring">${_plcRing(_plcAiPct(rv), 104, 10)}<div class="v"><b>${_plcAiPct(rv)}</b><small>out of 100</small></div></div>
       <div><div class="plc-tc-code">${MI_ROUND_TAG[d.round] || '🧑‍💻 TECHNICAL ROUND'} · ${d.mode === 'graded' || rv.kind === 'ai_mock' && d.mode !== 'practice' ? '🔵 GRADED' : '🟢 PRACTICE'}${forStaff ? ' · AI REPORT' : ''}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
         <p class="d" style="margin:0">${escHtml(d.notes || '')}</p>
         <p class="d" style="margin:6px 0 0;font-size:12px">${new Date(rv.created_at || Date.now()).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })} · ${d.delivery ? `${d.delivery.wpm} words/min · ${d.delivery.fillers} filler words` : ''} · graded by ${d.engine === 'groq' ? 'AI' : 'key-point match'}</p>
@@ -29363,7 +29626,8 @@ async function _plcAiStart() {
     else if (sel.psrc === 'gh') { if (!sel.repo) return toast('Pick one of your GitHub repositories', 'error'); extra.project = { repo: sel.repo, title: sel.repoName || '', text: sel.repoDesc || '' }; }
     else { const tx = gv('miPText') || sel.ptext || ''; if (tx.length < 40) return toast('Say or type a few lines about your project (press 🎙️ Speak)', 'error'); extra.project = { text: tx }; }
   }
-  if (sel.round === 'jd') { extra.jd = gv('miJd') || sel.jd || ''; extra.company = gv('miCo') || sel.co || ''; extra.ctype = sel.ctype || 'any'; if (extra.jd.length < 80) return toast('Pick a sample job or paste a job description', 'error'); }
+  if (sel.task) extra.task_id = sel.task;
+  if (sel.round === 'jd' && !sel.task) { extra.jd = gv('miJd') || sel.jd || ''; extra.company = gv('miCo') || sel.co || ''; extra.ctype = sel.ctype || 'any'; if (extra.jd.length < 80) return toast('Pick a sample job or paste a job description', 'error'); }
   if (sel.mode === 'graded' && sel.round !== 'drill' && !window._plcDevOK) { const h = document.getElementById('miGoHelp'); if (h) h.textContent = 'Run the device check first (step 4).'; document.getElementById('miDevBtn')?.focus(); return toast('Graded interview: run the quick device check first', 'error'); }
   const roleEl = document.querySelector('#plcAiRole .plc-tgl.on'), lvEl = document.querySelector('#plcAiLvl .plc-tgl.on');
   const role = roleEl ? roleEl.dataset.r : '', level = lvEl ? +lvEl.dataset.l : 2;
