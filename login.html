@@ -2361,6 +2361,211 @@ html{font-variant-ligatures:none}
 .ps-form details{display:flex;flex-direction:column;gap:8px}.ps-form summary{cursor:pointer;font-weight:600;color:#4f46e5;margin-bottom:8px}.ps-form details>*:not(summary){margin-bottom:8px}
 .ps-pick{max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;padding:6px 2px}
 /* ── Teams v2 (15 Dec 2026): calmer layout, drag & drop board, menus, stepper ── */
+/* ── AI mock interview v8 (15 Dec 2026) ── */
+.mi-setup{width:min(860px,96vw);max-height:92vh;overflow:auto;text-align:left;padding:26px 28px 20px;color:var(--text,#0f1222)}
+.mi-hd{display:flex;gap:14px;align-items:center;margin-bottom:6px}.mi-hd-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#e11d48,#7c3aed);box-shadow:0 14px 28px -14px #e11d48;flex:0 0 auto}
+.mi-hd h2{margin:0;font-size:23px;letter-spacing:-.02em}.mi-hd p{margin:2px 0 0;color:var(--text3,#6b7190);font-size:13.5px}
+.mi-sec{margin-top:18px}.mi-lbl{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;margin-bottom:9px}.mi-lbl>b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#5b5bf7,#8b5cf6);color:#fff;font-size:12px}
+.mi-req{margin-left:auto;font-size:11px;font-weight:800;color:#8b5cf6;background:color-mix(in srgb,#8b5cf6 14%,transparent);padding:2px 9px;border-radius:999px}
+.mi-types{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.mi-type{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:13px 12px;border-radius:16px;border:1.5px solid var(--border,#e5e7f0);background:var(--card,#fff);transition:border-color .2s,box-shadow .2s,transform .2s;position:relative}
+.mi-type:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 26px -20px rgba(15,18,34,.7)}.mi-type:focus-visible{outline:2px solid #7c3aed}
+.mi-type .i{font-size:22px}.mi-type b{font-size:14px}.mi-type small{font-size:11.5px;color:var(--text3,#6b7190);line-height:1.35}.mi-type em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--text3,#6b7190);margin-top:auto;padding-top:4px}
+.mi-type.on{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed26,0 14px 26px -20px #7c3aed;background:color-mix(in srgb,#8b5cf6 9%,var(--card,#fff))}.mi-type.on::after{content:'✓';position:absolute;top:10px;right:11px;width:20px;height:20px;border-radius:50%;background:#7c3aed;color:#fff;font-size:11px;display:grid;place-items:center}
+.mi-type:disabled{opacity:.45;cursor:not-allowed}
+.mi-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--text,#0f1222) 8%,transparent)}
+.mi-seg-b{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--text2,#55607a);transition:background .2s,color .2s}.mi-seg-b.on{background:var(--card,#fff);color:var(--text,#0f1222);box-shadow:0 4px 12px -6px rgba(15,18,34,.4)}.mi-seg-b:focus-visible{outline:2px solid #7c3aed}
+.mi-help{font-size:12.5px;color:var(--text3,#6b7190);margin:8px 0 0}.mi-sub{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3,#6b7190);margin:12px 0 7px}.mi-sub span{text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
+.mi-pills{display:flex;flex-wrap:wrap;gap:6px}.mi-pill{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--border,#e5e7f0);background:var(--card,#fff);transition:all .15s}
+.mi-setup .plc-tgl{margin:0}.mi-setup .mi-seg-b.plc-tgl{border:0;background:none;color:var(--text2,#55607a)}.mi-setup .mi-seg-b.plc-tgl.on{background:var(--card,#fff);color:var(--text,#0f1222)}.mi-pill:focus-visible{outline:2px solid #7c3aed}
+.mi-f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;margin-top:10px}.mi-f>span,.mi-f .mi-cnt{font-weight:500;color:var(--text3,#6b7190)}.mi-f .mi-cnt{margin-left:auto}.mi-fl{font-weight:700}
+.mi-f input,.mi-f textarea{font:inherit;font-size:13.5px;font-weight:400;color:var(--text,#0f1222);background:var(--card,#fff);border:1px solid var(--border,#e3e6f0);border-radius:12px;padding:10px 12px;transition:border-color .2s,box-shadow .2s}
+.mi-f input:focus,.mi-f textarea:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 4px #7c3aed1f}.mi-f textarea{resize:vertical}
+label.mi-f{flex-direction:column}label.mi-f>.mi-cnt{align-self:flex-end;margin-top:-18px}
+.mi-row2{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.mi-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.mi-team{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border,#e5e7f0);background:var(--card,#fff)}.mi-team b{font-size:13.5px}.mi-team small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mi-team.on{border-color:#7c3aed;box-shadow:0 0 0 3px #7c3aed22}.mi-team:focus-visible{outline:2px solid #7c3aed}
+.mi-empty{margin-top:10px;padding:14px;border-radius:14px;border:1.5px dashed var(--border,#e5e7f0);font-size:13px;color:var(--text3,#6b7190)}
+.mi-gaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.mi-gaps li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--text,#0f1222) 5%,transparent)}.mi-gaps li{color:var(--text,#0f1222)}.mi-gaps b{font-size:13px;display:block}.mi-gaps small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mi-dev{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--border,#e5e7f0);background:var(--card,#fff)}.mi-dev-l{flex:1;min-width:0}.mi-dev p{margin:0 0 8px;font-size:12.5px;color:var(--text3,#6b7190)}
+.mi-meter{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text,#0f1222) 8%,transparent);overflow:hidden}.mi-meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#10b981,#84cc16,#f59e0b);transition:width .08s}
+.mi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.mi-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--text,#0f1222) 8%,transparent);color:var(--text2,#55607a)}
+.mi-chip.ok{background:#dcfce7;color:#166534}.mi-chip.warn{background:#fef3c7;color:#92400e}.mi-chip.bad{background:#fee2e2;color:#991b1b}
+.mi-btn2{all:unset;cursor:pointer;padding:9px 15px;border-radius:12px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;white-space:nowrap;transition:transform .15s}.mi-btn2:hover{transform:translateY(-1px)}.mi-btn2:disabled{opacity:.6;cursor:wait}.mi-btn2:focus-visible{outline:2px solid #7c3aed}
+.mi-btn2.hot{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+.mi-how{margin-top:16px;font-size:13px}.mi-how summary{cursor:pointer;font-weight:700;color:var(--text2,#55607a)}.mi-how ul{margin:8px 0 0;padding-left:18px;line-height:1.7;color:var(--text2,#3b4160)}
+.mi-ft{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#eceef5);position:sticky;bottom:-20px;background:var(--card,#fff)}.mi-ft .mi-help{margin:0 auto 0 0;color:#be123c}
+@media(max-width:760px){.mi-types{grid-template-columns:repeat(2,1fr)}.mi-row2{grid-template-columns:1fr}.mi-setup{padding:20px 16px}.mi-dev{flex-direction:column;align-items:stretch}}
+.mi-prog{margin-top:16px;padding-top:16px;border-top:1px solid var(--border,#eceef5)}.mi-prog-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.mi-prog-h h4{margin:0}.mi-prog-h .d{margin:2px 0 0}
+.mi-prog-b{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:16px;margin-top:12px;align-items:start}@media(max-width:820px){.mi-prog-b{grid-template-columns:1fr}}
+.mi-chart{width:100%;height:auto;background:color-mix(in srgb,var(--text,#0f1222) 5%,transparent);border-radius:14px}.mi-line{fill:none;stroke:#6366f1;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.mi-goal{stroke:#10b981;stroke-dasharray:4 4;stroke-width:1}.mi-goal-t{font-size:9px;fill:#10b981;font-weight:700}
+.mi-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.mi-tile{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--text,#0f1222) 5%,transparent);border-left:4px solid #94a3b8}
+.mi-tile.lo{border-left-color:#ef4444}.mi-tile.mid{border-left-color:#f59e0b}.mi-tile.hi{border-left-color:#10b981}.mi-tile{color:var(--text,#0f1222)}.mi-tile b{font-size:12.5px}.mi-tile span{font-size:15px;font-weight:800;letter-spacing:.01em}.mi-tile i{font-style:normal;font-size:11px;font-weight:700;color:var(--text3,#6b7190)}.mi-tile i.up{color:#059669}.mi-tile i.down{color:#dc2626}
+.mi-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;color:var(--text3,#6b7190);align-items:center}.mi-legend span{display:inline-flex;align-items:center;gap:5px}.mi-legend i{width:9px;height:9px;border-radius:50%}.mi-legend small{margin-left:auto}
+.mi-x{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--text,#0f1222) 5%,transparent);border:1px solid var(--border,#eceef5)}.mi-x{color:var(--text,#0f1222)}.mi-x h5{margin:0 0 8px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mi-x h5 a{font-size:12px;font-weight:600;color:#6366f1}.mi-x p{margin:0}.mi-x ul{margin:0;padding-left:18px;font-size:13px}
+.mi-x.warnb{background:color-mix(in srgb,#f59e0b 10%,var(--card,#fff));border-color:color-mix(in srgb,#f59e0b 45%,transparent)}
+.mi-skills{display:flex;flex-direction:column;gap:7px}.mi-sk{display:grid;grid-template-columns:minmax(120px,220px) 1fr 44px;gap:10px;align-items:center;font-size:13px}.mi-sk em{font-style:normal;font-size:10px;font-weight:800;color:#8b5cf6;background:color-mix(in srgb,#8b5cf6 14%,transparent);padding:1px 6px;border-radius:999px;margin-left:4px}
+.mi-sk i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text,#0f1222) 10%,transparent);overflow:hidden}.mi-sk u{display:block;height:100%;border-radius:99px}.mi-sk>span:last-child{font-weight:800;text-align:right}.mi-sk .mi-chip{grid-column:2/4;justify-self:start}
+.mi-prev{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#6366f1 16%,transparent);color:#6366f1;margin-left:6px;white-space:nowrap}
+.mi-prog-h h4,.mi-prog .d{color:var(--text,#0f1222)}.mi-prog .d{color:var(--text3,#6b7190)}
+/* v8b setup: two panels */
+.mi2{width:min(1120px,97vw);display:grid;grid-template-columns:300px 1fr;gap:0;padding:0;overflow:hidden}.plc-air-box.mi2{padding:0;max-height:94vh}.mi2-ft{background:var(--card,#fff)}.mi2 .mi-close{position:absolute;right:14px;top:12px;z-index:3}
+.mi2-hero{position:relative;padding:26px 22px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,#7c3aed 0%,transparent 60%),radial-gradient(120% 70% at 100% 100%,#e11d48 0%,transparent 55%),linear-gradient(160deg,#1e1b4b,#312e81);display:flex;flex-direction:column;gap:12px;overflow:auto}
+.mi2-av{position:relative;width:132px;height:132px;margin:0 auto 4px;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(255,255,255,.15)}.mi2-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;display:block}
+.mi2-live{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#16a34a;color:#fff;white-space:nowrap;box-shadow:0 4px 10px -4px #000}
+.mi2-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:mi2pulse 2.4s ease-out infinite;pointer-events:none}@keyframes mi2pulse{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.12);opacity:0}}
+.mi2-hero h2{margin:0;font-size:22px;text-align:center}.mi2-hero>p{margin:0;font-size:13px;line-height:1.5;opacity:.85;text-align:center}
+.mi2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mi2-stats div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 4px;text-align:center}.mi2-stats b{display:block;font-size:17px}.mi2-stats span{font-size:10.5px;opacity:.75}
+.mi2-rec{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.95);color:#111827;border-left:5px solid var(--c);transition:transform .2s}.mi2-rec:hover{transform:translateY(-2px)}.mi2-rec:focus-visible{outline:2px solid #fde047}
+.mi2-rec small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--c)}.mi2-rec b{font-size:15px}.mi2-rec span{font-size:12px;color:#4b5563}
+.mi2-dev{margin-top:auto;display:flex;flex-direction:column;gap:8px}.mi2-dev .mi-meter{background:rgba(255,255,255,.15)}.mi2-dev .mi-chip{background:rgba(255,255,255,.14);color:#fff}.mi2-dev .mi-chip.ok{background:#bbf7d0;color:#14532d}.mi2-dev .mi-chip.warn{background:#fde68a;color:#78350f}.mi2-dev .mi-chip.bad{background:#fecaca;color:#7f1d1d}
+.mi-btn2.ghost{background:rgba(255,255,255,.16);text-align:center}.mi2-dev .mi-req{margin:0;align-self:center;background:#fde047;color:#713f12}.mi2-dev .mi-req:empty{display:none}
+.mi2-main{padding:24px 26px 0;overflow:auto;max-height:94vh;display:flex;flex-direction:column;color:var(--text,#0f1222)}
+.mi2-h{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text3,#6b7190);margin:2px 0 10px}
+.mi2-types{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.mi2-type .i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.mi2-type.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 16px 30px -20px var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card,#fff))}.mi2-type.on::after{background:var(--c)}
+.mi2-det{margin-top:18px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--text,#0f1222) 4%,transparent);border:1px solid var(--border,#e5e7f0)}
+.mi2-lvl{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.mi2-lvl .mi-sub{margin:0}
+.mi2-subj{margin-top:10px}.mi2-subj summary{cursor:pointer;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;list-style:none}.mi2-subj summary::-webkit-details-marker{display:none}.mi2-subj summary em{font-style:normal;font-size:12px;font-weight:800;color:#8b5cf6}
+.mi2-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}.mi2-cards.repos{max-height:230px;overflow:auto;padding:2px}
+.mi2-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--border,#e5e7f0);background:var(--card,#fff);color:var(--text,#0f1222);transition:border-color .15s,transform .15s}
+.mi2-card:hover{transform:translateY(-1px)}.mi2-card b{font-size:13px}.mi2-card small{font-size:11.5px;color:var(--text3,#6b7190);line-height:1.35}.mi2-card em{font-style:normal;font-size:10.5px;color:var(--text3,#6b7190)}
+.mi2-card.on{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf626}.mi2-card:focus-visible{outline:2px solid #8b5cf6}
+.mi2-gh{display:flex;align-items:center;gap:0;margin-top:10px;border:1px solid var(--border,#e3e6f0);border-radius:12px;overflow:hidden;background:var(--card,#fff)}.mi2-gh span{padding:0 4px 0 12px;font-size:13px;color:var(--text3,#6b7190)}
+.mi2-gh input{flex:1;min-width:80px;border:0;outline:0;background:none;color:var(--text,#0f1222);font:inherit;font-size:13.5px;padding:10px 4px}.mi2-gh .mi-btn2{border-radius:0;align-self:stretch;display:flex;align-items:center}
+.mi2-say{position:relative;margin-top:10px}.mi2-say textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;color:var(--text,#0f1222);background:var(--card,#fff);border:1px solid var(--border,#e3e6f0);border-radius:14px;padding:12px 90px 12px 12px;resize:vertical}
+.mi2-mic{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#e11d48,#7c3aed);color:#fff;font-weight:800;font-size:12.5px;box-shadow:0 10px 20px -10px #e11d48}
+.mi2-mic.on{animation:mi2pulse2 1.2s ease-in-out infinite}@keyframes mi2pulse2{50%{box-shadow:0 0 0 8px #e11d4833}}.mi2-mic:focus-visible{outline:2px solid #8b5cf6}
+.mi2-note{font-size:13.5px;line-height:1.55;padding:2px 0}
+.mi2-ft{margin-top:auto;justify-content:space-between;bottom:0;padding:14px 0 18px}.mi2-ft #miModeSec{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mi2-ft #miModeSec .mi-help{margin:0}
+.mi2-ft .mi-err{color:#e11d48;margin:0 0 0 auto}.mi2-go{--lc:#e11d48;font-size:15px!important;padding:12px 22px!important;background:linear-gradient(135deg,#e11d48,#7c3aed)!important;box-shadow:0 14px 28px -14px #e11d48}
+@media(max-width:900px){.mi2{grid-template-columns:1fr;overflow:auto}.mi2-hero{padding:20px 16px}.mi2-av{width:96px;height:96px}.mi2-types{grid-template-columns:repeat(2,1fr)}.mi2-main{max-height:none;padding:18px 16px 0}}
+/* ── Motion: AI mock interview (15 Dec 2026) ── */
+@keyframes miSlideL{from{opacity:0;transform:translateX(-28px)}}@keyframes miUp{from{opacity:0;transform:translateY(14px)}}@keyframes miFadeIn{from{opacity:0}}
+@keyframes miPop{0%{opacity:0;transform:scale(.86)}70%{opacity:1;transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes miFloat{50%{transform:translateY(-5px)}}@keyframes miWiggle{25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(8deg) scale(1.1)}}
+@keyframes miBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px) scale(1.08)}70%{transform:translateY(1px)}}
+@keyframes miShine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes miBlob1{50%{transform:translate(30px,40px) scale(1.15)}}@keyframes miBlob2{50%{transform:translate(-36px,-30px) scale(1.2)}}
+@keyframes miGrow{from{transform:scaleX(0)}}@keyframes miDrawL{to{stroke-dashoffset:0}}@keyframes miGlow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c,#8b5cf6) 18%,transparent),0 16px 30px -20px var(--c,#8b5cf6)}}
+@keyframes miCheck{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* setup: panels and cards arrive in order */
+.mi2{animation:uxPop .35s cubic-bezier(.22,1,.36,1)}
+.mi2-hero{animation:miSlideL .55s cubic-bezier(.22,1,.36,1) both;isolation:isolate}
+.mi2-hero::before,.mi2-hero::after{content:'';position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
+.mi2-hero::before{background:#22d3ee;top:-60px;right:-80px;animation:miBlob1 9s ease-in-out infinite}.mi2-hero::after{background:#f43f5e;bottom:-70px;left:-70px;animation:miBlob2 11s ease-in-out infinite}
+.mi2-hero>*{animation:miUp .5s cubic-bezier(.22,1,.36,1) both}.mi2-hero>:nth-child(1){animation-name:miPop;animation-delay:.1s}.mi2-hero>:nth-child(2){animation-delay:.18s}.mi2-hero>:nth-child(3){animation-delay:.24s}.mi2-hero>:nth-child(4){animation-delay:.3s}.mi2-hero>:nth-child(5){animation-delay:.4s}.mi2-hero>:nth-child(6){animation-delay:.48s}
+.mi2-av img{animation:miFloat 4.5s ease-in-out infinite}.mi2-live{animation:miPop .4s cubic-bezier(.22,1,.36,1) .6s both}
+.mi2-stats div{transition:transform .2s,background .2s}.mi2-stats div:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.mi2-rec{position:relative;overflow:hidden}.mi2-rec::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:miShine 3.8s ease-in-out 1.2s infinite;pointer-events:none}
+.mi2-main>*{animation:miUp .5s cubic-bezier(.22,1,.36,1) .12s both}
+.mi2-type{animation:miPop .45s cubic-bezier(.22,1,.36,1) both}.mi2-type:nth-child(1){animation-delay:.16s}.mi2-type:nth-child(2){animation-delay:.22s}.mi2-type:nth-child(3){animation-delay:.28s}.mi2-type:nth-child(4){animation-delay:.34s}.mi2-type:nth-child(5){animation-delay:.4s}
+.mi2-type .i{transition:transform .25s}.mi2-type:hover:not(:disabled) .i{animation:miWiggle .5s ease-in-out}
+.mi2-type.on .i{animation:miBounce .6s cubic-bezier(.22,1,.36,1)}.mi2-type.on{animation:miGlow 2.6s ease-in-out .3s infinite}.mi2-type.on::after{animation:miCheck .4s cubic-bezier(.22,1,.36,1)}
+/* details: content slides in when the type changes */
+#miPanel.mi-swap>*,.mi-swap#miDetT{animation:miUp .38s cubic-bezier(.22,1,.36,1) both}#miPanel.mi-swap>:nth-child(2){animation-delay:.06s}#miPanel.mi-swap>:nth-child(3){animation-delay:.12s}
+.mi2-card,.mi-gaps li,.mi-team{animation:miUp .4s cubic-bezier(.22,1,.36,1) both}
+.mi2-cards>:nth-child(2),.mi-gaps>:nth-child(2){animation-delay:.05s}.mi2-cards>:nth-child(3),.mi-gaps>:nth-child(3){animation-delay:.1s}.mi2-cards>:nth-child(4),.mi-gaps>:nth-child(4){animation-delay:.15s}.mi2-cards>:nth-child(5),.mi-gaps>:nth-child(5){animation-delay:.2s}.mi2-cards>:nth-child(n+6){animation-delay:.25s}
+.mi2-card{transition:border-color .15s,transform .2s,box-shadow .2s}.mi2-card:hover{box-shadow:0 12px 24px -18px rgba(0,0,0,.6)}.mi2-card.on{animation:miPop .35s cubic-bezier(.22,1,.36,1)}
+.mi-pill{transition:transform .15s,background .2s,color .2s}.mi-pill:active{transform:scale(.94)}.mi-pill.on{animation:miPop .3s cubic-bezier(.22,1,.36,1)}
+.mi-seg-b{transition:background .25s,color .25s,box-shadow .25s,transform .15s}.mi-seg-b:active{transform:scale(.95)}
+#miDevRes .mi-chip{animation:miPop .4s cubic-bezier(.22,1,.36,1) both}#miDevRes .mi-chip:nth-child(2){animation-delay:.1s}#miDevRes .mi-chip:nth-child(3){animation-delay:.2s}
+/* start button: light sweep, lift on hover */
+.mi2-go{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s!important}.mi2-go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 20px 34px -14px #e11d48}
+.mi2-go::after{content:'';position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:miShine 3.2s ease-in-out 1.5s infinite;pointer-events:none}
+.mi2-go:disabled::after{animation-duration:1.1s;animation-delay:0s}
+/* report: sections rise in turn, bars fill, questions cascade */
+.plc-airep>*{animation:miUp .5s cubic-bezier(.22,1,.36,1) both}.plc-airep>:nth-child(2){animation-delay:.12s}.plc-airep>:nth-child(3){animation-delay:.22s}.plc-airep>:nth-child(4){animation-delay:.32s}.plc-airep>:nth-child(5){animation-delay:.4s}.plc-airep>:nth-child(n+6){animation-delay:.48s}
+.plc-airep .plc-rb u,.mi-sk u{transform-origin:left;animation:miGrow 1s cubic-bezier(.22,1,.36,1) .35s both}
+.plc-airep .plc-rb:nth-child(2) u{animation-delay:.45s}.plc-airep .plc-rb:nth-child(3) u{animation-delay:.55s}.plc-airep .plc-rb:nth-child(4) u{animation-delay:.65s}.plc-airep .plc-rb:nth-child(5) u{animation-delay:.75s}
+.plc-airep .plc-aiq{animation:miUp .4s cubic-bezier(.22,1,.36,1) both}
+.plc-airep .plc-aiq:nth-of-type(1){animation-delay:.55s}.plc-airep .plc-aiq:nth-of-type(2){animation-delay:.6s}.plc-airep .plc-aiq:nth-of-type(3){animation-delay:.65s}.plc-airep .plc-aiq:nth-of-type(4){animation-delay:.7s}.plc-airep .plc-aiq:nth-of-type(n+5){animation-delay:.75s}
+.plc-airep .plc-aiq-sc,.mi-prev{animation:miPop .45s cubic-bezier(.22,1,.36,1) .7s both}
+.plc-airep .plc-aiq[open]>*:not(summary){animation:miUp .3s ease both}
+/* progress: the line draws itself, dots pop, tiles cascade */
+.mi-line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:miDrawL 1.6s cubic-bezier(.22,1,.36,1) .2s forwards}
+.mi-chart circle{transform-box:fill-box;transform-origin:center;animation:miPop .4s cubic-bezier(.22,1,.36,1) both}
+.mi-tile{animation:miUp .45s cubic-bezier(.22,1,.36,1) both;transition:transform .2s}.mi-tile:hover{transform:translateY(-3px)}
+.mi-tiles>:nth-child(2){animation-delay:.08s}.mi-tiles>:nth-child(3){animation-delay:.16s}.mi-tiles>:nth-child(4){animation-delay:.24s}.mi-tiles>:nth-child(5){animation-delay:.32s}.mi-tiles>:nth-child(6){animation-delay:.4s}
+.mi-tile i.up{animation:miBounce .8s ease 1s 2}
+.mi-btn2.hot{animation:miGlow 2.4s ease-in-out infinite;--c:#10b981}
+@media (prefers-reduced-motion:reduce){.mi2,.mi2 *,.mi2-hero::before,.mi2-hero::after,.plc-airep *,.mi-prog *,.mi-btn2.hot{animation:none!important;transition:none!important}.mi-line{stroke-dashoffset:0}}
+.mi3-hist{display:flex;align-items:center;gap:10px;min-width:0}.mi3-hist-h{font-size:12px;font-weight:800;color:#cdd1e4;white-space:nowrap}.mi3-hist-e{font-size:12.5px;color:#9aa1bd}
+.mi3-hist-l{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.mi3-h{all:unset;cursor:pointer;flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:12px;background:rgba(10,12,28,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-left:4px solid #94a3b8;animation:miUp .4s cubic-bezier(.22,1,.36,1) both;transition:transform .2s}
+.mi3-h:hover{transform:translateY(-2px)}.mi3-h:focus-visible{outline:2px solid #a78bfa}.mi3-h.hi{border-left-color:#22c55e}.mi3-h.mid{border-left-color:#f59e0b}.mi3-h.lo{border-left-color:#ef4444}
+.mi3-h b{font-size:16px}.mi3-h span{font-size:11.5px;font-weight:700}.mi3-h small{font-size:10.5px;color:#9aa1bd}
+/* AI mock card v2 (15 Dec 2026): scores, gaps, subjects to improve */
+.mic{padding:20px 22px;background:linear-gradient(135deg,color-mix(in srgb,#e11d48 5%,var(--card,#fff)),color-mix(in srgb,#7c3aed 6%,var(--card,#fff)))}
+.mic-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.mic-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#e11d48,#7c3aed);box-shadow:0 12px 24px -12px #e11d48;flex:0 0 auto}
+.mic-t{flex:1;min-width:260px}.mic-t h4{margin:0 0 4px;font-size:18px}.mic-t p{margin:0;font-size:13px;color:var(--text2,#4b5563);line-height:1.5}.mic-warn{color:#d97706!important;margin-top:6px!important}
+.mic-cta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mic-go{all:unset;cursor:pointer;padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#e11d48,#7c3aed);box-shadow:0 14px 26px -12px #e11d48;transition:transform .2s;position:relative;overflow:hidden}
+.mic-go:hover{transform:translateY(-2px)}.mic-go:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}.mic-go::after{content:'';position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:miShine 3.4s ease-in-out 1s infinite}
+.mic-link{all:unset;cursor:pointer;font-size:12.5px;font-weight:800;color:#6366f1}.mic-link:focus-visible{outline:2px solid #6366f1}
+.mic-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mic-tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--border,#e5e7f0);border-top:4px solid #94a3b8;animation:miUp .45s cubic-bezier(.22,1,.36,1) both}
+button.mic-tile:not(:disabled){cursor:pointer;transition:transform .2s}button.mic-tile:not(:disabled):hover{transform:translateY(-2px)}.mic-tile:focus-visible{outline:2px solid #7c3aed}
+.mic-tile.hi{border-top-color:#10b981}.mic-tile.mid{border-top-color:#f59e0b}.mic-tile.lo{border-top-color:#ef4444}.mic-tile span{font-size:12px;font-weight:700;color:var(--text3,#6b7190)}.mic-tile b{font-size:24px;letter-spacing:-.02em}.mic-tile small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mic-tiles>:nth-child(2){animation-delay:.06s}.mic-tiles>:nth-child(3){animation-delay:.12s}.mic-tiles>:nth-child(4){animation-delay:.18s}
+.mic-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}
+.mic-box{padding:14px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--border,#e5e7f0);animation:miUp .5s cubic-bezier(.22,1,.36,1) .15s both}
+.mic-bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.mic-bh h5{margin:0;font-size:14.5px;display:flex;align-items:center;gap:6px}.mic-bh em{font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c}
+.mic-mini{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#10b981,#0ea5e9);animation:miGlow 2.4s ease-in-out infinite;--c:#10b981}.mic-mini:focus-visible{outline:2px solid #10b981}
+.mic-box ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.mic-box li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--text,#0f1222) 4%,transparent);animation:miUp .4s ease both}
+.mic-box li:nth-child(2){animation-delay:.05s}.mic-box li:nth-child(3){animation-delay:.1s}.mic-box li:nth-child(4){animation-delay:.15s}.mic-box li:nth-child(5){animation-delay:.2s}
+.mic-box li b{display:block;font-size:13px}.mic-box li small{font-size:11.5px;color:var(--text3,#6b7190)}
+.mic-sub{display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;gap:10px;align-items:center;font-size:13px;padding:5px 0}.mic-sub i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text,#0f1222) 10%,transparent);overflow:hidden}
+.mic-sub u{display:block;height:100%;border-radius:99px;transform-origin:left;animation:miGrow 1s cubic-bezier(.22,1,.36,1) .3s both}.mic-sub span{font-weight:800;font-size:12.5px;white-space:nowrap}
+.mic-tips{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#6366f1 8%,transparent)}.mic-tips h6{margin:0 0 4px;font-size:12.5px}.mic-tips ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
+.mic-none{margin:0;font-size:13px;color:var(--text3,#6b7190)}
+.mic-alert{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fef3c7;color:#78350f;font-size:13px}.mic-alert small{opacity:.75}
+.mic-first{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#6366f1 8%,transparent);font-size:13px}
+@media(max-width:860px){.mic-tiles{grid-template-columns:repeat(2,1fr)}.mic-grid{grid-template-columns:1fr}.mic-cta{align-items:stretch;width:100%}}
+/* ── v8c lobby: full screen, Trisha's office ── */
+#plcAiRoom:has(.mi3){padding:0!important;max-width:none!important;margin:0!important}
+.mi3{position:fixed;inset:0;width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);grid-template-rows:auto 1fr;gap:16px 18px;padding:14px 18px 18px;box-sizing:border-box;color:#f1f2fa;overflow:clip;font-size:14px;isolation:isolate;--text:#f1f2fa;--text2:#cdd1e4;--text3:#9aa1bd;--card:rgba(17,20,38,.72);--border:rgba(255,255,255,.12)}
+.mi3-bg{position:absolute;inset:-40px;z-index:-1;background:var(--office) center/cover no-repeat;filter:blur(28px) saturate(1.15) brightness(.45);transform:scale(1.08)}
+.mi3-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(70% 60% at 90% 100%,rgba(225,29,72,.3),transparent 60%),rgba(8,10,24,.35)}
+.mi3-top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:16px;background:rgba(10,12,28,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+.mi3-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:miGlow 2s infinite;--c:#22c55e}.mi3-top b{font-size:15px}.mi3-sub{color:#9aa1bd;font-size:12.5px}
+
+.mi3-vo{all:unset;cursor:pointer;margin-left:auto;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.1)}.mi3-vo:hover{background:rgba(255,255,255,.2)}.mi3-vo:focus-visible{outline:2px solid #a78bfa}.mi3-vo[aria-pressed="true"]{background:rgba(34,197,94,.22);color:#bbf7d0}
+.mi3-x{all:unset;cursor:pointer;margin-left:8px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}.mi3-x:hover{background:rgba(255,255,255,.2)}.mi3-x:focus-visible{outline:2px solid #a78bfa}
+.mi3-stage{display:flex;flex-direction:column;gap:12px;min-height:0}
+.mi3-tile{position:relative;flex:1;min-height:260px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.12);animation:miPop .6s cubic-bezier(.22,1,.36,1) both}
+.mi3-cam{position:absolute;inset:0;background-size:cover;background-position:50% 35%;animation:mi3Ken 22s ease-in-out infinite alternate}@keyframes mi3Ken{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,-1%)}}
+.mi3-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
+.mi3-name{position:absolute;left:16px;bottom:16px;display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(10,12,28,.6);backdrop-filter:blur(10px)}
+.mi3-name b{font-size:16px}.mi3-name span{grid-column:1;font-size:12px;color:#cdd1e4}.mi3-eq{grid-row:1/3;grid-column:2;display:flex;gap:3px;align-items:center;height:22px}
+.mi3-eq u{display:block;width:3px;height:5px;border-radius:2px;background:#22c55e}.mi3-name.talk .mi3-eq u{animation:mi3Eq 1s ease-in-out infinite}.mi3-name.talk{box-shadow:0 0 0 2px #22c55e88}.mi3-eq u:nth-child(2){animation-delay:.2s}.mi3-eq u:nth-child(3){animation-delay:.4s}.mi3-eq u:nth-child(4){animation-delay:.1s}@keyframes mi3Eq{0%,100%{height:5px}50%{height:20px}}
+.mi3-bubble{position:absolute;left:210px;right:min(26%,236px);bottom:16px;max-width:640px;padding:12px 16px;border-radius:16px;background:rgba(10,12,28,.72);backdrop-filter:blur(10px);font-size:14.5px;line-height:1.5;min-height:22px;opacity:0;transition:opacity .4s}.mi3-bubble.on{opacity:1}
+.mi3-self{position:absolute;right:14px;bottom:14px;width:min(24%,210px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0d1020;box-shadow:0 14px 30px -12px #000,0 0 0 2px rgba(255,255,255,.2);animation:miPop .5s cubic-bezier(.22,1,.36,1) .3s both}
+.mi3-self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}.mi3-self.live video{display:block}.mi3-self.live .mi3-self-off{display:none}
+.mi3-self-off{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#9aa1bd;gap:4px}.mi3-self-off span{font-size:22px}
+.mi3-you{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.6)}.mi3-lvl{position:absolute;left:8px;right:8px;bottom:4px;height:4px;background:rgba(255,255,255,.15)}.mi3-lvl i{background:#22c55e}
+.mi3-dock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mi3-dock .mi-chips{margin:0}.mi3-dock .mi-chip{background:rgba(255,255,255,.12);color:#e5e7f5}
+.mi3-dock .mi-chip.ok{background:#bbf7d0;color:#14532d}.mi3-dock .mi-chip.warn{background:#fde68a;color:#78350f}.mi3-dock .mi-chip.bad{background:#fecaca;color:#7f1d1d}.mi3-dock .mi-req{margin:0;background:#fde047;color:#713f12}.mi3-dock .mi-req:empty{display:none}
+.mi3-dbtn{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 10px 20px -10px #7c3aed}.mi3-dbtn:disabled{opacity:.7;cursor:wait}.mi3-dbtn:focus-visible{outline:2px solid #fde047}
+.mi3-stats{display:grid;grid-template-columns:repeat(3,90px) 1fr;gap:10px}.mi3-stats>div{padding:10px;border-radius:14px;background:rgba(10,12,28,.55);backdrop-filter:blur(10px);text-align:center;border:1px solid rgba(255,255,255,.08)}.mi3-stats b{display:block;font-size:19px}.mi3-stats span{font-size:11px;color:#9aa1bd}
+.mi3-rec{padding:10px 14px}
+.mi3-panel{padding:18px 18px 0!important;border-radius:22px;background:rgba(12,14,30,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);max-height:none!important;min-height:0;overflow:auto;animation:miSlideR .55s cubic-bezier(.22,1,.36,1) both}@keyframes miSlideR{from{opacity:0;transform:translateX(30px)}}
+.mi3-types{display:flex;flex-direction:column;gap:7px}
+.mi3-type{flex-direction:row!important;align-items:center;gap:12px!important;padding:10px 12px!important;animation:miUp .4s cubic-bezier(.22,1,.36,1) both}.mi3-type:nth-child(2){animation-delay:.05s}.mi3-type:nth-child(3){animation-delay:.1s}.mi3-type:nth-child(4){animation-delay:.15s}.mi3-type:nth-child(5){animation-delay:.2s}
+.mi3-type .i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--c) 22%,transparent);flex:0 0 auto}.mi3-type .t{display:flex;flex-direction:column;min-width:0;flex:1}.mi3-type em{margin:0!important;padding:0!important}
+.mi3-type.on{border-color:var(--c)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)!important;background:color-mix(in srgb,var(--c) 14%,transparent)!important}.mi3-type.on::after{display:none}.mi3-type.on em{color:var(--c)}
+.mi3-type:hover:not(:disabled) .i{animation:miWiggle .5s ease-in-out}
+.mi3-drop{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;padding:20px 14px;border-radius:16px;border:2px dashed rgba(255,255,255,.22);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.mi3-drop:hover,.mi3-drop.over{border-color:#a78bfa;background:rgba(139,92,246,.1)}.mi3-drop.has{border-style:solid;border-color:#22c55e;background:rgba(34,197,94,.08)}.mi3-drop .i{font-size:26px}.mi3-drop b{font-size:13.5px}.mi3-drop small{font-size:11.5px;color:#9aa1bd}
+.mi3-spin{animation:mi3Spin 1s linear infinite;display:inline-block}@keyframes mi3Spin{to{transform:rotate(360deg)}}
+.mi3-peek{margin-top:8px;font-size:12.5px}.mi3-peek summary{cursor:pointer;color:#a78bfa;font-weight:700}.mi3-peek pre{white-space:pre-wrap;max-height:160px;overflow:auto;font-size:11.5px;background:rgba(0,0,0,.3);padding:10px;border-radius:10px;margin:6px 0 0;color:#cdd1e4}
+.mi3 .mi2-go{white-space:nowrap}.mi3 .mi2-ft{flex-wrap:wrap;background:linear-gradient(180deg,transparent,rgba(12,14,30,.95) 30%);position:sticky;bottom:0;margin-top:auto}
+.mi3 .mi2-det{background:rgba(255,255,255,.04)}.mi3 .mi-seg{background:rgba(255,255,255,.08)}.mi3 .mi-seg-b.on,.mi3 .mi-setup .mi-seg-b.plc-tgl.on{background:rgba(255,255,255,.16);color:#fff}
+.mi3 .mi2-card,.mi3 .mi2-gh,.mi3 .mi2-say textarea,.mi3 .mi-f input,.mi3 .mi-f textarea{background:rgba(255,255,255,.05)}
+.mi3 .mi-seg-b.plc-tgl{border:0;background:none;color:#cdd1e4;margin:0}.mi3 .mi-seg-b.plc-tgl.on{background:rgba(255,255,255,.16);color:#fff}.mi3 .plc-tgl{margin:0}
+@media(max-width:980px){.mi3{grid-template-columns:1fr;overflow:auto}.mi3-tile{min-height:240px;flex:none;aspect-ratio:16/10}.mi3-stats{grid-template-columns:repeat(3,1fr)}.mi3-rec{grid-column:1/-1}.mi3-bubble{left:12px;right:12px;bottom:72px}.mi3-self{top:12px;transform:none;width:32%}.mi3-panel{overflow:visible}}
+@media (prefers-reduced-motion:reduce){.mi3 *,.mi3-cam{animation:none!important}}
 .ps2{--ink:var(--pText,#0f1222);--mut:var(--pMuted,#6b7190);--line:var(--pBorder,#e7e9f2);--card:var(--pSurf,#fff);--acc:#4f46e5;color:var(--ink)}
 .ps2-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .ps2-title{display:flex;gap:14px;align-items:center}.ps2-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 12px 26px -12px #4f46e5}
@@ -20464,12 +20669,16 @@ const _PS_KIND = { project: ['🧩', 'Project team'], elite: ['🏅', 'Elite tea
 let _ps = { cur: null, tab: 'teams', edit: false };
 const _psK = k => _PS_KIND[k] || _PS_KIND.custom;
 // "PGCP-BDA" style course labels (code first, like the rest of Saarthi); batches carry their course when no course is chosen
-function _psCLabelRaw(c){ const code = String(c.code || '').trim(), name = String(c.name || '').trim(); return (code.length > name.length ? code : name) || code || name; }
+// programme of a course (BDA / AI / AC), read from every text field of its row, the server's and the cached one
+function _psProg(c){ if (!c) return ''; const row = Object.assign({}, ((typeof cache !== 'undefined' && cache.courses) || []).find(x => String(x.id) === String(c.id)) || {}, c);
+  const t = Object.entries(row).filter(([k, v]) => typeof v === 'string' && !/^(id|created|updated)/i.test(k)).map(([, v]) => v).join(' | ').toUpperCase();
+  return /\bD?BDA\b|BIG ?DATA/.test(t) ? 'BDA' : /\bAI\b|ARTIFICIAL/.test(t) ? 'AI' : /\bD?AC\b|ADVANCED COMPUTING/.test(t) ? 'AC' : ''; }
+function _psCLabelRaw(c){ const pr = _psProg(c); if (pr) return 'PGCP-' + pr; const code = String(c.code || '').trim(), name = String(c.name || '').trim(); return (code.length > name.length ? code : name) || code || name; }
 const _psCN = id => _psCLabel(((_ps.L || {}).courses || []).find(c => String(c.id) === String(id)));
 const _psBLabel = (b, withCourse) => b ? (withCourse ? `${b.name} · ${_psCN(b.course_id)}` : b.name) : '';
 // "PGCP-BDA" style course labels; courses that share a name and have no code are told apart by their batches
-function _psCLabel(c){ if (!c) return ''; const code = String(c.code || '').trim(), name = String(c.name || '').trim();
-  let l = code && name && !code.toUpperCase().includes(name.toUpperCase()) && !name.toUpperCase().includes(code.toUpperCase()) ? `${code} · ${name}` : (code.length > name.length ? code : name) || code || name;
+function _psCLabel(c){ if (!c) return ''; const code = String(c.code || '').trim(), name = String(c.name || '').trim(), pr = _psProg(c);
+  let l = pr ? 'PGCP-' + pr : code && name && !code.toUpperCase().includes(name.toUpperCase()) && !name.toUpperCase().includes(code.toUpperCase()) ? `${code} · ${name}` : (code.length > name.length ? code : name) || code || name;
   const L = _ps.L || {}; if ((L.courses || []).filter(x => x !== c && _psCLabelRaw(x) === _psCLabelRaw(c)).length) { const bs = (L.batches || []).filter(b => String(b.course_id) === String(c.id)).map(b => b.name); l += bs.length ? ` · ${bs.slice(0, 2).join(', ')}${bs.length > 2 ? '…' : ''}` : ` · #${c.id}`; } return l; }
 async function renderAdminProjects(){
   const el = document.getElementById('adminContent');
@@ -27900,6 +28109,7 @@ async function renderStudentPlacement() {
   const P = _plcProgress(cache.scores.filter(s => s.studentId === currentUser.id), cfg, required);
   window._plcP = P;
   const [cBy, rBy] = await Promise.all([_plcFetchCoding([currentUser.id]), _plcFetchReviews([currentUser.id])]);
+  window._plcRevs = rBy[currentUser.id] || []; window._plcRevsAt = Date.now();
   const R = _plcPRI(P, _plcSolvedFor(cBy[currentUser.id], cfg, currentUser.batch_id), rBy[currentUser.id] || [], cfg);
   window._plcStu = { R, cfg, P };
   const band = _plcBand(R.pri);
@@ -28054,7 +28264,9 @@ async function _plcFetchCoding(ids) {
 }
 async function _plcFetchReviews(ids) {
   try {
-    const rows = await fetchAllRows(() => { let q = SB.from('placement_reviews').select('*').order('created_at', { ascending: false }); if (ids && ids.length === 1) q = q.eq('student_id', ids[0]); return q; });
+    let rows;   // the table is closed to the public key after the step 8 SQL (VAPT 15 Dec 2026); until then the old direct read still works
+    try { rows = (await _plcAiCall('reviews', ids && ids.length ? { ids } : {})).rows || []; }
+    catch (e) { window._plcRevErr = e.message; rows = await fetchAllRows(() => { let q = SB.from('placement_reviews').select('*').order('created_at', { ascending: false }); if (ids && ids.length === 1) q = q.eq('student_id', ids[0]); return q; }); }
     const by = {}; rows.forEach(r => (by[r.student_id] = by[r.student_id] || []).push(r)); return by;
   } catch (e) { console.warn('plc reviews', e); return {}; }
 }
@@ -28415,9 +28627,9 @@ function _plcPRI(P, sv, reviews, cfg) {
   if (typeof sv === 'number') sv = { n: sv, target: cfg.codingTarget || 25 };
   const w = _plcWeights(cfg), mode = cfg.mockMode || 'ai';
   const fac = _plcLatest(reviews, 'mock'), prof = _plcLatest(reviews, 'profile');
-  // Graded AI mock counts first; if a student has only practice interviews, their latest practice score counts.
-  // The most recent finished interview of each round counts, graded or practice.
-  const _aiOf = (hr) => (reviews || []).filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && (((r.data || {}).round === 'hr') === hr)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] || null;
+  // 15 Dec 2026: the BEST finished interview of each round counts (graded or practice), so a weaker later attempt,
+  // a new interview type or a gap drill never erases a student's earlier work. Gap drills do not count.
+  const _aiOf = (hr) => (reviews || []).filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && (r.data || {}).round !== 'drill' && (((r.data || {}).round === 'hr') === hr)).sort((a, b) => (_plcAiPct(b) - _plcAiPct(a)) || String(b.created_at).localeCompare(String(a.created_at)))[0] || null;
   const aiT = _aiOf(false), aiH = _aiOf(true);
   const _pr = r => r && r.kind === 'ai_practice' ? ' (practice)' : '';
   const rw = Math.max(0, Math.min(100, ((cfg.aiMock || {}).techWeight == null ? 70 : +(cfg.aiMock || {}).techWeight))) / 100;
@@ -28474,25 +28686,460 @@ async function _plcOpenCode(id) {
   try { await openCodingQuestion(id); } catch (e) { toast('Could not open the problem: ' + (e.message || e), 'error'); }
 }
 
+// ════════ AI mock interview v8 (15 Dec 2026): five interview types, device check, progress, gap drill, fairness log ════════
+const MI_TYPES = [
+  { k: 'tech',    ic: '🧑‍💻', t: 'Technical',        d: 'Subjects you pick, a coding task and a work scenario', m: '~15 min' },
+  { k: 'project', ic: '📁',   t: 'Project deep-dive', d: 'The AI reads your project and asks about your own work', m: '~12 min' },
+  { k: 'jd',      ic: '💼',   t: 'Job description',   d: 'Paste a JD: questions on exactly what the job asks for', m: '~15 min' },
+  { k: 'hr',      ic: '🤝',   t: 'HR round',          d: 'About you, strengths, teamwork, goals, salary', m: '~10 min' },
+  { k: 'drill',   ic: '🎯',   t: 'Fix my gaps',       d: 'A quick round on the points you missed last time', m: '~5 min' },
+];
+const MI_ROUND_TAG = { tech: '🧑‍💻 TECHNICAL ROUND', hr: '🤝 HR ROUND', project: '📁 PROJECT DEEP-DIVE', jd: '💼 JOB DESCRIPTION ROUND', drill: '🎯 GAP DRILL' };
+function _miGaps(revs) {   // same rule as the server: recent spoken answers below 7, newest first, max 5
+  const out = [], seen = new Set();
+  (revs || []).filter(r => r.kind === 'ai_mock' || r.kind === 'ai_practice').sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 5)
+    .forEach(r => ((r.data || {}).items || []).forEach(it => { if (out.length < 5 && !it.lang && +it.score < 7 && it.q && !seen.has(it.q)) { seen.add(it.q); out.push(it); } }));
+  return out;
+}
+// ── 10-second device check: microphone level, server round-trip, voice support ──
+function _miDevChips(r) {
+  if (!r) return '<span class="mi-chip">🎙️ Mic: not checked</span><span class="mi-chip">📶 Network: not checked</span>';
+  const c = (ok, t) => `<span class="mi-chip ${ok === true ? 'ok' : ok === 'warn' ? 'warn' : 'bad'}">${t}</span>`;
+  return c(r.mic, r.mic === true ? '🎙️ Mic is clear' : r.mic === 'warn' ? '🎙️ Mic is quiet: move closer' : '🎙️ Could not hear you') + c(r.net, r.net === true ? `📶 Network good · ${r.ms} ms` : r.net === 'warn' ? `📶 Network slow · ${r.ms} ms` : '📶 Server not reachable') + c(r.voice, r.voice ? '🗣️ Voice answers supported' : '🗣️ Use Chrome or Edge');
+}
+async function _miDevCheck(btn) {
+  btn.disabled = true; btn.textContent = 'Listening…';
+  let stream = null, ac = null; const res = { mic: false, net: false, ms: 0, voice: _plcHasSR() || _plcCanRec() };
+  const netP = (async () => { const t0 = performance.now(); try { await _plcAiCall('ping', {}); res.ms = Math.round(performance.now() - t0); res.net = res.ms < 1500 ? true : res.ms < 5000 ? 'warn' : false; } catch (e) { res.net = false; } })();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    ac = new (window.AudioContext || window.webkitAudioContext)(); const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+    const buf = new Float32Array(an.fftSize), m = document.getElementById('miMeter'); let peak = 0; const t0 = Date.now();
+    await new Promise(done => { const tick = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; const rms = Math.sqrt(s / buf.length); peak = Math.max(peak, rms);
+      if (m) m.style.width = Math.min(100, rms * 600) + '%'; btn.textContent = `Listening… ${Math.max(0, 8 - Math.floor((Date.now() - t0) / 1000))}s`;
+      if (Date.now() - t0 < 8000 && !(peak > 0.08 && Date.now() - t0 > 3000)) requestAnimationFrame(tick); else done(); }; tick(); });
+    res.mic = peak > 0.05 ? true : peak > 0.015 ? 'warn' : false;
+  } catch (e) { res.mic = false; toast('Allow microphone access (the icon in the address bar), then check again.', 'error'); }
+  finally { if (stream) stream.getTracks().forEach(t => t.stop()); try { ac && ac.close(); } catch (e) {} const m = document.getElementById('miMeter'); if (m) m.style.width = '0'; }
+  await netP;
+  window._plcDevRes = res; window._plcDevOK = res.mic !== false && res.net !== false;
+  const el = document.getElementById('miDevRes'); if (el) el.innerHTML = _miDevChips(res);
+  btn.disabled = false; btn.textContent = '↻ Check again'; _miSync();
+}
+// ── v8b setup screen (15 Dec 2026): two-panel layout, one-tap recommendation, almost no typing ──
+const MI_COL = { tech: '#6366f1', project: '#8b5cf6', jd: '#0ea5e9', hr: '#f59e0b', drill: '#10b981' };
+const MI_JD_SAMPLES = [
+  { t: 'Data Analyst · service company', c: 'TCS', ct: 'service', jd: 'Role: Data Analyst (Fresher). Responsibilities: write SQL queries to extract and clean data, build Excel and Power BI dashboards, analyse trends and present insights to business teams. Required skills: SQL (joins, group by, window functions), Excel, Power BI or Tableau, basic statistics, Python with Pandas. Good to have: communication skills, data storytelling.' },
+  { t: 'Data Engineer · consulting', c: 'Accenture', ct: 'service', jd: 'Role: Associate Data Engineer. Build and maintain batch and streaming data pipelines. Required skills: Python, SQL, PySpark / Spark, Hadoop ecosystem (HDFS, Hive), Kafka basics, data warehousing and ETL concepts, Linux, Git. Good to have: AWS (S3, EMR, Glue), Airflow, Docker.' },
+  { t: 'ML Engineer · product startup', c: '', ct: 'startup', jd: 'Role: Machine Learning Engineer (0-1 years). Train, evaluate and deploy ML models. Required skills: Python, NumPy, Pandas, scikit-learn, supervised and unsupervised learning, model evaluation metrics, feature engineering, SQL. Good to have: deep learning (PyTorch or TensorFlow), NLP or LLM basics, REST APIs with FastAPI, Docker, Git.' },
+  { t: 'Java Developer · product', c: '', ct: 'product', jd: 'Role: Software Engineer - Java (Fresher). Build backend services. Required skills: Core Java, OOP, collections, multithreading basics, data structures and algorithms, Spring Boot, REST APIs, SQL / MySQL, Git. Good to have: microservices, unit testing with JUnit, Docker.' },
+];
+function _miRecommend(gaps, revs) {
+  const ai = (revs || []).filter(r => r.kind === 'ai_mock' || r.kind === 'ai_practice');
+  if (gaps.length >= 2) return { k: 'drill', why: `${gaps.length} answers from your last interviews are below 7. Fix them in 5 minutes.` };
+  if (!ai.length) return { k: 'tech', why: 'Start with a practice technical round. It sets your baseline.' };
+  if (!ai.some(r => (r.data || {}).round === 'project')) return { k: 'project', why: 'Most interviews start with your project. Let Trisha grill you on it.' };
+  if (!ai.some(r => (r.data || {}).round === 'hr')) return { k: 'hr', why: 'You have not tried the HR round yet. It takes 10 minutes.' };
+  return { k: 'jd', why: 'Practise for a real job: pick a sample JD or paste one.' };
+}
+function _miType(k) {
+  const S = window._plcAiSel; S.round = k; if (k === 'drill') S.mode = 'practice';
+  document.querySelectorAll('.mi-type').forEach(x => { x.classList.toggle('on', x.dataset.v === k); x.setAttribute('aria-checked', x.dataset.v === k); });
+  const p = document.getElementById('miPanel'), dt = document.getElementById('miDetT');
+  if (dt) dt.textContent = { tech: 'Your role', project: 'Which project?', jd: 'Which job?', hr: 'HR round', drill: 'Your gaps' }[k];
+  if (!p) return; if (S._last !== k) { _miSwap(p); _miSwap(dt); if (S._last) _miType_say(MI_SAY[k]); } S._last = k;
+  if (k === 'tech') {
+    const r = PLC_ROLES.find(x => x.c === window._miRole0) || PLC_ROLES[0];
+    p.innerHTML = `<div id="plcAiRole" class="mi-pills">${PLC_ROLES.map(x => `<button type="button" class="mi-pill plc-tgl ${x.c === r.c ? 'on' : ''}" data-r="${x.c}" onclick="window._miRole0='${x.c}';_plcAiRolePick(this);_miSubjSum()">${x.ic} ${escHtml(x.n)}</button>`).join('')}</div>
+      <details class="mi2-subj"><summary><span id="miSubjSum"></span><em>Change subjects</em></summary>
+        <div id="plcAiDom" class="mi-pills" style="margin-top:8px">${PLC_AI_AREAS.map(a => `<button type="button" class="mi-pill plc-tgl ${r.a.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on');_miSubjSum()">${escHtml(a.n)}</button>`).join('')}</div></details>`;
+    _miSubjSum();
+  } else if (k === 'project') {
+    const segs = [['team', '👥 Team'], ['gh', '🐙 GitHub'], ['file', '📄 Report / slides'], ['own', '🎙️ Tell']];
+    p.innerHTML = `<div class="mi-seg" data-g="psrc">${segs.map(([v, t]) => `<button type="button" class="mi-seg-b ${S.psrc === v ? 'on' : ''}" data-g="psrc" data-v="${v}" onclick="_miSet(this)">${t}</button>`).join('')}</div><div id="miProj"></div>`;
+    _miProjDraw();
+  } else if (k === 'jd') {
+    const allJ = MI_JD_SAMPLES.concat(MI_JD_MORE);
+    p.innerHTML = `<div class="mi2-cards">${allJ.map((j, i) => `<button type="button" class="mi2-card ${S.jdPick === i ? 'on' : ''}" onclick="_miJdPick(${i})"><b>${escHtml(j.t)}</b><small>${escHtml(j.jd.slice(0, 70))}…</small></button>`).join('')}
+        <button type="button" class="mi2-card ${S.jdPick === -3 ? 'on' : ''}" onclick="window._plcAiSel.jdPick=-3;_miType('jd')"><b>📄 Upload a JD</b><small>PDF or Word from a placement drive</small></button>
+        <button type="button" class="mi2-card ${S.jdPick === -2 ? 'on' : ''}" onclick="_miJdPaste()"><b>📋 Paste a real JD</b><small>From LinkedIn, Naukri or an email</small></button></div>
+      ${S.jdPick === -3 ? `<div id="miJdFile">${_miDropHTML('jd')}</div>` : ''}
+      <div id="miJdBox" style="${S.jdPick === -1 ? 'display:none' : ''}">
+        <div class="mi-row2"><label class="mi-f">Company <span>optional</span><input id="miCo" maxlength="80" placeholder="e.g. Accenture" value="${escHtml(S.co || '')}"></label>
+          <div class="mi-f"><span class="mi-fl">Company type</span><div class="mi-seg" data-g="ctype">${[['service', 'Service'], ['product', 'Product'], ['startup', 'Startup'], ['any', 'Not sure']].map(([v, t]) => `<button type="button" class="mi-seg-b ${S.ctype === v ? 'on' : ''}" data-g="ctype" data-v="${v}" onclick="_miSet(this)">${t}</button>`).join('')}</div></div></div>
+        <label class="mi-f">Job description <span class="mi-cnt" id="miJdCnt">${(S.jd || '').length} / 8000</span><textarea id="miJd" rows="5" maxlength="8000" oninput="window._plcAiSel.jd=this.value;document.getElementById('miJdCnt').textContent=this.value.length+' / 8000'" placeholder="Paste the job description here">${escHtml(S.jd || '')}</textarea></label></div>
+      <p class="mi-help">📊 You get a score for every skill the job asks for, and a list of what to study.</p>`;
+  } else if (k === 'hr') p.innerHTML = `<div class="mi2-note">Nothing to fill in. Introduction, strengths, teamwork, pressure, goals and salary. Tip: answer with <b>STAR</b> (Situation, Task, Action, Result).</div>`;
+  else if (k === 'drill') { const g = _miGaps(window._plcRevs);
+    p.innerHTML = `<ol class="mi-gaps">${g.map(it => `<li><span class="plc-aiq-sc ${+it.score >= 4 ? 'mid' : 'lo'}">${+it.score}/10</span><div><b>${escHtml(it.q)}</b><small>${escHtml(it.area || '')}${(it.missed || []).length ? ' · missed: ' + escHtml((it.missed || []).slice(0, 2).join('; ')) : ''}</small></div></li>`).join('')}</ol>
+      <p class="mi-help">Practice only, nothing to fill in. Aim for 7+ on each: your report shows before → now.</p>`; }
+  _miSync();
+}
+function _miSubjSum() { const on = [...document.querySelectorAll('#plcAiDom .plc-tgl.on')].map(x => x.textContent.trim()); const e = document.getElementById('miSubjSum'); if (e) e.textContent = on.length ? `Subjects: ${on.slice(0, 4).join(', ')}${on.length > 4 ? ` +${on.length - 4}` : ''}` : 'No subjects picked'; }
+function _miJdPick(i) { const S = window._plcAiSel, j = MI_JD_SAMPLES.concat(MI_JD_MORE)[i]; S.jdPick = i; S.jd = j.jd; S.co = j.c; S.ctype = j.ct; _miType('jd'); }
+function _miJdPaste() { const S = window._plcAiSel; S.jdPick = -2; if (MI_JD_SAMPLES.concat(MI_JD_MORE).some(j => j.jd === S.jd)) { S.jd = ''; S.co = ''; S.ctype = 'any'; } _miType('jd');
+  if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(t => { t = String(t || '').trim(); if (t.length > 80 && !S.jd) { S.jd = t.slice(0, 8000); _miType('jd'); toast('Pasted from your clipboard', 'success'); } }).catch(() => {});
+  setTimeout(() => { const x = document.getElementById('miJd'); if (x && !x.value) x.focus(); }, 50); }
+function _miSync() {
+  const S = window._plcAiSel, am = (_plcCfgCache || PLC_DEF).aiMock || {};
+  document.querySelectorAll('.mi-seg[data-g="mode"] .mi-seg-b').forEach(x => x.classList.toggle('on', x.dataset.v === S.mode));
+  const h = document.getElementById('miModeHelp'); if (h) h.textContent = S.mode === 'graded' ? `Counts in readiness · ${am.gradedPerWeek || 1} per week · mic check needed` : 'Unlimited · instant feedback · your best score counts';
+  const ms = document.getElementById('miModeSec'); if (ms) ms.style.visibility = S.round === 'drill' ? 'hidden' : '';
+  const rq = document.getElementById('miDevReq'); if (rq) rq.textContent = S.mode === 'graded' && S.round !== 'drill' && !window._plcDevOK ? 'Needed for graded' : '';
+  const lv = document.getElementById('miLvlRow'); if (lv) lv.style.display = ['tech', 'project', 'jd'].includes(S.round) ? '' : 'none';
+  const go = document.getElementById('plcAiGo'); if (go && !go.disabled) go.textContent = { tech: 'Start technical round →', project: 'Start project deep-dive →', jd: 'Start JD interview →', hr: 'Start HR round →', drill: 'Fix my gaps →' }[S.round] || 'Start interview →';
+  const e = document.getElementById('miGoHelp'); if (e) e.textContent = '';
+}
+function _miSet(b) {
+  const S = window._plcAiSel; if (b.dataset.g === 'psrc') { const ta = document.getElementById('miPText'); if (ta) S.ptext = ta.value; }
+  S[b.dataset.g] = b.dataset.v;
+  b.parentElement.querySelectorAll('.mi-seg-b').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.g === 'psrc') _miProjDraw();
+  _miSync();
+}
+async function _miProjDraw() {
+  const box = document.getElementById('miProj'), S = window._plcAiSel; if (!box) return;
+  if (S.psrc === 'file') { box.innerHTML = _miDropHTML('p') + '<p class="mi-help">📄 Upload your project report, PPT, synopsis or notebook. Trisha reads it and asks about your choices, results and your own part.</p>'; return; }
+  if (S.psrc === 'own') {
+    box.innerHTML = `<div class="mi2-say"><textarea id="miPText" rows="4" maxlength="4000" placeholder="Just talk: what it does, which data and models or tools, your result, and what you built yourself." oninput="window._plcAiSel.ptext=this.value">${escHtml(S.ptext || '')}</textarea>
+      ${_plcHasSR() ? `<button type="button" class="mi2-mic" id="miDict" onclick="_miDictate(this)" aria-label="Speak instead of typing">🎙️<span>Speak</span></button>` : ''}</div>
+      <p class="mi-help">🎙️ Press <b>Speak</b> and describe your project in 30 seconds: no typing needed. A few lines are enough.</p>`;
+    return;
+  }
+  if (!window._miTeams) { box.innerHTML = `<div class="ux-sk" style="height:58px;border-radius:14px;margin-top:10px"></div>`;
+    try { const d = await _plcAiCall('project_options', {}); window._miTeams = d.teams || []; window._miGh = window._miGh || d.github || ''; } catch (e) { window._miTeams = []; } }
+  if (!document.getElementById('miProj') || window._plcAiSel.psrc !== S.psrc) return;
+  if (S.psrc === 'team') {
+    const d = window._miTeams;
+    if (!d.length) { box.innerHTML = `<div class="mi-empty">You are not in a project team yet. Pick <b>🐙 My GitHub</b> or <b>🎙️ Tell about it</b>.</div>`; return; }
+    if (!d.some(t => t.id === S.team)) S.team = (d.find(t => !t.archived) || d[0]).id;
+    box.innerHTML = `<div class="mi2-cards">${d.map(t => `<button type="button" class="mi2-card ${t.id === S.team ? 'on' : ''}" onclick="window._plcAiSel.team=${t.id};_miProjDraw()"><b>${escHtml(t.title || 'Untitled project')}</b><small>${escHtml(t.label)}${t.repo ? ' · 🔗 GitHub' : ''}</small></button>`).join('')}</div>
+      <p class="mi-help">✅ Nothing to type: Trisha reads your team's GitHub, submissions and your weekly updates.</p>`;
+  } else {
+    const repos = window._miRepos;
+    box.innerHTML = `<div class="mi2-gh"><span>github.com/</span><input id="miGhU" maxlength="120" placeholder="username, organisation or owner/repo" value="${escHtml(window._miGh || '')}" onkeydown="if(event.key==='Enter')_miGhLoad()"><button type="button" class="mi-btn2" onclick="_miGhLoad()">Show my repos</button></div>
+      <div id="miRepos">${repos ? _miReposHTML(repos) : '<p class="mi-help">Type your GitHub name (or <b>owner/repo</b>, e.g. CDACMum/Upvanta). Pick a repo, done.</p>'}</div>`;
+    if (!repos && window._miGh) _miGhLoad();
+  }
+}
+function _miReposHTML(list) {
+  const S = window._plcAiSel;
+  if (!list.length) return '<div class="mi-empty">No public repositories found. Make your project repo public, or pick <b>🎙️ Tell about it</b>.</div>';
+  return `<div class="mi2-cards repos">${list.map((r, i) => `<button type="button" class="mi2-card ${S.repo === r.url ? 'on' : ''}" onclick="_miRepoPick(${i})"><b>📦 ${escHtml(r.name)}</b><small>${escHtml(r.desc || 'No description')}</small><em>${[r.lang, r.stars ? '★ ' + r.stars : '', r.pushed ? 'updated ' + new Date(r.pushed).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : ''].filter(Boolean).map(escHtml).join(' · ')}</em></button>`).join('')}</div>`;
+}
+function _miRepoPick(i) { const r = window._miRepos[i], S = window._plcAiSel; S.repo = r.url; S.repoName = r.name; S.repoDesc = r.desc; const b = document.getElementById('miRepos'); if (b) b.innerHTML = _miReposHTML(window._miRepos); }
+function _miDictate(btn) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, ta = document.getElementById('miPText'); if (!SR || !ta) return;
+  if (window._miSR) { try { window._miSR.stop(); } catch (e) {} return; }
+  const r = new SR(); r.lang = 'en-IN'; r.continuous = true; r.interimResults = true; const base = ta.value ? ta.value.trim() + ' ' : '';
+  r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = (base + t).slice(0, 4000); window._plcAiSel.ptext = ta.value; };
+  r.onend = () => { window._miSR = null; btn.classList.remove('on'); btn.innerHTML = '🎙️<span>Speak</span>'; };
+  r.onerror = () => toast('Allow the microphone to speak your description', 'error');
+  window._miSR = r; btn.classList.add('on'); btn.innerHTML = '⏹<span>Stop</span>'; try { r.start(); } catch (e) { window._miSR = null; }
+}
+
+// ── Motion for the AI mock interview (15 Dec 2026): entrances, count-ups, ring and bar fills, chart drawing ──
+const _miReduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function _miCount(el, to, ms, fmt) {
+  if (!el) return; if (_miReduce()) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+}
+function _miAnim(root) {
+  if (!root) return;
+  // numbers count up (stats, score)
+  root.querySelectorAll('.mi2-stats b, .plc-airep-top .plc-ring .v b').forEach(b => { const m = /^(\D*)(\d+)(\D*)$/.exec(b.textContent.trim()); if (m) _miCount(b, +m[2], 900, v => m[1] + v + m[3]); });
+  // score ring fills from empty
+  const ring = root.querySelector('.plc-airep-top .plc-ring svg circle:last-child');
+  if (ring && !_miReduce()) { const full = ring.getAttribute('stroke-dasharray'), end = ring.getAttribute('stroke-dashoffset'); ring.style.transition = 'none'; ring.style.strokeDashoffset = full;
+    requestAnimationFrame(() => requestAnimationFrame(() => { ring.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1) .15s'; ring.style.strokeDashoffset = end; })); }
+  // celebrate a "ready" result
+  const top = root.querySelector('.plc-airep'); if (top && top.dataset.verdict === 'ready' && !_miReduce() && typeof _hkConfetti === 'function') setTimeout(() => { try { _hkConfetti(); } catch (e) {} }, 900);
+}
+function _miSwap(el) { if (!el || _miReduce()) return; el.classList.remove('mi-swap'); void el.offsetWidth; el.classList.add('mi-swap'); }
+
+// ── v8c lobby (15 Dec 2026): full-screen pre-join room in Trisha's office, live self-view, files and GitHub without typing ──
+const MI_JD_MORE = [
+  { t: 'Business Analyst · service', c: 'Infosys', ct: 'service', jd: 'Role: Business Analyst / Data Analyst Trainee. Gather requirements, analyse data in SQL and Excel, build Power BI reports, write documentation and user stories. Required skills: SQL, Excel (pivot tables, VLOOKUP), Power BI, statistics basics, communication. Good to have: Python, Agile/Scrum.' },
+  { t: 'Big Data Developer · product', c: '', ct: 'product', jd: 'Role: Big Data Developer (Fresher). Build data processing jobs on Hadoop and Spark. Required skills: Hadoop (HDFS, YARN, MapReduce), Hive, Spark (RDD, DataFrame, Spark SQL), Kafka, NoSQL (HBase or MongoDB), Python or Scala, Linux. Good to have: Airflow, cloud (AWS EMR / Azure Databricks).' },
+  { t: 'GenAI Engineer · startup', c: '', ct: 'startup', jd: 'Role: GenAI / LLM Engineer (0-1 years). Build LLM features: prompting, retrieval augmented generation (RAG), embeddings and vector databases, evaluation. Required skills: Python, deep learning basics, transformers, LangChain or LlamaIndex, REST APIs, Git. Good to have: fine-tuning, Docker, cloud deployment.' },
+  { t: 'Cloud / DevOps · service', c: 'Wipro', ct: 'service', jd: 'Role: Cloud & DevOps Associate. Required skills: Linux, shell scripting, Git, CI/CD (Jenkins or GitHub Actions), Docker, Kubernetes basics, AWS (EC2, S3, IAM, VPC), networking basics. Good to have: Terraform, monitoring (Prometheus, Grafana), Python.' },
+];
+// ── read a file in the browser: PDF, Word, PowerPoint, notebook, text ──
+async function _miUnzip(buf, want) {   // tiny ZIP reader (DOCX/PPTX are ZIP files)
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder();
+  let e = -1; for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('This file looks damaged.');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = [];
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (!want(name)) continue;
+    const ds = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = u8.subarray(ds, ds + csz);
+    let data = raw; if (meth === 8) { if (!window.DecompressionStream) throw new Error('Use Chrome or Edge to read Word or PowerPoint files.'); data = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+    out.push({ name, text: td.decode(data) });
+  }
+  return out;
+}
+const _miXmlText = (x, para) => x.replace(new RegExp(`</${para}>`, 'g'), '\n').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s+/g, '\n').trim();
+function _miLoadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(pdfjsLib); } catch (e) { no(e); } };
+    s.onerror = () => no(new Error('Could not load the PDF reader. Check your internet and try again.')); document.head.appendChild(s); });
+}
+async function _miReadFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (file.size > 15 * 1024 * 1024) throw new Error('That file is over 15 MB. Upload a smaller copy.');
+  if (ext === 'pdf') {
+    const lib = await _miLoadPdfJs(), pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise; let t = '';
+    for (let i = 1; i <= Math.min(pdf.numPages, 20) && t.length < 12000; i++) { const c = await (await pdf.getPage(i)).getTextContent(); t += c.items.map(x => x.str).join(' ') + '\n'; }
+    if (t.replace(/\s/g, '').length < 40) throw new Error('This PDF has no readable text (it may be a scan). Try the Word file, or tell about it by voice.');
+    return t;
+  }
+  if (ext === 'docx') { const f = await _miUnzip(await file.arrayBuffer(), n => n === 'word/document.xml'); if (!f.length) throw new Error('No text found in this Word file.'); return _miXmlText(f[0].text, 'w:p'); }
+  if (ext === 'pptx') { const f = await _miUnzip(await file.arrayBuffer(), n => /^ppt\/slides\/slide\d+\.xml$/.test(n)); f.sort((a, b) => parseInt(a.name.replace(/\D/g, '')) - parseInt(b.name.replace(/\D/g, '')));
+    return f.map((s, i) => `Slide ${i + 1}: ` + _miXmlText(s.text, 'a:p').replace(/\n/g, ' · ')).join('\n'); }
+  if (ext === 'ipynb') { const j = JSON.parse(await file.text()); return (j.cells || []).map(c => (c.cell_type === 'markdown' ? '' : '[code] ') + (Array.isArray(c.source) ? c.source.join('') : String(c.source || '')).slice(0, c.cell_type === 'markdown' ? 2000 : 400)).join('\n'); }
+  if (['txt', 'md', 'csv', 'json', 'py', 'sql', 'java', 'html'].includes(ext)) return await file.text();
+  if (['doc', 'ppt'].includes(ext)) throw new Error('Old .doc/.ppt files cannot be read. Save as .docx/.pptx or PDF and upload again.');
+  throw new Error('Upload a PDF, Word (.docx), PowerPoint (.pptx), Jupyter notebook (.ipynb) or text file.');
+}
+function _miDropHTML(kind) {
+  const S = window._plcAiSel, f = kind === 'jd' ? S.jdFile : S.pFile;
+  return `<label class="mi3-drop ${f ? 'has' : ''}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');_miFile(event.dataTransfer.files[0],'${kind}')">
+    <input type="file" accept=".pdf,.docx,.pptx,.ipynb,.txt,.md" hidden onchange="_miFile(this.files[0],'${kind}')">
+    ${f ? `<span class="i">📄</span><b>${escHtml(f.name)}</b><small>${f.chars.toLocaleString('en-IN')} characters read · click to replace</small>`
+        : `<span class="i">⬆️</span><b>Drop your ${kind === 'jd' ? 'JD' : 'project report or slides'} here</b><small>PDF · Word · PowerPoint · Jupyter notebook · text — or click to choose</small>`}</label>
+    ${f ? `<details class="mi3-peek"><summary>See what Trisha will read</summary><pre>${escHtml(f.text.slice(0, 1500))}${f.text.length > 1500 ? '\n…' : ''}</pre></details>` : ''}`;
+}
+async function _miFile(file, kind) {
+  if (!file) return; const S = window._plcAiSel, box = document.getElementById(kind === 'jd' ? 'miJdFile' : 'miProj');
+  if (box) box.querySelector('.mi3-drop') && (box.querySelector('.mi3-drop').innerHTML = '<span class="i mi3-spin">⏳</span><b>Reading your file…</b><small>' + escHtml(file.name) + '</small>');
+  try { let t = (await _miReadFile(file)).replace(/\u0000/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    const rec = { name: file.name, text: t.slice(0, kind === 'jd' ? 8000 : 6000), chars: t.length };
+    if (kind === 'jd') { S.jdFile = rec; S.jd = rec.text; S.jdPick = -3; } else { S.pFile = rec; }
+    toast(`Read ${file.name}`, 'success');
+  } catch (e) { toast(e.message || 'Could not read that file', 'error'); }
+  if (kind === 'jd') _miType('jd'); else _miProjDraw();
+}
+// ── GitHub straight from the browser (works before the server update too) ──
+async function _miGhApi(path) { const r = await fetch('https://api.github.com' + path, { headers: { Accept: 'application/vnd.github+json' } }); if (r.status === 403) throw new Error('GitHub is busy (hourly limit). Try again in a few minutes, or upload your report instead.'); if (!r.ok) return null; return r.json(); }
+async function _miGhLoad() {
+  const raw = ((document.getElementById('miGhU') || {}).value || '').trim(), box = document.getElementById('miRepos'); if (!raw || !box) return;
+  const clean = raw.replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/, '').replace(/\/+$/, ''), parts = clean.split('/');
+  box.innerHTML = '<div class="ux-sk" style="height:58px;border-radius:14px"></div>';
+  try {
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(parts[0])) throw new Error('Type a GitHub username, organisation, or owner/repo.');
+    const map = x => ({ name: String(x.name), full: String(x.full_name), url: String(x.html_url), desc: String(x.description || '').slice(0, 160), lang: String(x.language || ''), stars: +x.stargazers_count || 0, pushed: String(x.pushed_at || '') });
+    let list;
+    if (parts[1]) { const r = await _miGhApi(`/repos/${parts[0]}/${parts[1]}`); if (!r) throw new Error(`Repository ${parts[0]}/${parts[1]} not found, or it is private.`); list = [map(r)]; window._plcAiSel.repo = r.html_url; window._plcAiSel.repoName = r.name; window._plcAiSel.repoDesc = r.description || ''; }
+    else { let r = await _miGhApi(`/users/${parts[0]}/repos?sort=pushed&per_page=40`);
+      if (!Array.isArray(r)) { try { r = (await _plcAiCall('gh_repos', { username: parts[0] })).repos; } catch (e) { r = null; } }
+      if (!Array.isArray(r)) throw new Error('No public GitHub account found with that name.'); list = r.map(x => x.html_url ? map(x) : x).filter(x => !x.fork).slice(0, 24); }
+    window._miGh = clean; try { localStorage.setItem('miGh', parts[0]); } catch (e) {}
+    window._miRepos = list; box.innerHTML = _miReposHTML(list);
+  } catch (e) { box.innerHTML = `<div class="mi-empty">${escHtml(e.message)}</div>`; }
+}
+// ── lobby ──
+async function _plcAiOpen(pre) {
+  if (currentUser && currentUser.role === 'student' && (!window._plcRevs || !window._plcRevsAt || Date.now() - window._plcRevsAt > 60000)) {
+    _plcAiRoom('<div class="plc-air-box plc-air-intro"><div class="plc-aimic big spin">🎙️</div><h2>Opening your interview lobby…</h2><p class="d">Loading your previous interviews.</p></div>');
+    try { const by = await Promise.race([_plcFetchReviews([currentUser.id]), new Promise(r => setTimeout(() => r(null), 8000))]); if (by) { window._plcRevs = by[currentUser.id] || []; window._plcRevsAt = Date.now(); } } catch (e) {}
+  }
+  const cfg = _plcCfgCache || PLC_DEF, mine = _plcBatchAreas(cfg, currentUser.batch_id), am = cfg.aiMock || {};
+  const practiceOn = am.practice !== false, revs = window._plcRevs || [];
+  try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
+  const gaps = _miGaps(revs), rec = _miRecommend(gaps, revs);
+  window._plcAiSel = Object.assign({ psrc: 'team', ctype: 'any', jdPick: -1 }, window._plcAiSel || {}, { round: MI_TYPES.some(t => t.k === pre) ? pre : rec.k, mode: practiceOn ? 'practice' : 'graded' });
+  if (!window._miGh) try { window._miGh = localStorage.getItem('miGh') || ''; } catch (e) {}
+  const role0 = _plcDefaultRole(_plcBatchCourseCode(currentUser.batch_id));
+  window._miRoleAreas = (PLC_ROLES.find(r => r.c === role0) || {}).a || mine; window._miRole0 = window._miRole0 || role0;
+  const ai = revs.filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && r.data).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  const best = ai.length ? Math.max(...ai.map(r => +r.data.pct || 0)) : null, last = ai[0] ? +ai[0].data.pct || 0 : null;
+  const first = String(currentUser.name || '').split(' ')[0] || 'there', pn = escHtml(am.panelistName || 'Trisha'), RT = MI_TYPES.find(t => t.k === rec.k);
+  const office = typeof PLC_TRISHA_OFFICE === 'string' ? PLC_TRISHA_OFFICE : (typeof PLC_PAN_IMG === 'string' ? PLC_PAN_IMG : '');
+  const seg = (g, v, t) => `<button type="button" class="mi-seg-b" data-g="${g}" data-v="${v}" onclick="_miSet(this)">${t}</button>`;
+  _plcAiRoom(`<div class="mi3" style="--office:url('${office}')">
+    <div class="mi3-bg"></div>
+    <header class="mi3-top"><span class="mi3-dot"></span><b>AI mock interview</b><span class="mi3-sub">Lobby · get ready</span><button type="button" class="mi3-vo" id="miVo" onclick="_miVoiceToggle()" aria-pressed="${_miVoiceOn()}">${_miVoiceOn() ? '🔊 Voice on' : '🔇 Voice off'}</button><button class="mi3-x" onclick="_plcAiClose()" aria-label="Close">✕</button></header>
+    <section class="mi3-stage">
+      <div class="mi3-tile">
+        <div class="mi3-cam" style="background-image:var(--office)"></div><div class="mi3-shade"></div>
+        <div class="mi3-name"><b>${pn}</b><span>AI Interviewer · Saarthi</span><i class="mi3-eq"><u></u><u></u><u></u><u></u></i></div>
+        <div class="mi3-bubble" id="miBubble"></div>
+        <div class="mi3-self" id="miSelfTile"><video id="miSelf" autoplay muted playsinline></video><div class="mi3-self-off" id="miSelfOff"><span>📷</span><small>Camera off</small></div><span class="mi3-you">You</span><div class="mi-meter mi3-lvl"><i id="miMeter"></i></div></div>
+      </div>
+      <div class="mi3-dock">
+        <button type="button" class="mi3-dbtn" id="miDevBtn" onclick="_miCamCheck(this)">${window._plcDevRes ? '↻ Check again' : '🎥 Test camera & mic'}</button>
+        <div class="mi-chips" id="miDevRes">${_miDevChips(window._plcDevRes)}</div><span class="mi-req" id="miDevReq"></span>
+      </div>
+      <div class="mi3-stats">
+        <div><b>${ai.length}</b><span>interviews</span></div><div><b>${best != null ? best + '%' : '—'}</b><span>best</span></div><div><b>${last != null ? last + '%' : '—'}</b><span>last</span></div>
+        <button type="button" class="mi2-rec mi3-rec" style="--c:${MI_COL[rec.k]}" onclick="_miType('${rec.k}');document.getElementById('plcAiGo').focus()"><small>⚡ RECOMMENDED</small><b>${RT.ic} ${RT.t}</b><span>${escHtml(rec.why)}</span></button>
+      </div>
+      ${ai.length ? `<div class="mi3-hist"><span class="mi3-hist-h">📜 Your interviews</span><div class="mi3-hist-l">${ai.slice(0, 12).map(r => { const d = r.data || {}, T = MI_TYPES.find(t => t.k === (d.round || 'tech')) || MI_TYPES[0];
+        return `<button type="button" class="mi3-h ${(+d.pct || 0) >= 70 ? 'hi' : (+d.pct || 0) >= 50 ? 'mid' : 'lo'}" onclick='_miOpenRep(${JSON.stringify(String(r.id))})'><b>${+d.pct || 0}%</b><span>${T.ic} ${T.t}</span><small>${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${r.kind === 'ai_mock' ? 'graded' : 'practice'}</small></button>`; }).join('')}</div></div>`
+        : `<div class="mi3-hist"><span class="mi3-hist-h">📜 Your interviews</span><span class="mi3-hist-e">${window._plcRevErr ? '⚠️ Could not load your earlier interviews right now (they are safe). ' + escHtml(window._plcRevErr) : 'Your first interview will appear here.'}</span></div>`}
+    </section>
+    <aside class="mi3-panel mi2-main">
+      <div class="mi2-h">Pick an interview</div>
+      <div class="mi3-types" role="radiogroup">${MI_TYPES.map(t => { const off = t.k === 'drill' && !gaps.length;
+        return `<button type="button" role="radio" class="mi-type mi3-type" style="--c:${MI_COL[t.k]}" data-v="${t.k}" ${off ? 'disabled' : ''} onclick="_miType('${t.k}')"><span class="i">${t.ic}</span><span class="t"><b>${t.t}</b><small>${t.k === 'drill' ? (gaps.length ? `${gaps.length} answer${gaps.length > 1 ? 's' : ''} to fix` : 'Unlocks after your first interview') : t.d}</small></span><em>${t.m}</em></button>`; }).join('')}</div>
+      <div class="mi2-det"><div class="mi2-h" id="miDetT">Details</div><div id="miPanel"></div>
+        <div id="miLvlRow" class="mi2-lvl"><span class="mi-sub">Level</span><div id="plcAiLvl" class="mi-seg">${[[1, '🌱 Basics'], [2, '⚙️ Intermediate'], [3, '🔥 Advanced']].map(([v, t]) => `<button type="button" class="mi-seg-b plc-tgl ${v === 2 ? 'on' : ''}" data-l="${v}" onclick="this.parentElement.querySelectorAll('.mi-seg-b').forEach(x=>x.classList.toggle('on',x===this))">${t}</button>`).join('')}</div></div></div>
+      <details class="mi-how"><summary>How it works</summary><ul>
+        <li>🗣️ ${pn} <b>speaks</b> each question. Use <b>Chrome or Edge</b> with the volume up.</li>
+        <li>🎙️ Press the mic, answer aloud, press <b>Done</b>. Say <i>"Could you repeat that?"</i> any time.</li>
+        <li>📷 Camera stays on, shown only to you. Nothing is recorded or stored.</li>
+        <li>🛡️ In graded mode, leaving the screen and pasting are noted for your faculty.</li></ul></details>
+      <footer class="mi-ft mi2-ft"><div id="miModeSec"><div class="mi-seg" data-g="mode">${practiceOn ? seg('mode', 'practice', '🟢 Practice') : ''}${seg('mode', 'graded', '🔵 Graded')}</div><p class="mi-help" id="miModeHelp"></p></div>
+        <span class="mi-help mi-err" id="miGoHelp"></span><button class="plc-btn mi2-go" id="plcAiGo" onclick="_plcAiStart()">Start interview →</button></footer>
+    </aside>
+  </div>`);
+  _miType(window._plcAiSel.round);
+  _miType_say(`Hi ${first} 👋 I'm ${pn}. ${rec.why} Pick an interview on the right whenever you're ready.`);
+}
+function _miVoiceOn() { try { return localStorage.getItem('miVoice') !== '0'; } catch (e) { return true; } }
+function _miVoiceToggle() { const on = !_miVoiceOn(); try { localStorage.setItem('miVoice', on ? '1' : '0'); } catch (e) {}
+  const b = document.getElementById('miVo'); if (b) { b.textContent = on ? '🔊 Voice on' : '🔇 Voice off'; b.setAttribute('aria-pressed', on); }
+  if (!on) { try { _plcStopVoice(); } catch (e) {} _miTalk(false); } else _miSpeak((document.getElementById('miBubble') || {}).textContent || ''); }
+function _miTalk(on) { const n = document.querySelector('.mi3-name'); if (n) n.classList.toggle('talk', !!on); }
+function _miSpeak(t) {   // the lobby uses the browser voice; the studio voice is used inside the interview
+  if (!_miVoiceOn() || !window.speechSynthesis || !document.getElementById('miBubble')) return;
+  t = String(t || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim(); if (!t) return;
+  const go = () => { if (!document.getElementById('miBubble')) return; _miTalk(true); try { _plcSayBrowser(t, () => _miTalk(false)); } catch (e) { _miTalk(false); } };
+  if (speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener('voiceschanged', once, { once: true }); setTimeout(once, 700); }
+}
+function _miOpenRep(id) {
+  const r = (window._plcRevs || []).find(x => String(x.id) === String(id)); if (!r) return;
+  const pre = (window._plcAiSel || {}).round; try { _miStopPrev(); _plcStopVoice(); } catch (e) {}
+  _plcAiShowReport(r);
+  const box = document.querySelector('#plcAiRoom .plc-air-rep'); if (box) box.insertAdjacentHTML('afterbegin', `<button class="mi-btn2" style="margin-bottom:10px" onclick='_plcAiOpen(${JSON.stringify(pre || "")})'>← Back to the lobby</button>`);
+}
+function _miType_say(t) {   // typewriter caption in the interviewer tile, spoken aloud
+  const el = document.getElementById('miBubble'); if (!el) return; clearInterval(window._miTw);
+  _miSpeak(t);
+  if (_miReduce()) { el.textContent = t; return; }
+  let i = 0; el.textContent = ''; el.classList.add('on'); window._miTw = setInterval(() => { el.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(window._miTw); }, 22);
+}
+const MI_SAY = { tech: 'Great choice. Pick your role and I will cover the subjects that role needs.', project: 'Show me your project. Pick your team project, a GitHub repo, or upload your report. I will read it first.',
+  jd: 'Tell me which job you want. Pick one, upload the JD, or paste it. I will ask exactly what that job needs.', hr: 'A relaxed chat about you. Nothing to fill in. Answer with Situation, Task, Action, Result.', drill: 'Let us fix your gaps. Five quick questions, and you will see before and after scores.' };
+// camera + mic + network check, with the live self-view in the tile
+function _miStopPrev() { const s = window._miPrev; if (s) { s.getTracks().forEach(t => t.stop()); window._miPrev = null; } cancelAnimationFrame(window._miRaf); try { window._miPrevAc && window._miPrevAc.close(); } catch (e) {} window._miPrevAc = null; }
+async function _miCamCheck(btn) {
+  btn.disabled = true; btn.textContent = 'Starting camera…'; _miStopPrev();
+  const res = { mic: false, net: false, ms: 0, voice: _plcHasSR() || _plcCanRec(), cam: false };
+  const netP = (async () => { const t0 = performance.now(); try { await _plcAiCall('ping', {}); res.ms = Math.round(performance.now() - t0); res.net = res.ms < 1500 ? true : res.ms < 5000 ? 'warn' : false; } catch (e) { res.net = false; } })();
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { width: 640, height: 480, facingMode: 'user' } });
+    window._miPrev = st; res.cam = st.getVideoTracks().length > 0;
+    const v = document.getElementById('miSelf'); if (v) { v.srcObject = st; v.play().catch(() => {}); document.getElementById('miSelfTile').classList.add('live'); }
+    const ac = window._miPrevAc = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(st).connect(an);
+    const buf = new Float32Array(an.fftSize), m = document.getElementById('miMeter'); let peak = 0; const t0 = Date.now();
+    _miType_say('I can see you! Now say: "Hello, I am ready for my interview."');
+    await new Promise(done => { const tick = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; const rms = Math.sqrt(s / buf.length); peak = Math.max(peak, rms);
+      if (m) m.style.width = Math.min(100, rms * 600) + '%'; btn.textContent = `Listening… ${Math.max(0, 8 - Math.floor((Date.now() - t0) / 1000))}s`;
+      if (Date.now() - t0 < 8000 && !(peak > 0.08 && Date.now() - t0 > 3000)) window._miRaf = requestAnimationFrame(tick); else done(); }; tick(); });
+    res.mic = peak > 0.05 ? true : peak > 0.015 ? 'warn' : false;
+    const keepMeter = () => { if (!window._miPrev) return; an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; if (m) m.style.width = Math.min(100, Math.sqrt(s / buf.length) * 600) + '%'; window._miRaf = requestAnimationFrame(keepMeter); }; keepMeter();
+  } catch (e) { toast('Allow camera and microphone (the icon in the address bar), then try again.', 'error'); }
+  await netP;
+  window._plcDevRes = res; window._plcDevOK = res.mic !== false && res.net !== false && res.cam;
+  const el = document.getElementById('miDevRes'); if (el) el.innerHTML = _miDevChips(res) + (res.cam ? '<span class="mi-chip ok">📷 Camera works</span>' : '<span class="mi-chip bad">📷 No camera</span>');
+  _miType_say(window._plcDevOK ? (res.mic === 'warn' ? 'I can hear you, but softly. Move a little closer to the mic.' : 'Perfect, I can see and hear you clearly. You are all set!') : 'Something is not working. Check the red items below and try again.');
+  btn.disabled = false; btn.textContent = '↻ Check again'; _miSync();
+}
+
+// ── Fairness log: counted only while an interview is running, shown to faculty, never changes the score ──
+(function () {
+  if (window._miIntegOn) return; window._miIntegOn = true;
+  document.addEventListener('visibilitychange', () => { const S = _plcAI.st; if (!S || !S.integ) return; const g = S.integ;
+    if (document.hidden) { g.tabAway++; g._t = Date.now(); } else if (g._t) { g.awaySecs += Math.round((Date.now() - g._t) / 1000); g._t = 0; } });
+  document.addEventListener('paste', e => { const S = _plcAI.st; if (!S || !S.integ || !(e.target && e.target.closest && e.target.closest('#plcAiRoom'))) return;
+    S.integ.pastes++; try { S.integ.pasteChars += ((e.clipboardData && e.clipboardData.getData('text')) || '').length; } catch (x) {} }, true);
+})();
+// ── Progress over time (student card) ──
+function _miProgressHTML(revs) {
+  const ai = (revs || []).filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && r.data).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  if (!ai.length) return '';
+  const last = ai.slice(-12), W = 320, H = 86, P = 10, x = i => P + (last.length === 1 ? (W - 2 * P) / 2 : i * (W - 2 * P) / (last.length - 1)), y = v => H - P - (Math.max(0, Math.min(100, v)) / 100) * (H - 2 * P);
+  const col = { hr: '#f59e0b', project: '#8b5cf6', jd: '#0ea5e9', drill: '#10b981' };
+  const pts = last.map((r, i) => `${x(i).toFixed(1)},${y(+r.data.pct || 0).toFixed(1)}`).join(' ');
+  const chart = `<svg viewBox="0 0 ${W} ${H}" class="mi-chart" role="img" aria-label="Interview scores over time"><line x1="${P}" x2="${W - P}" y1="${y(70)}" y2="${y(70)}" class="mi-goal"/><text x="${W - P}" y="${y(70) - 4}" text-anchor="end" class="mi-goal-t">ready 70</text>
+    <polyline points="${pts}" class="mi-line" pathLength="1000"/>${last.map((r, i) => `<circle style="animation-delay:${(0.25 + i * 1.4 / Math.max(1, last.length)).toFixed(2)}s" cx="${x(i).toFixed(1)}" cy="${y(+r.data.pct || 0).toFixed(1)}" r="4" fill="${col[r.data.round] || '#6366f1'}"><title>${(MI_ROUND_TAG[r.data.round] || 'TECHNICAL').replace(/^\S+ /, '')} · ${+r.data.pct || 0}% · ${new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</title></circle>`).join('')}</svg>`;
+  // subject trend: average score per subject in each interview, last 4 interviews that had it
+  const by = {};
+  ai.forEach(r => { const g = {}; ((r.data.items || [])).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario)$/.test(n)) return; (g[n] = g[n] || []).push(+it.score || 0); });
+    Object.entries(g).forEach(([n, v]) => (by[n] = by[n] || []).push(Math.round(v.reduce((a, b) => a + b, 0) / v.length))); });
+  const tiles = Object.entries(by).map(([n, v]) => ({ n, v: v.slice(-4) })).sort((a, b) => a.v[a.v.length - 1] - b.v[b.v.length - 1]).slice(0, 6);
+  const best = Math.max(...ai.map(r => +r.data.pct || 0)), wk = ai.filter(r => Date.now() - Date.parse(r.created_at) < 7 * 864e5).length;
+  const gaps = _miGaps(revs).length;
+  return `<div class="mi-prog">
+    <div class="mi-prog-h"><div><h4>📈 Your progress</h4><p class="d">${ai.length} interview${ai.length > 1 ? 's' : ''} · best ${best}% · ${wk} this week</p></div>
+      ${gaps ? `<button class="mi-btn2 hot" onclick="_plcAiOpen('drill')">🎯 Fix my gaps · ${gaps}</button>` : ''}</div>
+    <div class="mi-prog-b">${chart}
+      <div class="mi-tiles">${tiles.map(t => { const a = t.v[t.v.length - 1], f = t.v.length > 1 ? t.v[0] : null, tr = f == null ? '' : a > f ? 'up' : a < f ? 'down' : 'flat';
+        return `<div class="mi-tile ${a >= 7 ? 'hi' : a >= 4 ? 'mid' : 'lo'}"><b>${escHtml(t.n)}</b><span>${t.v.join(' → ')}</span><i class="${tr}">${tr === 'up' ? '▲ improving' : tr === 'down' ? '▼ dropping' : tr === 'flat' ? '■ steady' : 'first try'}</i></div>`; }).join('')}</div></div>
+    <div class="mi-legend"><span><i style="background:#6366f1"></i>Technical</span><span><i style="background:#8b5cf6"></i>Project</span><span><i style="background:#0ea5e9"></i>JD</span><span><i style="background:#f59e0b"></i>HR</span><span><i style="background:#10b981"></i>Gap drill</span><small>Weakest subjects first</small></div>
+  </div>`;
+}
+// ── Extra report sections (project, JD, drill, fairness) ──
+function _miReportExtra(d, forStaff) {
+  let h = '';
+  if (d.project) { const o = d.project.ownership, oc = { high: 'ok', medium: 'warn', low: 'bad' }[o] || '';
+    h += `<div class="mi-x"><h5>📁 ${escHtml(d.project.title || 'Your project')}${d.project.repo ? ` <a href="https://github.com/${escHtml(d.project.repo)}" target="_blank" rel="noopener">github.com/${escHtml(d.project.repo)} ↗</a>` : ''}</h5>
+      ${o ? `<p><span class="mi-chip ${oc}">Ownership: ${o}</span> ${escHtml(d.project.ownershipNote || '')}</p>` : '<p class="d">Ownership could not be judged this time.</p>'}</div>`; }
+  if (d.jd) h += `<div class="mi-x"><h5>💼 ${escHtml(d.jd.role || 'Role')}${d.jd.company ? ' · ' + escHtml(d.jd.company) : ''} <span class="mi-chip">Pass mark ${+d.jd.pass || 70}%</span></h5>
+      <div class="mi-skills">${(d.jd.skills || []).map(s => `<div class="mi-sk"><b>${escHtml(s.name)}${s.must ? ' <em>must</em>' : ''}</b>${s.score == null ? '<span class="mi-chip warn">Not tested: study this</span>' : `<i><u style="width:${s.score}%;background:${s.score >= 70 ? '#10b981' : s.score >= 40 ? '#f59e0b' : '#ef4444'}"></u></i><span>${s.score}%</span>`}</div>`).join('') || '<p class="d">No skills were read from the JD.</p>'}</div></div>`;
+  if (d.drill) h += `<div class="mi-x"><h5>🎯 Fixed ${d.drill.fixed} of ${d.drill.of} gaps</h5><p class="d">Each question below shows your earlier score and your score now.</p></div>`;
+  const ig = d.integrity;
+  if (ig && (forStaff || (ig.flags || []).length)) h += `<div class="mi-x ${ig.flags && ig.flags.length ? 'warnb' : ''}"><h5>🛡️ Fairness log${forStaff ? '' : ' (shared with your faculty)'}</h5>
+      ${(ig.flags || []).length ? `<ul>${ig.flags.map(f => `<li>${escHtml(f)}</li>`).join('')}</ul>` : '<p class="d">Nothing unusual: stayed on the interview screen, no pasting.</p>'}
+      ${forStaff ? `<p class="d" style="font-size:12px">Left screen ${ig.tabAway || 0}× (${ig.awaySecs || 0}s) · pasted ${ig.pastes || 0}× · typed answers ${ig.typed || 0}${ig.unverified ? ` · ${ig.unverified} answer(s) not heard by the server` : ''}. These are notes for you to judge: they do not change the score.</p>` : ''}</div>`;
+  if (!forStaff && (d.items || []).some(x => !x.lang && +x.score < 7)) h += `<div class="plc-row" style="justify-content:center;margin:12px 0 0"><button class="mi-btn2 hot" onclick="_plcAiOpen('drill')">🎯 Practise the gaps from this interview</button></div>`;
+  return h;
+}
+
 // ── STUDENT: AI mock card + report ──
 function _plcAiCardHTML(cfg, P, R) {
   const mode = cfg.mockMode || 'ai';
   if (mode === 'faculty') return '';
   const gated = cfg.aiMockGate && !P.mockReady, am = cfg.aiMock || {};
-  const per = am.gradedPerWeek || 1, practiceOn = am.practice !== false;
+  const per = am.gradedPerWeek || 1, revs = window._plcRevs || [];
   const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  const sc = (r, n) => `<div class="plc-ailast"><b>${r ? _plcAiPct(r) + '%' : '—'}</b><span>${n}${r ? ' · ' + new Date(r.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' }) : ''}</span>${r ? `<a onclick='_plcAiShowReport(${JSON.stringify(String(r.id))})'>Feedback →</a>` : ''}</div>`;
-  return `<div class="plc-card plc-aicard" style="margin-bottom:22px">
-    <div class="plc-aicard-main"><div class="plc-aimic">🎙️</div><div>
-      <h4 style="margin:0 0 4px">AI mock interview</h4>
-      <p class="d" style="margin:0">Two rounds, like a real placement: <b>🧑‍💻 Technical</b> (your project, topics you choose, a short coding task, a work scenario) and <b>🤝 HR</b> (introduction, strengths, teamwork, goals). The interviewer speaks, listens and asks follow-ups.</p>
-      <p class="d" style="margin:6px 0 0">${practiceOn ? '<b>🟢 Practice</b>: unlimited, instant feedback. Your latest finished interview counts in readiness. ' : ''}<b>🔵 Graded</b>: ${per} per round per week, counts in your readiness.${R.practice ? ` You have done ${R.practice} practice interview${R.practice > 1 ? 's' : ''}.` : ''}</p>
-      ${hasSR ? '' : '<p class="d" style="color:#d97706;margin:6px 0 0">⚠️ Use Chrome or Edge for voice answers.</p>'}
-    </div></div>
-    <div class="plc-aicard-side"><div style="display:flex;gap:18px">${sc(R.aiT, 'Technical')}${sc(R.aiH, 'HR')}</div>
-      ${R.lastAny ? `<a style="font-size:12px;font-weight:800;color:#6366f1;cursor:pointer" onclick='_plcAiShowReport(${JSON.stringify(String(R.lastAny.id))})'>Last interview feedback →</a>` : ''}
-      ${gated ? `<div class="plc-mockbadge no" style="margin:0">🔒 Unlocks when you are mock-ready (practice index ${cfg.mockIndex}+ and L${cfg.mockLevel} in every track).</div>`
-        : `<button class="plc-btn" style="--lc:#e11d48" onclick="_plcAiOpen()">🎙️ Start an interview</button>`}</div>
+  const ai = revs.filter(r => (r.kind === 'ai_mock' || r.kind === 'ai_practice') && r.data).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  const last = ai[0], gaps = _miGaps(revs), pn = escHtml(am.panelistName || 'Trisha');
+  const start = gated ? `<div class="plc-mockbadge no" style="margin:0">🔒 Unlocks when you are mock-ready (practice index ${cfg.mockIndex}+ and L${cfg.mockLevel} in every track).</div>`
+    : `<button class="mic-go" onclick="_plcAiOpen()">🎙️ Start an interview</button>`;
+  const tile = (r, n, ic) => `<button type="button" class="mic-tile ${r ? (_plcAiPct(r) >= 70 ? 'hi' : _plcAiPct(r) >= 50 ? 'mid' : 'lo') : 'none'}" ${r ? `onclick='_plcAiShowReport(${JSON.stringify(String(r.id))})'` : 'disabled'}>
+      <span>${ic} ${n}</span><b>${r ? _plcAiPct(r) + '%' : '—'}</b><small>${r ? 'best · ' + new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'not taken yet'}</small></button>`;
+  // subjects to improve: latest average per subject, weakest first (HR and scenario excluded)
+  const subj = {}; ai.slice().reverse().forEach(r => { const g = {}; (r.data.items || []).forEach(it => { const n = it.area || ''; if (!n || /^(HR|Scenario|Project)$/.test(n)) return; (g[n] = g[n] || []).push(+it.score || 0); });
+    Object.entries(g).forEach(([n, v]) => (subj[n] = subj[n] || []).push(Math.round(v.reduce((a, b) => a + b, 0) / v.length))); });
+  const weak = Object.entries(subj).map(([n, v]) => ({ n, v: v.slice(-3), now: v[v.length - 1] })).filter(x => x.now < 7).sort((a, b) => a.now - b.now).slice(0, 5);
+  const tips = last ? (last.data.improve || []).slice(0, 3) : [];
+  const empty = !ai.length;
+  return `<div class="plc-card mic ${empty ? 'empty' : ''}" style="margin-bottom:22px">
+    <div class="mic-head"><div class="mic-ic">🎙️</div><div class="mic-t"><h4>AI mock interview</h4>
+        <p>${pn} interviews you like a real panel: <b>Technical</b>, <b>Project deep-dive</b>, <b>Job description</b>, <b>HR</b> and <b>Fix my gaps</b>. Practice is unlimited; graded: ${per} per round per week. Your <b>best</b> score counts.</p>
+        ${hasSR ? '' : '<p class="mic-warn">⚠️ Use Chrome or Edge for voice answers.</p>'}</div>
+      <div class="mic-cta">${start}${last ? `<button class="mic-link" onclick='_plcAiShowReport(${JSON.stringify(String(last.id))})'>Last feedback →</button>` : ''}</div></div>
+    ${empty ? (window._plcRevErr ? `<div class="mic-alert">⚠️ Your earlier interviews could not be loaded right now. They are <b>safe</b> and will show again shortly. <small>(${escHtml(window._plcRevErr)})</small></div>`
+        : `<div class="mic-first"><b>👋 Start with a 15-minute practice technical round.</b> After it, this card shows your scores, the exact points you missed and the subjects to improve.</div>`)
+    : `<div class="mic-tiles">${tile(R.aiT, 'Technical', '🧑‍💻')}${tile(R.aiH, 'HR', '🤝')}
+        <div class="mic-tile none"><span>📊 Interviews</span><b>${ai.length}</b><small>${ai.filter(r => r.kind === 'ai_mock').length} graded · ${ai.filter(r => r.kind !== 'ai_mock').length} practice</small></div>
+        <div class="mic-tile none"><span>🕒 Last</span><b>${+last.data.pct || 0}%</b><small>${(MI_TYPES.find(t => t.k === (last.data.round || 'tech')) || MI_TYPES[0]).t} · ${new Date(last.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small></div></div>
+      <div class="mic-grid">
+        <section class="mic-box gap"><div class="mic-bh"><h5>🎯 Gaps to fix <em>${gaps.length}</em></h5>${gaps.length ? `<button class="mic-mini" onclick="_plcAiOpen('drill')">Fix them now · 5 min →</button>` : ''}</div>
+          ${gaps.length ? `<ol>${gaps.map(g => `<li><span class="plc-aiq-sc ${+g.score >= 4 ? 'mid' : 'lo'}">${+g.score}/10</span><div><b>${escHtml(g.q)}</b><small>${escHtml(g.area || '')}${(g.missed || []).length ? ' · missed: ' + escHtml(g.missed.slice(0, 2).join('; ')) : ''}</small></div></li>`).join('')}</ol>`
+            : '<p class="mic-none">🎉 No gaps: every recent answer scored 7 or more.</p>'}</section>
+        <section class="mic-box imp"><div class="mic-bh"><h5>📈 Subjects to improve</h5></div>
+          ${weak.length ? weak.map(w => `<div class="mic-sub"><b>${escHtml(w.n)}</b><i><u style="width:${w.now * 10}%;background:${w.now >= 5 ? '#f59e0b' : '#ef4444'}"></u></i><span>${w.v.join(' → ')}/10</span></div>`).join('')
+            : '<p class="mic-none">All your subjects are at 7/10 or more. Try a harder level.</p>'}
+          ${tips.length ? `<div class="mic-tips"><h6>💡 Your interviewer's advice from the last interview</h6><ul>${tips.map(t => `<li>${escHtml(t)}</li>`).join('')}</ul></div>` : ''}</section>
+      </div>`}
+    ${_miProgressHTML(revs)}
   </div>`;
 }
 function _plcAiReportHTML(rv, forStaff) {
@@ -28500,9 +29147,9 @@ function _plcAiReportHTML(rv, forStaff) {
   const bar = (n, v) => `<div class="plc-rb"><span>${n}</span><i><u style="width:${(+v || 0) * 10}%"></u></i><b>${+v || 0}/10</b></div>`;
   const s = d.scores || {};
   const missedN = items.reduce((a, x) => a + (x.missed || []).length, 0);
-  return `<div class="plc-airep">
+  return `<div class="plc-airep" data-verdict="${escHtml(d.verdict || '')}">
     <div class="plc-airep-top"><div class="plc-ring">${_plcRing(+d.pct || 0, 104, 10)}<div class="v"><b>${+d.pct || 0}</b><small>out of 100</small></div></div>
-      <div><div class="plc-tc-code">${d.round === 'hr' ? '🤝 HR ROUND' : '🧑‍💻 TECHNICAL ROUND'} · ${d.mode === 'graded' || rv.kind === 'ai_mock' && d.mode !== 'practice' ? '🔵 GRADED' : '🟢 PRACTICE'}${forStaff ? ' · AI REPORT' : ''}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
+      <div><div class="plc-tc-code">${MI_ROUND_TAG[d.round] || '🧑‍💻 TECHNICAL ROUND'} · ${d.mode === 'graded' || rv.kind === 'ai_mock' && d.mode !== 'practice' ? '🔵 GRADED' : '🟢 PRACTICE'}${forStaff ? ' · AI REPORT' : ''}</div><h3 style="margin:2px 0 6px">${PLC_VERDICT[d.verdict] || ''}</h3>
         <p class="d" style="margin:0">${escHtml(d.notes || '')}</p>
         <p class="d" style="margin:6px 0 0;font-size:12px">${new Date(rv.created_at || Date.now()).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })} · ${d.delivery ? `${d.delivery.wpm} words/min · ${d.delivery.fillers} filler words` : ''} · graded by ${d.engine === 'groq' ? 'AI' : 'key-point match'}</p>
         </div></div>
@@ -28511,8 +29158,9 @@ function _plcAiReportHTML(rv, forStaff) {
       <div class="plc-aibox good"><h5>👍 What went well</h5><ul>${(d.strengths || []).map(x => `<li>${escHtml(x)}</li>`).join('') || '<li>Keep practising. Your strengths will show here.</li>'}</ul></div>
       <div class="plc-aibox fix"><h5>🎯 Work on these before your next interview</h5><ul>${(d.improve || []).map(x => `<li>${escHtml(x)}</li>`).join('')}</ul></div>
     </div>
+    ${_miReportExtra(d, forStaff)}
     <h4 style="margin:18px 0 8px">Question by question${missedN ? ` · <span style="color:#e11d48">${missedN} points missed</span>` : ''}</h4>
-    ${items.map((x, i) => `<details class="plc-aiq" ${i === 0 || (x.missed || []).length ? '' : ''}><summary><span class="plc-aiq-sc ${x.score >= 7 ? 'hi' : x.score >= 4 ? 'mid' : 'lo'}">${x.score}/10</span><span class="plc-aiq-a">${escHtml(x.area || '')}</span><b>${escHtml(x.q || '')}</b></summary>
+    ${items.map((x, i) => `<details class="plc-aiq" ${i === 0 || (x.missed || []).length ? '' : ''}><summary><span class="plc-aiq-sc ${x.score >= 7 ? 'hi' : x.score >= 4 ? 'mid' : 'lo'}">${x.score}/10</span><span class="plc-aiq-a">${escHtml(x.area || '')}</span><b>${escHtml(x.q || '')}</b>${x.prev != null ? `<span class="mi-prev">before ${x.prev} → now ${x.score}</span>` : ''}</summary>
       ${(x.covered || []).length ? `<div class="plc-aiq-l ok"><b>✅ You covered</b><ul>${x.covered.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul></div>` : ''}
       ${(x.missed || []).length ? `<div class="plc-aiq-l miss"><b>❌ You missed these points. Keep them in mind:</b><ul>${x.missed.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul></div>` : ''}
       ${x.wrong ? `<div class="plc-aiq-l warn"><b>⚠️ Check this:</b> ${escHtml(x.wrong)}</div>` : ''}
@@ -28545,15 +29193,16 @@ const _plcAI = { st: null };
 const _plcHasSR = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 const _plcCanRec = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 async function _plcAiCall(action, extra) {
-  const r = await fetch(PLC_MOCK_URL, { signal: (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(action === 'grade' ? 120000 : action === 'turn' ? 60000 : 45000) : undefined, method:'POST', headers:{ 'Content-Type':'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(Object.assign({ action, token: currentUser.token }, extra || {})) });
+  const r = await fetch(PLC_MOCK_URL, { signal: (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(action === 'grade' ? 120000 : action === 'start' ? 90000 : action === 'turn' ? 60000 : 45000) : undefined, method:'POST', headers:{ 'Content-Type':'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(Object.assign({ action, token: currentUser.token }, extra || {})) });
   let d = null; try { d = await r.json(); } catch (e) {}
-  if (!r.ok || !d || d.error) throw new Error((d && d.error) || ('Server error ' + r.status));
+  if (!r.ok || !d || d.error) throw new Error((d && d.error) === 'Unknown action' ? 'This feature needs the latest interview server. Please ask your admin to deploy the mock-interview function.' : (d && d.error) || ('Server error ' + r.status));
   return d;
 }
 function _plcAiRoom(html) {
   let m = document.getElementById('plcAiRoom');
   if (!m) { m = document.createElement('div'); m.id = 'plcAiRoom'; m.className = 'plc plc-airoom'; document.body.appendChild(m); }
   m.innerHTML = html; m.style.display = 'flex';
+  try { _miAnim(m); } catch (e) {}
 }
 // The most natural voice the browser has (Edge "Natural"/Google voices sound far less robotic).
 // Indian-English female voice first (Edge: Neerja/Heera, Google: en-IN), unless the student picked one.
@@ -28659,7 +29308,7 @@ function _plcSay(t, onend) {
     const play = src => { const a = new Audio(src); window._plcAudio = a; a.onended = done; _plcFace.audio(a); a.onerror = () => _plcSayBrowser(t, onend); a.play().catch(() => _plcSayBrowser(t, onend)); };
     const ck = _plcVoiceId() + (_plcVoiceSlow() ? '~' : '|') + t;
     if (_plcTtsCache[ck]) return play(_plcTtsCache[ck]);
-    _plcAiCall('tts', { text: t, voice: _plcVoiceId(), slow: _plcVoiceSlow() }).then(d => { if (d && d.ok && d.audio) { _plcTtsCache[ck] = 'data:' + (d.mime || 'audio/mpeg') + ';base64,' + d.audio; play(_plcTtsCache[ck]); } else { window._plcTtsOn = false; _plcSayBrowser(t, onend); } })
+    _plcAiCall('tts', { text: t, voice: _plcVoiceId(), slow: _plcVoiceSlow(), sessionId: _plcAI.st ? _plcAI.st.sid : undefined }).then(d => { if (d && d.ok && d.audio) { _plcTtsCache[ck] = 'data:' + (d.mime || 'audio/mpeg') + ';base64,' + d.audio; play(_plcTtsCache[ck]); } else { window._plcTtsOn = false; _plcSayBrowser(t, onend); } })
       .catch(() => _plcSayBrowser(t, onend));
     return;
   }
@@ -28697,57 +29346,30 @@ function _plcAiSpeaking(on) {
   const s = document.getElementById('plcAiStatus'); if (s && on) { s.textContent = 'Interviewer is speaking…'; s.className = 'plc-air-status'; }
   if (s && !on && _plcAI.st && !_plcAI.st.rec) s.textContent = 'Press the mic when you are ready to answer';
 }
-function _plcAiOpen() {
-  const cfg = _plcCfgCache || PLC_DEF, mine = _plcBatchAreas(cfg, currentUser.batch_id), am = cfg.aiMock || {};
-  const practiceOn = am.practice !== false;
-  try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
-  window._plcAiSel = { round: 'tech', mode: practiceOn ? 'practice' : 'graded' };
-  const role0 = _plcDefaultRole(_plcBatchCourseCode(currentUser.batch_id)), roleAreas = (PLC_ROLES.find(r => r.c === role0) || {}).a || mine;
-  const opt = (g, v, ic, t, d) => `<button class="plc-air-opt ${window._plcAiSel[g] === v ? 'on' : ''}" data-g="${g}" data-v="${v}" onclick="_plcAiPick(this)"><b>${ic} ${t}</b><span>${d}</span></button>`;
-  _plcAiRoom(`<div class="plc-air-box plc-air-intro" style="width:min(720px,96vw)">
-    <button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose()">✕</button>
-    <div class="plc-aimic big">🎙️</div><h2>AI mock interview</h2>
-    <div class="plc-air-lbl">1 · Choose the round</div>
-    <div class="plc-air-opts">${opt('round', 'tech', '🧑‍💻', 'Technical round', 'Your project, topics you pick, a work scenario. ~15 min')}${opt('round', 'hr', '🤝', 'HR round', 'About you, strengths, teamwork, goals, salary. ~10 min')}</div>
-    <div class="plc-air-lbl">2 · Choose the mode</div>
-    <div class="plc-air-opts">${practiceOn ? opt('mode', 'practice', '🟢', 'Practice', 'Unlimited. Instant feedback. Your latest finished interview counts.') : ''}${opt('mode', 'graded', '🔵', 'Graded', `Best speech recognition and grading. ${am.gradedPerWeek || 1} per round per week. Counts in readiness.`)}</div>
-    <div id="plcAiTopics">
-      <div class="plc-air-lbl">3 · Which role are you preparing for?</div>
-      <div id="plcAiRole" class="plc-air-dom">${PLC_ROLES.map(r => `<span class="plc-tgl ${r.c === role0 ? 'on' : ''}" data-r="${r.c}" onclick="_plcAiRolePick(this)">${r.ic} ${escHtml(r.n)}</span>`).join('')}</div>
-      <div class="plc-air-lbl">4 · Subjects (pick one or more, up to 6)</div>
-      <div id="plcAiDom" class="plc-air-dom">${PLC_AI_AREAS.map(a => `<span class="plc-tgl ${roleAreas.includes(a.c) ? 'on' : ''}" data-a="${a.c}" onclick="this.classList.toggle('on')">${escHtml(a.n)}</span>`).join('')}</div>
-      <div class="plc-air-lbl">5 · Level</div>
-      <div id="plcAiLvl" class="plc-air-dom">${[[1, '🌱 Fresher basics'], [2, '⚙️ Intermediate'], [3, '🔥 Advanced']].map(([v, t]) => `<span class="plc-tgl ${v === 2 ? 'on' : ''}" data-l="${v}" onclick="this.parentElement.querySelectorAll('.plc-tgl').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${t}</span>`).join('')}</div>
-    </div>
-    <ul class="plc-air-rules">
-      <li>🗣️ The interviewer <b>speaks</b> each question and may ask follow-ups. Turn your volume up and use <b>Chrome or Edge</b>.</li>
-      <li>🎙️ Press the mic, answer aloud, then press <b>Done</b>. No timer. If you didn't catch a question, just say <i>"Could you repeat that?"</i></li>
-      ${(am.codingQuestions == null ? 1 : +am.codingQuestions) > 0 ? '<li>💻 The technical round has a short <b>coding task</b>: a code pad opens beside your camera. Type your solution and talk through your approach.</li>' : ''}
-      <li>📷 Camera is <b>required</b> for the whole interview. It is shown only to you; nothing is recorded or stored.</li>
-    </ul>
-    <p class="plc-air-cam">📷 Keep your camera on. The interview stops if it is turned off.</p>
-    <div class="plc-row" style="justify-content:center;margin-top:14px"><button class="plc-btn" style="--lc:#e11d48" id="plcAiGo" onclick="_plcAiStart()">Start interview →</button></div>
-  </div>`);
-}
 function _plcAiRolePick(b) {
   b.parentElement.querySelectorAll('.plc-tgl').forEach(x => x.classList.toggle('on', x === b));
   const r = PLC_ROLES.find(x => x.c === b.dataset.r); if (!r) return;
   document.querySelectorAll('#plcAiDom .plc-tgl').forEach(x => x.classList.toggle('on', r.a.includes(x.dataset.a)));
-}
-function _plcAiPick(b) {
-  window._plcAiSel[b.dataset.g] = b.dataset.v;
-  b.parentElement.querySelectorAll('.plc-air-opt').forEach(x => x.classList.toggle('on', x === b));
-  const t = document.getElementById('plcAiTopics'); if (t) t.style.display = window._plcAiSel.round === 'hr' ? 'none' : '';
 }
 async function _plcAiStart() {
   const sel = window._plcAiSel || { round:'tech', mode:'practice' };
   const areas = [...document.querySelectorAll('#plcAiDom .plc-tgl.on')].map(x => x.dataset.a);
   if (sel.round === 'tech' && !areas.length) return toast('Pick at least one topic', 'error');
   if (sel.round === 'tech' && areas.length > 6) return toast('Pick up to 6 subjects for one interview', 'error');
+  const extra = {}, gv = id => ((document.getElementById(id) || {}).value || '').trim();
+  if (sel.round === 'project') {
+    if (sel.psrc === 'team') { if (!sel.team) return toast('Choose your team project, or switch to "Another project"', 'error'); extra.project = { team_id: sel.team }; }
+    else if (sel.psrc === 'file') { if (!sel.pFile) return toast('Upload your project report or slides first', 'error'); extra.project = { title: sel.pFile.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120), text: sel.pFile.text }; }
+    else if (sel.psrc === 'gh') { if (!sel.repo) return toast('Pick one of your GitHub repositories', 'error'); extra.project = { repo: sel.repo, title: sel.repoName || '', text: sel.repoDesc || '' }; }
+    else { const tx = gv('miPText') || sel.ptext || ''; if (tx.length < 40) return toast('Say or type a few lines about your project (press 🎙️ Speak)', 'error'); extra.project = { text: tx }; }
+  }
+  if (sel.round === 'jd') { extra.jd = gv('miJd') || sel.jd || ''; extra.company = gv('miCo') || sel.co || ''; extra.ctype = sel.ctype || 'any'; if (extra.jd.length < 80) return toast('Pick a sample job or paste a job description', 'error'); }
+  if (sel.mode === 'graded' && sel.round !== 'drill' && !window._plcDevOK) { const h = document.getElementById('miGoHelp'); if (h) h.textContent = 'Run the device check first (step 4).'; document.getElementById('miDevBtn')?.focus(); return toast('Graded interview: run the quick device check first', 'error'); }
   const roleEl = document.querySelector('#plcAiRole .plc-tgl.on'), lvEl = document.querySelector('#plcAiLvl .plc-tgl.on');
   const role = roleEl ? roleEl.dataset.r : '', level = lvEl ? +lvEl.dataset.l : 2;
+  _miStopPrev(); clearInterval(window._miTw); try { _plcStopVoice(); } catch (e) {}
   _plcFace.ctx();   // audio for the lip/energy sync must be unlocked by this click
-  const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = 'Preparing your interview…'; }
+  const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = sel.round === 'project' ? 'Reading your project…' : sel.round === 'jd' ? 'Reading the job description…' : 'Preparing your interview…'; }
   let stream = null;
   const camFail = m => { if (stream) stream.getTracks().forEach(t => t.stop()); toast(m, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } };
   if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return camFail('This browser cannot use a camera. Please use Chrome or Edge on a laptop.');
@@ -28756,11 +29378,12 @@ async function _plcAiStart() {
   if (!stream.getVideoTracks().length) return camFail('No camera found. The camera is required for the mock interview.');
   stream.getVideoTracks().forEach(t => { t.onended = () => { if (_plcAI.st && _plcAI.st.stream === stream) { toast('The camera was turned off, so the interview has stopped. Please start again with the camera on.', 'error'); _plcAiClose(); } }; });
   try {
-    const d = await _plcAiCall('start', { areas, role, level, mode: sel.mode, round: sel.round });
+    const d = await _plcAiCall('start', Object.assign({ areas, role, level, mode: sel.mode, round: sel.round }, extra));
+    if (['project', 'jd', 'drill'].includes(sel.round) && d.round !== sel.round) throw new Error('The interview server has not been updated yet, so it cannot run a ' + ({ project: 'project deep-dive', jd: 'job description', drill: 'gap drill' })[sel.round] + ' round. Please ask your admin to deploy the mock-interview function. Technical and HR rounds work now.');
     window._plcTtsOn = !!d.tts;
     _plcAI.st = { mode: d.mode || sel.mode, round: d.round || sel.round, sid: d.sessionId, qs: d.questions, i: 0, phase: 'main', say: d.opening || d.questions[0].text,
       ans: d.questions.map(q => ({ id: q.id, text: '', seconds: 0, fuText: '', fuSeconds: 0, typed: false, code: '' })),
-      stream, rec: null, chunks: [], recMs: 0, recT0: 0, sr: null, srBuf: '', busy: false, showQ: true };
+      stream, rec: null, chunks: [], recMs: 0, recT0: 0, sr: null, srBuf: '', busy: false, showQ: true, integ: { tabAway: 0, awaySecs: 0, pastes: 0, pasteChars: 0 } };
   } catch (e) { if (stream) stream.getTracks().forEach(t => t.stop()); toast(e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } return; }
   _plcAiQ();
 }
@@ -29153,7 +29776,7 @@ async function _plcAiNext(skip) {
   if (S.phase === 'fu') { a.fuText = text; a.fuSeconds = secs; } else { a.text = text; a.seconds = secs; a.typed = !!ta; }
   S.busy = true; if (btn) { btn.disabled = true; btn.textContent = '🤔 Interviewer is thinking…'; } _plcAiStatus('The interviewer is thinking…');
   let t = null;
-  try { t = await _plcAiCall('turn', { sessionId: S.sid, id: q.id, phase: S.phase, text, code: coding ? a.code : undefined, retried: !!S.retried }); } catch (e) {}
+  try { t = await _plcAiCall('turn', { sessionId: S.sid, id: q.id, phase: S.phase, text, code: coding ? a.code : undefined, retried: !!S.retried, typed: !!a.typed }); } catch (e) {}
   if (!_plcAI.st) return;
   S.busy = false;
   if (!t) t = S.i + 1 < S.qs.length ? { action: 'next', say: ['Okay, thank you. ', 'Alright, got it. ', 'Okay. '][Math.floor(Math.random() * 3)] + 'Let\'s move on. ' + S.qs[S.i + 1].text, index: S.i + 1 } : { action: 'end', say: 'Thank you, that is the end of the interview.' };
@@ -29173,7 +29796,8 @@ async function _plcAiSubmit() {
   try { S.ac && S.ac.close(); } catch (e) {}
   _plcAiRoom(`<div class="plc-air-box plc-air-intro"><div class="plc-aimic big spin">🧠</div><h2>Grading your interview…</h2><p class="d">Checking every answer against the points interviewers look for. This takes about 10–20 seconds.</p></div>`);
   try {
-    const d = await _plcAiCall('grade', { sessionId: S.sid, answers: S.ans });
+    if (S.integ && S.integ._t) { S.integ.awaySecs += Math.round((Date.now() - S.integ._t) / 1000); S.integ._t = 0; }
+    const d = await _plcAiCall('grade', { sessionId: S.sid, answers: S.ans, integrity: S.integ });
     _plcAI.st = null;
     window._plcAiLastReport = d.review;
     _plcAiRoom(`<div class="plc-air-box plc-air-rep"><button class="plc-x" style="position:absolute;right:16px;top:14px" onclick="_plcAiClose(true)">✕</button>${_plcAiReportHTML(d.review)}
@@ -29189,6 +29813,7 @@ function _plcAiQuit() {
   if (confirm('Leave the interview? You have answered fewer than 3 questions, so it will not be graded.')) _plcAiClose();
 }
 function _plcAiClose(refresh) {
+  try { _miStopPrev(); clearInterval(window._miTw); if (document.getElementById('miBubble')) _plcStopVoice(); } catch (e) {}
   const S = _plcAI.st;
   if (S) { _plcAiSrStop(); clearTimeout(S.capT); try { S.rec && S.rec.state !== 'inactive' && S.rec.stop(); } catch (e) {} if (S.stream) S.stream.getTracks().forEach(t => t.stop()); try { S.ac && S.ac.close(); } catch (e) {} try { S.mac && S.mac.close(); } catch (e) {} }
   clearTimeout(_plcFace.blinkT);
