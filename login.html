@@ -1883,7 +1883,7 @@ html.sp-dark .sa-rs-ring>span{background:var(--saSurf)}
 #studentPage ::selection{background:rgba(91,91,247,.2)}
 #studentPage *{scrollbar-width:thin;scrollbar-color:#c9cdde transparent}
 #studentPage ::-webkit-scrollbar{width:9px;height:9px}
-#studentPage .sd-sidebar{scrollbar-width:none!important}#studentPage .sd-sidebar::-webkit-scrollbar{display:none!important;width:0!important}
+/* sidebar scroll: thin scrollbar, see sdsb-scroll block near </body> */
 @media (min-width:901px) and (max-height:980px){#studentPage .sd-sidebar .sdsb-btn{padding:6px 2px 5px!important;gap:3px!important}#studentPage .sd-sidebar .sdsb-icon{height:28px!important}#studentPage .sdsb-sep{margin:4px 10px!important}}
 #studentPage ::-webkit-scrollbar-thumb{background:#cfd3e2;border-radius:9px;border:2px solid transparent;background-clip:padding-box}
 
@@ -30509,6 +30509,60 @@ function _prjBriefHTML(raw, meta, aid, ds) {
   </div>`;
 }
 
+</script>
+
+<!-- Student sidebar: thin scrollbar + auto-scroll near the ends (16 Dec 2026) -->
+<style id="sdsbScrollCss">
+@media (min-width:901px){
+#studentPage .sd-sidebar{scrollbar-width:thin!important;scrollbar-color:rgba(139,140,255,.35) transparent!important;scroll-behavior:smooth}
+#studentPage .sd-sidebar::-webkit-scrollbar{display:block!important;width:5px!important}
+#studentPage .sd-sidebar::-webkit-scrollbar-thumb{background:rgba(139,140,255,.35);border-radius:4px}
+#studentPage .sd-sidebar::-webkit-scrollbar-thumb:hover{background:rgba(139,140,255,.6)}
+#studentPage .sd-sidebar::-webkit-scrollbar-track{background:transparent}
+#studentPage .sd-sidebar.sdsb-more-down{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.35));mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.35))}
+#studentPage .sd-sidebar.sdsb-more-up{-webkit-mask-image:linear-gradient(0deg,#000 calc(100% - 28px),rgba(0,0,0,.35));mask-image:linear-gradient(0deg,#000 calc(100% - 28px),rgba(0,0,0,.35))}
+#studentPage .sd-sidebar.sdsb-more-up.sdsb-more-down{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 28px,#000 calc(100% - 28px),rgba(0,0,0,.35));mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 28px,#000 calc(100% - 28px),rgba(0,0,0,.35))}
+}
+</style>
+<script id="sdsbScrollJs">
+(function(){
+  function setup(sb){
+    if(!sb||sb._sdsbScroll) return; sb._sdsbScroll=1;
+    var vertical=function(){return getComputedStyle(sb).flexDirection==='column';};
+    var hints=function(){
+      var canUp=sb.scrollTop>2, canDown=sb.scrollTop+sb.clientHeight<sb.scrollHeight-2, v=vertical();
+      sb.classList.toggle('sdsb-more-up',v&&canUp); sb.classList.toggle('sdsb-more-down',v&&canDown);
+    };
+    var dir=0, raf=0, ZONE=110, SPEED=7;
+    var step=function(){
+      if(!dir){raf=0;return;}
+      sb.style.scrollBehavior='auto'; sb.scrollTop+=dir*SPEED; hints();
+      raf=requestAnimationFrame(step);
+    };
+    sb.addEventListener('mousemove',function(e){
+      if(!vertical()||sb.scrollHeight<=sb.clientHeight){dir=0;return;}
+      var r=sb.getBoundingClientRect(), y=e.clientY-r.top;
+      dir = y>r.height-ZONE ? 1 : (y<ZONE && sb.scrollTop>0 ? -1 : 0);
+      if(dir&&!raf) raf=requestAnimationFrame(step);
+    });
+    sb.addEventListener('mouseleave',function(){dir=0;sb.style.scrollBehavior='';});
+    sb.addEventListener('scroll',hints,{passive:true});
+    window.addEventListener('resize',hints);
+    // keep the clicked / active item fully visible
+    sb.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.sdsb-btn'); if(b&&vertical()) b.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+    new MutationObserver(function(muts){
+      if(dir) return;
+      var hit=muts.some(function(m){return m.target!==sb&&m.target.classList&&m.target.classList.contains('sdsb-btn')&&m.target.classList.contains('active');});
+      if(hit){var a=sb.querySelector('.sdsb-btn.active'); if(a&&vertical()) a.scrollIntoView({block:'nearest'});}
+    }).observe(sb,{subtree:true,attributes:true,attributeFilter:['class']});
+    setTimeout(hints,300);
+  }
+  function init(){ var l=document.querySelectorAll('.sd-sidebar'); l.forEach(setup); return l.length; }
+  function start(){ if(init()) return; var mo=new MutationObserver(function(){ if(init()) mo.disconnect(); }); mo.observe(document.body,{childList:true,subtree:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
 </script>
 </body>
 </html>
