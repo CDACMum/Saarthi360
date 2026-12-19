@@ -22216,7 +22216,7 @@ async function _hkAdminSave(){
     renderAdminHackathon(); } catch (e) { toast(e.message, 'error'); }
 }
 async function _hkAiTest(btn){ btn.disabled = true; const t = btn.textContent; btn.textContent = '🤖 Testing…';
-  try { const r = await CGstaff('hack_admin_ai_test', {}); r.ok ? toast(`🤖 AI is answering (${(r.ms / 1000).toFixed(1)} s)`, 'success') : alert('The AI is NOT answering right now.\n\nReason: ' + (r.error || 'unknown') + '\n\nHTTP 429 = Groq limit reached (wait, or upgrade the Groq plan). HTTP 401 = wrong GROQ_API_KEY.'); }
+  try { const r = await CGstaff('hack_admin_ai_test', {}); r.ok ? toast(`🤖 AI is answering via ${r.via || '?'} (${(r.ms / 1000).toFixed(1)} s) · keys set: ${(r.keys || []).join(', ') || 'none'}`, 'success') : alert('The AI is NOT answering right now.\n\nKeys set in Supabase: ' + ((r.keys || []).join(', ') || 'none') + '\n\nReason: ' + (r.error || 'unknown') + '\n\nHTTP 429 = Groq limit reached (wait, or upgrade the Groq plan). HTTP 401 = wrong GROQ_API_KEY.'); }
   catch (e) { toast(e.message, 'error'); } finally { btn.disabled = false; btn.textContent = t; } }
 async function _hkAdminTeams(){ try { const r = await CGstaff('hack_admin_teams', { hack: _hkA.id }); toast(`${r.teams} teams enrolled`, 'success'); _hkAdminLoad(); } catch (e) { toast(e.message, 'error'); } }
 async function _hkAdminDraw(redo){
