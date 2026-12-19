@@ -21992,7 +21992,8 @@ async function _hkAdminLoad(soft){
         <span style="flex:1"></span>
         ${isAdmin ? `<button class="btn btn-outline btn-sm" onclick="_hkAdminTeams()">👥 Enrol teams</button>` : ''}
         <button class="btn btn-outline btn-sm" onclick="_hkPoster(_hkA.data.event)">📄 Brief / print</button>
-        <button class="btn btn-outline btn-sm" onclick="_hkProjector()">📽️ Projector</button></div>
+        <button class="btn btn-outline btn-sm" onclick="_hkProjector()">📽️ Projector</button>
+        <button class="btn btn-outline btn-sm" onclick="_hkAiTest(this)" title="Check that the AI checker answers right now">🤖 Test AI</button></div>
       ${isAdmin ? `<details class="hkA-more"><summary>Title, schedule and status</summary><div class="hkA-f"><label>Title<input id="hkAt" value="${_pjEsc(ev.title)}"></label><label>Cohort (teams with this label are enrolled)<input id="hkAc" value="${_pjEsc(ev.cohort || '')}" placeholder="PGCP-BDA Aug 2026"></label>
         <label>Starts<input id="hkAs" type="datetime-local" value="${dt(ev.starts_at)}"></label><label>Ends (code freeze)<input id="hkAe" type="datetime-local" value="${dt(ev.ends_at)}"></label>
         <label>Status<select id="hkAst">${_HK_LIFE.map(([s, l]) => `<option value="${s}" ${ev.status === s ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
@@ -22214,6 +22215,9 @@ async function _hkAdminSave(){
       st !== ev.status ? ({ upcoming: '📣 Hackathon announced — read your brief and get your problem', live: '🚀 The hackathon is LIVE — good luck, teams!', ended: '⏹️ Code freeze — judging has started', results: '🏆 Results are out!' })[st] || '' : '', 'Saved');
     renderAdminHackathon(); } catch (e) { toast(e.message, 'error'); }
 }
+async function _hkAiTest(btn){ btn.disabled = true; const t = btn.textContent; btn.textContent = '🤖 Testing…';
+  try { const r = await CGstaff('hack_admin_ai_test', {}); r.ok ? toast(`🤖 AI is answering (${(r.ms / 1000).toFixed(1)} s)`, 'success') : alert('The AI is NOT answering right now.\n\nReason: ' + (r.error || 'unknown') + '\n\nHTTP 429 = Groq limit reached (wait, or upgrade the Groq plan). HTTP 401 = wrong GROQ_API_KEY.'); }
+  catch (e) { toast(e.message, 'error'); } finally { btn.disabled = false; btn.textContent = t; } }
 async function _hkAdminTeams(){ try { const r = await CGstaff('hack_admin_teams', { hack: _hkA.id }); toast(`${r.teams} teams enrolled`, 'success'); _hkAdminLoad(); } catch (e) { toast(e.message, 'error'); } }
 async function _hkAdminDraw(redo){
   const n = _hkA.data.teams.filter(t => redo || !t.problem).length;
