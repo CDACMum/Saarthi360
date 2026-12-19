@@ -2800,6 +2800,10 @@ html.sp-dark .hk-tabs{background:#1a2140;border-color:#2b3456}html.sp-dark .hk-t
 .hk-ai{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.5}.hk-ai.ok{background:rgba(15,118,110,.08);color:#0f5f58}.hk-ai.no{background:rgba(229,72,77,.07);color:#a3262b}
 .hk-hint{margin-top:4px;font-weight:700}
 .hk-form{display:grid;gap:8px;margin-top:10px}
+.hk-form textarea,.hk-form input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--pBorder,#d6dae6);background:var(--pSurf,#fff);color:var(--pText,#0f1222);font:inherit;font-size:13.5px}
+.hk-form textarea:focus,.hk-form input:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.hk-form textarea::placeholder,.hk-form input::placeholder{color:var(--pMuted,#8a90a6)}
+html.sp-dark .hk-form textarea,html.sp-dark .hk-form input{background:#0f1430;border-color:#3b4370;color:#e7e9f5}
 .hk-brief{background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);border-top:5px solid var(--c);border-radius:20px;padding:22px}
 .hk-bh{display:flex;align-items:center;gap:14px}.hk-bi{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .hk-bh small{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c)}.hk-bh h3{margin:2px 0;font-size:24px}.hk-bh p{margin:0;color:var(--pMuted,#7a8099)}
@@ -4254,6 +4258,10 @@ html.sp-dark .plc-warn{color:#fbbf24}
 .hkL-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.hkL-pg h4{margin:0 0 6px}
 .hkL-priv{border:2px solid #f59e0b;margin-bottom:16px}
 .hkL-chip{display:block;font-size:11px;font-weight:800;color:#0f766e}
+.hkL-bar .hkL-track{margin:10px 0 12px}.hkL-track em{top:-5px;height:24px;width:3px;border-radius:2px}.hkL-track em.b{background:#f59e0b}
+.hkL-leg{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.hkL-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.hkL-leg .me i{background:#4f46e5}.hkL-leg .b i{background:#f59e0b}.hkL-leg .t i{background:#0f766e}
+.hkL-dl b{overflow-wrap:anywhere}
 .hkK{position:fixed;inset:0;z-index:9999;background:rgba(10,14,30,.55);display:grid;place-items:center;padding:20px}
 .hkK-c{width:min(720px,100%);background:var(--pSurf,#fff);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:hkIn .35s both}
 .hkK-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.hkK-g button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;border-radius:18px;border:2px solid var(--pBorder,#e8eaf2);background:var(--pSoft,#f6f7fb);cursor:pointer;color:inherit;transition:transform .2s,border-color .2s}
@@ -4261,6 +4269,41 @@ html.sp-dark .plc-warn{color:#fbbf24}
 html.sp-dark .hkL-sc{background:#1e2448}html.sp-dark .hkL-bt span{background:#151a33}html.sp-dark .hkL-file{background:#151a33;border-color:#3b4370}html.sp-dark .hkL-track{background:#273050}
 @media(max-width:900px){.hkL-cols,.hkK-g{grid-template-columns:1fr}.hkL-met{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.hkL-lb>div,.hkL-pr,.hkK-c{animation:none}.hkL-track i{transition:none}}
+</style>
+<style id="hkover-css">
+/* Control room overview (19 Dec 2026) */
+.hkO{display:flex;flex-direction:column;gap:14px}
+.hkO-ks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.hkO-k{position:relative;overflow:hidden;padding:16px 16px 14px;border-radius:18px;background:var(--pSurf,#fff);border:1px solid var(--pBorder,#e8eaf2);animation:hkIn .4s both}
+.hkO-k::before{content:'';position:absolute;inset:0 auto 0 0;width:5px;background:var(--c)}
+.hkO-k b{display:block;font-size:28px;line-height:1.1;color:var(--c)}.hkO-k span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:4px}.hkO-k small{font-size:12px;color:var(--pMuted,#7a8099)}
+.hkO-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;align-items:start}.hkO-side{display:flex;flex-direction:column;gap:14px}
+.hkO-css{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.hkO-cs{padding:14px;border-radius:16px;border:1px solid var(--pBorder,#e8eaf2);border-top:4px solid var(--c);background:var(--pSoft,#f8f9fc);animation:hkIn .45s both;animation-delay:calc(var(--i) * 60ms)}
+.hkO-csh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hkO-csh>span{font-size:24px}.hkO-csh div{flex:1}.hkO-csh b{display:block;font-size:15px}.hkO-csh small{font-size:12px;color:var(--pMuted,#7a8099)}
+.hkO-csh em{font-style:normal;font-weight:800;font-size:22px;color:var(--c);text-align:right;line-height:1}.hkO-csh em small{display:block;font-size:10px;font-weight:700;text-transform:uppercase}
+.hkO-sc{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(148,163,184,.25),rgba(148,163,184,.12));margin:8px 0 4px}
+.hkO-sc i{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px;background:#f59e0b}.hkO-sc i.t{background:#0f766e}
+.hkO-sc b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);border:2px solid var(--pSurf,#fff);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hkO-scl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--pMuted,#7a8099);margin-bottom:8px}
+.hkO-rk{display:flex;flex-direction:column;gap:5px}.hkO-rk>div{display:grid;grid-template-columns:24px 1fr 70px 34px 44px;align-items:center;gap:8px;font-size:12.5px}
+.hkO-rk i{height:6px;border-radius:4px;background:rgba(148,163,184,.25);overflow:hidden}.hkO-rk i em{display:block;height:100%;background:var(--c)}
+.hkO-rk small{color:var(--pMuted,#7a8099);text-align:right}.hkO-rk strong{text-align:right;font-size:13.5px}.hkO-rk strong.ok{color:#0f766e}.hkO-rk strong.mid{color:#d97706}
+.hkO-at{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}.hkO-at>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:12px;background:var(--pSoft,#f6f7fb)}
+.hkO-at b{font-size:13px}.hkO-at span{grid-column:1;font-size:12px;color:var(--pMuted,#7a8099)}.hkO-at button{grid-row:1/3;grid-column:2;align-self:center}
+.hkO-fs{display:flex;flex-direction:column;gap:7px}.hkO-f{display:grid;grid-template-columns:minmax(180px,300px) 1fr 150px;align-items:center;gap:12px;font-size:12.5px;animation:hkIn .4s both;animation-delay:calc(var(--i) * 30ms)}
+.hkO-f span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hkO-f span b{display:inline-block;min-width:44px;color:#4f46e5}
+.hkO-f i{display:flex;height:12px;border-radius:7px;background:rgba(148,163,184,.2);overflow:hidden}.hkO-f i em{background:linear-gradient(90deg,#0f766e,#14b8a6)}.hkO-f i u{background:#e5484d}.hkO-f small{color:var(--pMuted,#7a8099)}
+.hkO-flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.hkO-flt button{padding:6px 12px;border-radius:999px;border:1px solid var(--pBorder,#e3e6ef);background:var(--pSurf,#fff);color:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.hkO-flt button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.hkO-big{font-size:16px}.hkO-dl{display:flex;flex-wrap:wrap;gap:8px}.hk-feed .k-sys{border-left:4px solid #e5484d}.hkO-gap{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:800;font-size:12px}.hkO-gap.ok{background:rgba(15,118,110,.14);color:#0f766e}.hkO-gap.mid{background:rgba(217,119,6,.14);color:#d97706}.hkO-gap.no{background:rgba(229,72,77,.12);color:#e5484d}
+.hkA-g .hkA-c{width:26px;height:26px;border-radius:8px}.hkA-g td{padding-top:8px;padding-bottom:8px}
+html.sp-dark .hkA-steps .on b,html.sp-dark .hkA-alloc label.on b,html.sp-dark .hkA-ai,html.sp-dark .hkA-ai b{color:#eef0ff}
+html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp-dark .hkA-ai .pj-mut{color:#c3c8e6}
+.hkA-cell textarea,.hkA-judge textarea{width:100%;box-sizing:border-box;min-height:64px;padding:9px 11px;border-radius:10px;border:1px solid var(--pBorder,#d6dae6);background:var(--pSurf,#fff);color:inherit;font:inherit;font-size:13px;margin:6px 0 8px}
+.hkA-edg select{font:inherit;font-weight:400;padding:9px 11px;border-radius:10px;border:1px solid var(--pBorder,#e3e6ef);background:var(--pSurf,#fff);color:inherit;width:100%}
+.hkA-cell p{overflow-wrap:anywhere}
+@media(max-width:1000px){.hkO-two{grid-template-columns:1fr}.hkO-f{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){.hkO-k,.hkO-cs,.hkO-f{animation:none}}
 </style>
 </head>
 <body>
@@ -21456,12 +21499,14 @@ function _hkStepsHTML(){
         <p class="pj-mut">${_pjEsc(st0.ask)}</p>
         ${r.ai && r.ai.by === 'telemetry' ? '<div class="hk-ai ok">📡 Proved by your live telemetry</div>' : ''}
         ${r.ai && r.ai.by === 'leaderboard' ? `<div class="hk-ai ok">🏆 Proved by your leaderboard score (${_hkScoreFmt(r.ai.score)})</div>` : ''}
-        ${!done && lbStep ? '<div class="hk-ai">🏆 Ticks on its own from your leaderboard score — upload predictions on the 🏆 Leaderboard tab.</div>' : ''}
+        ${!done && lbStep && d.event.status === 'live' ? '<div class="hk-ai">🏆 Ticks on its own from your leaderboard score — upload predictions on the 🏆 Leaderboard tab.</div>' : ''}
         ${r.ai && r.ai.verdict && r.ai.by !== 'telemetry' && r.ai.by !== 'leaderboard' ? `<div class="hk-ai ${r.ai.verdict === 'pass' ? 'ok' : 'no'}"><b>🤖 AI review: ${r.ai.verdict === 'pass' ? 'looks done' : 'not yet'} (${Math.round((r.ai.confidence || 0) * 100)}% sure)</b>
           ${(r.ai.reasons || []).map(x => `<div>• ${_pjEsc(x)}</div>`).join('')}${r.ai.hint ? `<div class="hk-hint">💡 Next: ${_pjEsc(r.ai.hint)}</div>` : ''}</div>` : ''}
         ${r.note ? `<div class="hk-ai no">🧑‍🏫 Mentor: ${_pjEsc(r.note)}</div>` : ''}
         ${!done && !lbStep && d.event.status === 'live' && d.entry && d.entry.problem ? (open ? `<div class="hk-form"><textarea id="hkTx_${st0.key}" rows="3" placeholder="What works now, and how can a judge see it? Mention files, topics, numbers."></textarea>
-            <input id="hkLk_${st0.key}" placeholder="Links: commit, screenshot, dashboard (separate with spaces)">
+            <input id="hkRp_${st0.key}" value="${_pjEsc((d.entry && d.entry.repo_url) || '')}" placeholder="Team GitHub repo * (public) — e.g. https://github.com/team/project">
+            <input id="hkLk_${st0.key}" placeholder="${_hkIsML() ? 'Links: notebook file on GitHub, Colab, screenshot (separate with spaces)' : 'Links: commit, screenshot, dashboard (separate with spaces)'}">
+            <small class="pj-mut">The AI reads your repo's file list and README, so push your notebook first. A private repo or a Colab link alone cannot be read.</small>
             <div style="display:flex;gap:8px"><button class="btn btn-accent btn-sm" onclick="_hkSubmit('${st0.key}', this)" ${left ? '' : 'disabled'}>Ask AI to check</button><button class="btn btn-outline btn-sm" onclick="_hkOpenStep=null;_hkRenderTab()">Cancel</button></div></div>`
           : left ? `<button class="nt-link" onclick="_hkOpenStep='${st0.key}';_hkRenderTab()">Submit proof →</button>` : '<span class="pj-mut">No AI checks left for this step — ask a mentor to verify it.</span>') : ''}
       </div></div>`; }).join('')}</div>`;
@@ -21545,7 +21590,7 @@ function _hkPops(feed){
   if (!fresh.length) return;
   let box = document.getElementById('hkPops'); if (!box) { box = document.createElement('div'); box.id = 'hkPops'; box.className = 'hk-pops'; document.body.appendChild(box); }
   fresh.slice(0, 3).reverse().forEach((f, i) => setTimeout(() => { const el = document.createElement('div'); el.className = 'hk-pop k-' + (f.kind || '');
-    el.innerHTML = `<b>${f.kind === 'first' ? '⚡ FIRST!' : f.kind === 'pick' ? '🎲 PROBLEM' : f.kind === 'event' ? '📣 ANNOUNCEMENT' : f.kind === 'step' ? '✅ STEP CLEARED' : '📰 LIVE'}</b><span>${_pjEsc(f.text)}</span>`;
+    el.innerHTML = `<b>${f.kind === 'first' ? '⚡ FIRST!' : f.kind === 'pick' ? '🎲 PROBLEM' : f.kind === 'event' ? '📣 ANNOUNCEMENT' : f.kind === 'sys' ? '⚠️ SYSTEM' : f.kind === 'step' ? '✅ STEP CLEARED' : '📰 LIVE'}</b><span>${_pjEsc(f.text)}</span>`;
     box.appendChild(el); setTimeout(() => el.classList.add('out'), 5200); setTimeout(() => el.remove(), 5800); }, i * 700));
 }
 // Who is in my team (student) — everyone sees their lead and team-mates on the Hack page
@@ -21606,8 +21651,11 @@ function _hkRing(pct){ const r = 46, c = 2 * Math.PI * r; return `<div class="hk
   <circle cx="60" cy="60" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s"/></svg><b>${pct}%</b><small>progress</small></div>`; }
 async function _hkSubmit(step, btn){
   const tx = (document.getElementById('hkTx_' + step) || {}).value || '', lk = ((document.getElementById('hkLk_' + step) || {}).value || '').split(/\s+/).filter(Boolean);
+  const repo = ((document.getElementById('hkRp_' + step) || {}).value || '').trim();
+  if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+/i.test(repo)) return toast('Add your team\'s GitHub repo link (https://github.com/owner/repo) so the AI can read your work.', 'error');
+  if (tx.trim().length < 20) return toast('Describe what is done in a couple of sentences (files, numbers, results).', 'error');
   btn.disabled = true; btn.textContent = 'AI is checking…';
-  try { const r = await CG('hack_submit', { token: currentUser.token || '', step, text: tx, links: lk });
+  try { const r = await CG('hack_submit', { token: currentUser.token || '', step, text: tx, links: lk, repo_url: repo });
     _hkOpenStep = null; toast(r.status === 'ai_pass' ? '✅ AI checked: step done!' : r.status === 'needs_work' ? `Not yet — see the AI hint (${r.left} checks left)` : 'Submitted; a mentor will check it', r.status === 'ai_pass' ? 'success' : 'info');
     if (r.status === 'ai_pass') _hkConfetti();
     await renderStudentHackathon(); }
@@ -21710,7 +21758,8 @@ function _hkLbHTML(){
       <div class="hk-mt"><b>${_hkScoreFmt(K.base)}</b><span>Baseline · Checkpoint 2</span></div>
       <div class="hk-mt"><b>${_hkScoreFmt(K.target)}</b><span>Target · Checkpoint 3</span></div>
       <div class="hk-mt ${left ? '' : 'bad'}"><b>${used}<small>/ ${s.lb_max}</small></b><span>Submissions used</span></div></div>
-    <div class="pj-card hkL-bar"><div class="hkL-track"><i style="width:${pct(best)}%"></i><em class="b" style="left:${pct(K.base)}%"><span>baseline ${_hkScoreFmt(K.base)}</span></em><em class="t" style="left:${pct(K.target)}%"><span>target ${_hkScoreFmt(K.target)}</span></em>${best != null ? `<em class="me" style="left:${pct(best)}%"><span>you ${_hkScoreFmt(best)}</span></em>` : ''}</div>
+    <div class="pj-card hkL-bar"><div class="hkL-track"><i style="width:${pct(best)}%"></i><em class="b" style="left:${pct(K.base)}%"></em><em class="t" style="left:${pct(K.target)}%"></em>${best != null ? `<em class="me" style="left:${pct(best)}%"></em>` : ''}</div>
+      <div class="hkL-leg"><span class="me"><i></i>Your best ${_hkScoreFmt(best)}</span><span class="b"><i></i>Baseline ${_hkScoreFmt(K.base)}</span><span class="t"><i></i>Target ${_hkScoreFmt(K.target)}</span><span class="pj-mut">${best == null ? 'Submit to get on the board' : best >= K.target ? '🎯 Target reached!' : best > K.base ? `${(K.target - best).toFixed(1)} to the target` : `${(K.base - best).toFixed(1)} to beat the baseline`}</span></div>
       <p class="pj-mut">Score = 50 × R² of <code>${_pjEsc(K.reg)}</code> + 50 × Gini of <code>${_pjEsc(K.cls)}</code>, on the public half of test.csv. The private half decides the final leaderboard.</p></div>
     <div class="hk-cols hkL-cols"><div class="pj-card"><div class="pj-h"><b>📤 Submit predictions</b><span class="pj-mut">any team member · counts for the team</span></div>
       ${!live ? `<p class="pj-mut">${d.event.status === 'upcoming' ? 'The leaderboard opens when the hackathon goes live. Download the data from the brief and start your EDA.' : 'Submissions are closed.'}</p>`
@@ -21807,8 +21856,113 @@ function _hkPrivateHTML(){
       return `<div><h4>${p ? p.icon + ' ' + _pjEsc(p.title) : _pjEsc(k)}</h4>${xs.map((b, i) => `<div class="hkL-pr ${d.team && b.team_id === d.team.id ? 'me' : ''}"><span class="hk-rk">${i + 1}</span><b>${_pjEsc(b.name)}</b><span class="pj-mut">public ${_hkScoreFmt(b.lb)}</span><em>${_hkScoreFmt(b.lb_private)}</em></div>`).join('')}</div>`; }).join('')}</div></div>`;
 }
 
+
+// ── CSV downloads for records and certificates ──
+function _hkCsv(name, rows){
+  const q = v => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const csv = '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function _hkExport(kind){
+  const d = _hkA.data, brief = _hkBrief(d.event), ml = _hkIsML(brief), defs = d.steps_def || [], teams = (d.teams || []).slice().sort((a, b) => ((a.team || {}).team_no || 0) - ((b.team || {}).team_no || 0));
+  const nm = t => (t.team || {}).name || ('Team ' + t.team_id), pt = k => { const p = (brief.problems || []).find(x => x.key === k); return p ? p.title : (k || ''); };
+  const lead = t => ((t.members || []).find(m => m.lead) || {}).name || '', mem = t => (t.members || []).map(m => m.name + ' (' + m.id + ')').join('; ');
+  const tag = (d.event.title || 'hackathon').replace(/[^\w]+/g, '_') + '_' + new Date().toISOString().slice(0, 10);
+  const byId = {}; teams.forEach(t => byId[t.team_id] = t);
+  if (kind === 'results') {
+    const res = d.results || [], rk = {}; res.forEach((r, i) => rk[r.team_id] = [i + 1, r]);
+    return _hkCsv(tag + '_results.csv', [['Rank', 'Team', 'Lead', 'Members', ml ? 'Case study' : 'Problem', 'Judges average', 'Judges', 'AI pre-score', 'Final', 'Provisional'].concat(ml ? ['Best public', 'Private (final leaderboard)'] : []), ...teams.map(t => { const x = rk[t.team_id], r = x ? x[1] : {}, m = t.last_metrics || {};
+      return [x ? x[0] : '', nm(t), lead(t), mem(t), pt(t.problem), r.judges ?? '', r.judge_count ?? '', r.ai ?? '', r.total ?? '', r.provisional ? 'yes' : ''].concat(ml ? [m.best_pub ?? '', m.best_priv ?? ''] : []); }).sort((a, b) => (a[0] || 999) - (b[0] || 999))]);
+  }
+  if (kind === 'lb') return _hkCsv(tag + '_leaderboard.csv', [['Team', 'Case study', 'Best public', 'Private of that submission', 'R2', 'RMSE', 'MAE', 'AUC', 'F1', 'Submissions', 'Best at', 'Last at'],
+    ...teams.map(t => { const m = t.last_metrics || {}, b = m.best_detail || {}; return [nm(t), pt(t.problem), m.best_pub ?? '', m.best_priv ?? '', b.r2 ?? '', b.rmse ?? '', b.mae ?? '', b.auc ?? '', b.f1 ?? '', m.subs || 0, m.best_at || '', m.last_at || '']; })
+      .sort((a, b) => (+b[2] || -1) - (+a[2] || -1))]);
+  if (kind === 'steps') return _hkCsv(tag + '_steps.csv', [['Team', ml ? 'Case study' : 'Problem', 'Progress %', ...defs.map(s => s.key + ' ' + s.title), 'Final version'],
+    ...teams.map(t => [nm(t), pt(t.problem), t.progress, ...defs.map(s => { const r = (t.steps || []).find(x => x.step === s.key); return r ? ((_HK_STATUS[r.status] || [r.status])[0]) : 'To do'; }),
+      ((t.steps || []).find(x => x.step === 'SUBMIT') || {}).evidence?.version || ''])]);
+  if (kind === 'marks') { const ks = (brief.rubric || []).map(r => r[0]);
+    return _hkCsv(tag + '_judges_marks.csv', [['Team', 'Judge (user id)', ...((brief.rubric || []).map(r => r[1] + ' /' + r[2])), 'Total', 'Notes', 'Saved at'],
+      ...(d.scores || []).map(r => [byId[r.team_id] ? nm(byId[r.team_id]) : r.team_id, r.judge, ...ks.map(k => (r.scores || {})[k] ?? ''), r.total, r.notes || '', r.updated_at || ''])]); }
+}
+function _hkExportsHTML(ml){ return `<div class="pj-card"><div class="pj-h"><b>⬇ Downloads (CSV)</b><span class="pj-mut">for records and certificates</span></div><div class="hkO-dl">
+  <button class="btn btn-outline btn-sm" onclick="_hkExport('results')">🏆 Results</button>${ml ? `<button class="btn btn-outline btn-sm" onclick="_hkExport('lb')">📊 Leaderboard (public + private)</button>` : ''}
+  <button class="btn btn-outline btn-sm" onclick="_hkExport('steps')">🧭 Steps per team</button><button class="btn btn-outline btn-sm" onclick="_hkExport('marks')">⚖️ Judges' marks</button></div></div>`; }
+
+// ── Control room: Overview + staff Leaderboard (19 Dec 2026) ──
+function _hkAdminOverHTML(brief){
+  const d = _hkA.data, ev = d.event, ml = _hkIsML(brief), teams = d.teams || [], defs = d.steps_def || [], live = ev.status === 'live';
+  const prob = k => (brief.problems || []).find(p => p.key === k), DONE = s => _HK_DONE.has(s);
+  const st = (t, k) => ((t.steps || []).find(x => x.step === k) || {}).status || 'todo';
+  const lm = t => t.last_metrics || {}, best = t => lm(t).best_pub;
+  const K = k => (d.ml || {})[k] || null;
+  const subs = teams.reduce((a, t) => a + (+lm(t).subs || 0), 0);
+  const above = (t, w) => { const k = K(t.problem); return k && best(t) != null && (w === 'b' ? best(t) > k.base : best(t) >= k.target); };
+  const fin = teams.filter(t => (t.steps || []).some(x => x.step === 'SUBMIT' && x.evidence)).length;
+  const wait = []; teams.forEach(t => (t.steps || []).forEach(x => { if (x.status === 'submitted' && x.step !== 'SUBMIT') wait.push([t, x]); }));
+  const hrs = t => t.updated_at ? (Date.now() - new Date(t.updated_at).getTime()) / 36e5 : 99;
+  const stuck = live ? teams.filter(t => hrs(t) >= 2) : [];
+  const noLb = ml && live ? teams.filter(t => t.problem && K(t.problem) && best(t) == null) : [];
+  const noProb = teams.filter(t => !t.problem);
+  const sys = (d.feed || []).filter(f => f.kind === 'sys' && Date.now() - new Date(f.at).getTime() < 36e5);
+  const spot = []; teams.forEach(t => (t.steps || []).forEach(x => { if (x.status === 'ai_pass') spot.push([t, x]); }));
+  spot.sort((a, b) => new Date(b[1].updated_at || 0) - new Date(a[1].updated_at || 0));
+  const avg = teams.length ? Math.round(teams.reduce((a, t) => a + (+t.progress || 0), 0) / teams.length) : 0;
+  const name = t => _pjEsc((t.team || {}).name || ('Team ' + t.team_id));
+  const kpi = (n, l, c, sub) => `<div class="hkO-k" style="--c:${c}"><b>${n}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const kpis = [kpi(teams.length, 'Teams enrolled', '#4f46e5', `${teams.length - noProb.length} with a ${ml ? 'case study' : 'problem'}`), kpi(avg + '%', 'Average progress', '#0f766e', `${defs.length} steps each`)]
+    .concat(ml ? [kpi(teams.filter(t => above(t, 'b')).length, 'Beat the baseline', '#f59e0b', `${teams.filter(t => above(t, 't')).length} reached the target`), kpi(subs, 'Leaderboard submissions', '#2563eb', `${teams.filter(t => best(t) != null).length} teams on the board`)] : [])
+    .concat([kpi(wait.length, 'Waiting for a mentor', wait.length ? '#d97706' : '#94a3b8', 'proofs the AI could not check'), kpi(fin, 'Final submissions', '#7c3aed', `of ${teams.length} teams`),
+      kpi(sys.length, 'System alerts (1 h)', sys.length ? '#e5484d' : '#94a3b8', sys.length ? 'AI or GitHub failures — see below' : 'AI and GitHub working')]).join('');
+  // case-study cards
+  const cards = _hkActive(brief).map((p, i) => { const ts = teams.filter(t => t.problem === p.key), k = K(p.key);
+    const ranked = ts.slice().sort((a, b) => (best(b) ?? -1) - (best(a) ?? -1) || b.progress - a.progress);
+    const lo = k ? Math.max(0, Math.floor(Math.min(k.base, ...ts.map(t => best(t) ?? 100)) - 8)) : 0, hi = 100, x = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+    return `<div class="hkO-cs" style="--c:${p.color};--i:${i}"><div class="hkO-csh"><span>${p.icon}</span><div><b>${_pjEsc(p.title)}</b><small>${_pjEsc(p.key)} · ${ts.length} team${ts.length === 1 ? '' : 's'}</small></div>
+        ${k ? `<em>${_hkScoreFmt(Math.max(...ts.map(t => best(t) ?? -1)) < 0 ? null : Math.max(...ts.map(t => best(t) ?? -1)))}<small>best</small></em>` : `<em>${ts.length ? Math.round(ts.reduce((a, t) => a + t.progress, 0) / ts.length) : 0}%<small>avg</small></em>`}</div>
+      ${k ? `<div class="hkO-sc"><i class="b" style="left:${x(k.base)}%" title="baseline ${k.base}"></i><i class="t" style="left:${x(k.target)}%" title="target ${k.target}"></i>${ts.filter(t => best(t) != null).map(t => `<b style="left:${x(best(t))}%" title="${name(t)} ${_hkScoreFmt(best(t))}"></b>`).join('')}</div>
+        <div class="hkO-scl"><span>${lo}</span><span>baseline ${_hkScoreFmt(k.base)} · target ${_hkScoreFmt(k.target)}</span><span>100</span></div>` : ''}
+      <div class="hkO-rk">${ranked.map((t, j) => `<div><span class="hk-rk">${j + 1}</span><b>${name(t)}</b><i><em style="width:${t.progress}%"></em></i><small>${t.progress}%</small>${k ? `<strong class="${above(t, 't') ? 'ok' : above(t, 'b') ? 'mid' : ''}">${_hkScoreFmt(best(t))}</strong>` : ''}</div>`).join('') || '<p class="pj-mut">No team yet.</p>'}</div></div>`; }).join('');
+  // step funnel
+  const funnel = defs.map((s, i) => { const n = teams.filter(t => DONE(st(t, s.key))).length, w = teams.filter(t => st(t, s.key) === 'submitted').length, nw = teams.filter(t => st(t, s.key) === 'needs_work').length, T = teams.length || 1;
+    return `<div class="hkO-f" style="--i:${i}"><span title="${_pjEsc(s.title)}"><b>${s.key}</b> ${_pjEsc(s.title)}</span><i><em style="width:${n / T * 100}%"></em><u style="width:${nw / T * 100}%"></u></i><small>${n}/${teams.length}${nw ? ` · ${nw} needs work` : ''}${w ? ` · ${w} waiting` : ''}</small></div>`; }).join('');
+  // attention list
+  const att = [].concat(
+    sys.slice(0, 8).map(f => [`⚠️ System`, _pjEsc(f.text) + ' · ' + _pjAgo(f.at), `_hkA.tab='feed';_hkAdminTab()`, 'Feed']),
+    wait.map(([t, x]) => [`🕒 ${name(t)}`, `${_pjEsc((defs.find(s => s.key === x.step) || {}).title || x.step)} is waiting for a mentor`, `_hkCell(${t.team_id},'${x.step}')`, 'Review']),
+    stuck.map(t => [`💤 ${name(t)}`, `No progress for ${Math.floor(hrs(t))} h — send a mentor`, `_hkA.tab='grid';_hkAdminTab()`, 'Open grid']),
+    noLb.map(t => [`📭 ${name(t)}`, 'No leaderboard submission yet', `_hkA.tab='grid';_hkAdminTab()`, 'Open grid']),
+    noProb.map(t => [`❔ ${name(t)}`, `No ${ml ? 'case study' : 'problem'} yet`, `_hkA.tab='problems';_hkAdminTab()`, 'Allot'])).slice(0, 30);
+  const spotH = spot.slice(0, 12).map(([t, x]) => `<div><b>🔍 ${name(t)} · ${_pjEsc(x.step)}</b><span>${_pjEsc((defs.find(s => s.key === x.step) || {}).title || '')} · AI ${Math.round(((x.ai || {}).confidence || 0) * 100)}% sure · ${_pjAgo(x.updated_at)}</span><button class="nt-link" onclick="_hkCell(${t.team_id},'${x.step}')">Check →</button></div>`).join('');
+  return `<div class="hkO">
+    <div class="hkO-ks">${kpis}</div>
+    <div class="hkO-two"><div class="pj-card"><div class="pj-h"><b>${ml ? '🧪 Case studies' : '🎲 Problems'}</b><span class="pj-mut">${ml ? 'dots = each team\'s best public score · amber = baseline · green = target' : 'teams ranked by progress'}</span></div><div class="hkO-css">${cards || '<p class="pj-mut">Switch on problems first.</p>'}</div></div>
+      <div class="hkO-side"><div class="pj-card"><div class="pj-h"><b>🚨 Needs attention</b><span class="pj-mut">${att.length}</span></div>
+        <div class="hkO-at">${att.map(([a, b, go, l]) => `<div><b>${a}</b><span>${b}</span><button class="nt-link" onclick="${go}">${l} →</button></div>`).join('') || '<p class="pj-mut">All clear 👍</p>'}</div></div>
+        <div class="pj-card"><div class="pj-h"><b>🔍 Spot-check AI passes</b><span class="pj-mut">${spot.length} · open one, then Verify or Needs work</span></div><div class="hkO-at">${spotH || '<p class="pj-mut">No AI passes yet.</p>'}</div></div>
+        ${_hkExportsHTML(ml)}
+        <div class="pj-card"><div class="pj-h"><b>📰 Latest</b></div>${_hkFeedHTML((d.feed || []).filter(f => f.kind !== 'sys').slice(0, 6))}</div></div></div>
+    <div class="pj-card"><div class="pj-h"><b>🧭 Step funnel</b><span class="pj-mut">green = done (AI, leaderboard or mentor) · red = needs work</span></div><div class="hkO-fs">${funnel}</div></div>
+  </div>`;
+}
+function _hkAdminLbHTML(brief){
+  const d = _hkA.data, prob = k => (brief.problems || []).find(p => p.key === k), f = _hkA.lbf || '';
+  const rows = (d.teams || []).filter(t => !f || t.problem === f).map(t => ({ t, m: t.last_metrics || {}, k: (d.ml || {})[t.problem] || null }))
+    .sort((a, b) => (b.m.best_pub ?? -1) - (a.m.best_pub ?? -1));
+  const cs = _hkActive(brief);
+  return `<div class="pj-card"><div class="pj-h"><b>🏆 Leaderboard — staff view</b><span class="pj-mut">private scores are hidden from students until you publish results · <button class="nt-link" onclick="_hkExport('lb')">⬇ CSV</button></span></div>
+    <div class="hkO-flt"><button class="${f ? '' : 'on'}" onclick="_hkA.lbf='';_hkAdminTab()">All</button>${cs.map(p => `<button class="${f === p.key ? 'on' : ''}" onclick="_hkA.lbf='${p.key}';_hkAdminTab()">${p.icon} ${_pjEsc(p.title)}</button>`).join('')}</div>
+    <div class="hkA-gw"><table class="hkA-g hkO-lbt"><thead><tr><th>#</th><th>Team</th><th>Case study</th><th>Best public</th><th>Its private</th><th>vs target</th><th>R²</th><th>AUC</th><th>Subs</th><th>Last</th></tr></thead><tbody>
+    ${rows.map(({ t, m, k }, i) => { const p = prob(t.problem), gap = k && m.best_pub != null ? m.best_pub - k.target : null, bd = m.best_detail || {};
+      return `<tr><td><span class="hk-rk">${i + 1}</span></td><td><b>${_pjEsc((t.team || {}).name || t.team_id)}</b></td><td>${p ? p.icon + ' ' + _pjEsc(p.title) : '—'}</td>
+        <td><b class="hkO-big">${_hkScoreFmt(m.best_pub)}</b></td><td>${_hkScoreFmt(m.best_priv)}</td>
+        <td>${gap == null ? '—' : `<span class="hkO-gap ${gap >= 0 ? 'ok' : m.best_pub > k.base ? 'mid' : 'no'}">${gap >= 0 ? '+' : ''}${gap.toFixed(1)}</span>`}</td>
+        <td>${bd.r2 ?? '—'}</td><td>${bd.auc ?? '—'}</td><td>${m.subs || 0}</td><td class="pj-mut">${m.last_at ? _pjAgo(m.last_at) : '—'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="pj-empty">No teams.</td></tr>'}</tbody></table></div>
+    <p class="pj-mut">The students' page shows only the public score (half of test.csv). The private score, on the hidden half, is used for the final leaderboard and appears for students when you publish results.</p></div>`;
+}
+
 // ───────────────────────────── Hackathon (control room) ─────────────────────────────
-let _hkA = { id: null, data: null, sel: null, tab: 'grid', edit: null };
+let _hkA = { id: null, data: null, sel: null, tab: 'over', edit: null, lbf: '' };
 async function renderAdminHackathon(){
   const el = document.getElementById('adminContent');
   let r; try { r = await CGstaff('hack_admin_list', {}); } catch (e) { el.innerHTML = `<div class="empty-state"><h3>Could not load hackathons</h3><p>${_pjEsc(e.message)}</p><p class="pj-mut">Has the step 4 SQL been run and the coding-grader function updated?</p></div>`; return; }
@@ -21826,7 +21980,7 @@ async function _hkAdminLoad(soft){
   const box = document.getElementById('hkA'); if (!box) return;
   try { _hkA.data = await CGstaff('hack_admin_board', { hack: _hkA.id }); } catch (e) { box.innerHTML = `<p class="pj-blk">${_pjEsc(e.message)}</p>`; return; }
   _hkPops(_hkA.data.feed);
-  if (soft && document.getElementById('hkGrid')) { if (['grid', 'feed', 'subs'].includes(_hkA.tab)) _hkAdminTab(); return; }
+  if (soft && document.getElementById('hkGrid')) { if (['over', 'grid', 'lb', 'feed', 'subs'].includes(_hkA.tab) && !document.querySelector('#hkCell .hkA-cell')) _hkAdminTab(); return; }
   const ev = _hkA.data.event, isAdmin = currentUser?.role === 'admin', brief = _hkBrief(ev);
   const dt = v => v ? new Date(new Date(v).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
   const li = _HK_LIFE.findIndex(x => x[0] === ev.status), n = _hkA.data.teams.length, picked = _hkA.data.teams.filter(t => t.problem).length;
@@ -21839,11 +21993,11 @@ async function _hkAdminLoad(soft){
         ${isAdmin ? `<button class="btn btn-outline btn-sm" onclick="_hkAdminTeams()">👥 Enrol teams</button>` : ''}
         <button class="btn btn-outline btn-sm" onclick="_hkPoster(_hkA.data.event)">📄 Brief / print</button>
         <button class="btn btn-outline btn-sm" onclick="_hkProjector()">📽️ Projector</button></div>
-      ${isAdmin ? `<details class="hkA-more"><summary>Title, schedule and status</summary><div class="hkA-f"><label>Title<input id="hkAt" value="${_pjEsc(ev.title)}"></label>
+      ${isAdmin ? `<details class="hkA-more"><summary>Title, schedule and status</summary><div class="hkA-f"><label>Title<input id="hkAt" value="${_pjEsc(ev.title)}"></label><label>Cohort (teams with this label are enrolled)<input id="hkAc" value="${_pjEsc(ev.cohort || '')}" placeholder="PGCP-BDA Aug 2026"></label>
         <label>Starts<input id="hkAs" type="datetime-local" value="${dt(ev.starts_at)}"></label><label>Ends (code freeze)<input id="hkAe" type="datetime-local" value="${dt(ev.ends_at)}"></label>
         <label>Status<select id="hkAst">${_HK_LIFE.map(([s, l]) => `<option value="${s}" ${ev.status === s ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
         <button class="btn btn-accent btn-sm" onclick="_hkAdminSave()">💾 Save</button> <span class="pj-mut">Tip: set Starts in the future and Announce — students then see a countdown to kick-off.</span></details>` : ''}</div>
-    <div class="hk-tabs">${[['grid', '🧩 Live grid'], ['problems', '🎲 Problems & allotment'], ['rules', '📜 Rules & scoring'], ['subs', '📦 Submissions'], ['judge', '⚖️ Judging'], ['feed', '📰 Feed']].map(([k, l]) => `<button data-t="${k}" class="${_hkA.tab === k ? 'on' : ''}" onclick="_hkA.tab='${k}';_hkA.edit=null;_hkAdminTab()">${l}</button>`).join('')}</div>
+    <div class="hk-tabs">${[['over', '📊 Overview'], ['grid', '🧩 Live grid'], ...(_hkIsML(brief) ? [['lb', '🏆 Leaderboard']] : []), ['problems', '🎲 Problems & allotment'], ['rules', '📜 Rules & scoring'], ['subs', '📦 Submissions'], ['judge', '⚖️ Judging'], ['feed', '📰 Feed']].map(([k, l]) => `<button data-t="${k}" class="${_hkA.tab === k ? 'on' : ''}" onclick="_hkA.tab='${k}';_hkA.edit=null;_hkAdminTab()">${l}</button>`).join('')}</div>
     <div id="hkGrid"></div><div id="hkCell"></div>`;
   _hkAdminTab();
   clearInterval(window._hkAPoll);
@@ -21880,6 +22034,9 @@ function _hkAdminTab(){
   const prob = k => (brief.problems || []).find(p => p.key === k);
   const teams = d.teams.slice().sort((a, b) => ((a.team || {}).team_no || 0) - ((b.team || {}).team_no || 0));
   const subOf = t => (t.steps || []).find(x => x.step === 'SUBMIT');
+  if (_hkA.tab === 'lb' && !ml) _hkA.tab = 'over';
+  if (_hkA.tab === 'over') { g.innerHTML = _hkAdminOverHTML(brief); return; }
+  if (_hkA.tab === 'lb') { g.innerHTML = _hkAdminLbHTML(brief); return; }
   if (_hkA.tab === 'feed') { g.innerHTML = _hkFeedHTML(d.feed); return; }
   if (_hkA.tab === 'problems') { g.innerHTML = _hkAdminProblemsHTML(brief, teams, isAdmin); return; }
   if (_hkA.tab === 'rules') { g.innerHTML = _hkAdminRulesHTML(brief, isAdmin); return; }
@@ -21890,7 +22047,7 @@ function _hkAdminTab(){
         return `<tr><td><b>${_pjEsc((t.team || {}).name)}</b></td><td>${p ? p.icon + ' ' + _pjEsc(p.title) : '—'}</td><td>${e ? `v${e.version} / ${brief.settings.final_max}${e.stretch ? ' ⭐' : ''}` : '<span class="pj-mut">not yet</span>'}</td><td>${e ? _pjAgo(e.at) : ''}</td>
           <td>${lk(e && e.repo, '🐙 repo')}</td><td>${lk(e && e.video, '🎥')}</td><td>${lk(e && e.slides, '🖼️')}</td><td>${lk(e && e.diagram, '🧭')}</td>
           <td>${s && s.ai && s.ai.total != null ? `<b>${s.ai.total}</b> / ${MX}` : e ? '<span class="pj-mut">no AI answer</span>' : ''}</td></tr>`; }).join('') || '<tr><td colspan="9" class="pj-empty">No teams enrolled yet.</td></tr>'}</tbody></table></div>
-      <p class="pj-mut">The last version before code freeze is judged. Open ⚖️ Judging to see the AI's marks and reasons per criterion.</p>`;
+      <p class="pj-mut">The last version before code freeze is judged. Open ⚖️ Judging to see the AI's marks and reasons per criterion.${ml ? ' The Leaderboard criterion is a fixed formula on the private score: 5 marks at the case study\'s baseline, 15 at its target, straight line between — fair across case studies of different difficulty.' : ''}</p>`;
     return;
   }
   if (_hkA.tab === 'judge') {
@@ -22053,7 +22210,7 @@ async function _hkAdminSave(){
   const v = id => { const x = document.getElementById(id).value; return x ? new Date(x).toISOString() : null; };
   if (st === 'live' && ev.status !== 'live' && !confirm('Go LIVE now? Students can start submitting proof and telemetry.')) return;
   if (st === 'results' && !confirm('Publish results? Students will see the top three.')) return;
-  try { await _hkSaveEvent({ title: document.getElementById('hkAt').value, starts_at: v('hkAs'), ends_at: v('hkAe'), status: st },
+  try { await _hkSaveEvent({ title: document.getElementById('hkAt').value, cohort: (document.getElementById('hkAc') || {}).value || ev.cohort || null, starts_at: v('hkAs'), ends_at: v('hkAe'), status: st },
       st !== ev.status ? ({ upcoming: '📣 Hackathon announced — read your brief and get your problem', live: '🚀 The hackathon is LIVE — good luck, teams!', ended: '⏹️ Code freeze — judging has started', results: '🏆 Results are out!' })[st] || '' : '', 'Saved');
     renderAdminHackathon(); } catch (e) { toast(e.message, 'error'); }
 }
