@@ -4232,6 +4232,23 @@ html.sp-dark .plc-warn{color:#fbbf24}
 
 </style>
 <style id="hkml-css">
+/* Case Study Exam (30 Dec 2026) */
+.cx-f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--pText2,#454b66);margin-bottom:12px}.cx-f small{font-weight:500;color:var(--pMuted,#6b7190)}
+.cx-f input,.cx-f textarea,.cx-f select,.cx-in{font:inherit;font-size:13.5px;font-weight:500;width:100%;box-sizing:border-box;color:var(--pText,#0f1222);background:var(--pSurf,#fff);border:1px solid var(--pBorder,#d9dceb);border-radius:10px;padding:9px 11px}.cx-f textarea{resize:vertical;line-height:1.5}
+.cx-f input:focus,.cx-f textarea:focus,.cx-f select:focus,.cx-in:focus{outline:2px solid #4f46e5;outline-offset:1px}
+.cx-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cx-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cx-tb{width:100%;border-collapse:collapse;font-size:13px;color:var(--pText,#0f1222)}.cx-tb th{text-align:left;font-size:11px;color:var(--pMuted,#6b7190);padding:8px 10px;border-bottom:1px solid var(--pBorder,#e8eaf2);white-space:nowrap}.cx-tb td{padding:9px 10px;border-bottom:1px solid var(--pBorder,#eef0f6);vertical-align:middle}.cx-wrap{overflow-x:auto}
+.cx-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef0f8;color:#454b66;white-space:nowrap}.cx-tag.g{background:#dcfce7;color:#166534}.cx-tag.w{background:#fef3c7;color:#92400e}.cx-tag.r{background:#fee2e2;color:#991b1b}.cx-tag.b{background:#e0e7ff;color:#3730a3}
+.cx-code{background:#0f1430;color:#e6e8ff;border-radius:12px;padding:12px;overflow:auto;max-height:340px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre;margin:6px 0 12px}
+.cx-txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;color:var(--pText2,#454b66);background:var(--pSoft,#f6f7fb);border-radius:10px;padding:10px 12px;margin:4px 0 12px;max-height:240px;overflow:auto}
+.cx-warn{border-left:4px solid #d97706}.cx-topic h3{margin:4px 0 8px;font-size:20px;color:var(--pText,#0f1222)}.cx-topic p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--pText2,#454b66);max-width:78ch}
+.cx-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.cx-steps span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:10px;background:var(--pSoft,#f0f1f8);color:var(--pMuted,#6b7190)}.cx-steps .on{background:#4f46e5;color:#fff}.cx-steps .ok{background:#dcfce7;color:#166534}
+.cx-big{font-size:40px;font-weight:800;color:var(--pText,#0f1222);line-height:1}.cx-big small{font-size:16px;color:var(--pMuted,#6b7190)}
+.cx-seg{display:flex;gap:8px;margin:6px 0 12px}#modalGenericInner .cx-f,#modalGenericInner .cx-f small,#modalGenericInner .pj-mut{color:#c3c8e6}#modalGenericInner .cx-tb{color:var(--text)}
+.cx-seg input{width:auto;flex:none;margin:0}body:has(#cxViva) #ckRoot{display:none}
+.cx-seg label{flex:1;display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--pBorder,#d9dceb);border-radius:10px;font-size:13px;cursor:pointer;color:var(--pText,#0f1222)}
+.cx-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;color:var(--pText,#0f1222)}
+@media(max-width:700px){.cx-2{grid-template-columns:1fr}.cx-seg{flex-direction:column}}
 /* ML case-study hackathon (18 Dec 2026): leaderboard, data links, targets */
 .hkL{display:flex;flex-direction:column;gap:14px}
 .hkL-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
@@ -4527,6 +4544,9 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
         <div class="sidebar-item" onclick="adminNav('hackathon')">
           <span class="si-icon">⚡</span> Hackathon
         </div>
+        <div class="sidebar-item" onclick="adminNav('caseexam')">
+          <span class="si-icon">🧠</span> Case Study Exam
+        </div>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">Reports</div>
@@ -4629,6 +4649,10 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
       <button class="sdsb-btn student-nav-btn" data-section="hackathon" onclick="studentNav('hackathon')" title="Live hackathon">
         <span class="sdsb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span>
         <span class="sdsb-lbl">Hack</span>
+      </button>
+      <button class="sdsb-btn student-nav-btn" data-section="caseexam" onclick="studentNav('caseexam')" title="Case study exam: your own code, your own marks" style="display:none">
+        <span class="sdsb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></span>
+        <span class="sdsb-lbl">Exam</span>
       </button>
       <div class="sdsb-sep"></div>
     </div>
@@ -6049,7 +6073,8 @@ function coordSections(){
   if (currentUser?.faculty) return FACULTY_SECTIONS;
   const sc = cache.coordScope && cache.coordScope.sections;
   const list = sc ? sc.filter(x => COORD_SECTIONS.includes(x) || x === 'announcements') : COORD_SECTIONS;
-  return list.includes('dashboard') ? list : ['dashboard', ...list];
+  const all = list.includes('projects') ? [...list, 'caseexam'] : list;   // the case study exam runs on project teams
+  return all.includes('dashboard') ? all : ['dashboard', ...all];
 }
 function applyRoleUI(){
   const isCoord = currentUser?.role === 'coordinator';
@@ -6722,6 +6747,7 @@ async function adminNav(section) {
     notesvis:      renderAdminNotesVisibility,
     projects:      renderAdminProjects,
     hackathon:     renderAdminHackathon,
+    caseexam:      renderAdminCaseExam,
     scores:        renderAdminScores,
     badges:        renderAdminBadges,
     analytics:     renderAdminAnalytics,
@@ -8278,7 +8304,7 @@ async function renderCoordBatches(){
   let R = { pending: [], past: [] }, err = '';
   try { R = await CGstaff('req_list', {}); } catch(e) { err = e.message; }
   const n = id => (cache.students||[]).filter(s => String(s.batch_id) === String(id)).length;
-  const cs = visibleCourses(), mine = [...R.pending, ...R.past];
+  const cs = visibleCourses(), mine = [...R.pending, ...R.past], own = (k, id) => R.past.some(q => q.kind === k && q.status === 'approved' && String(q.created_id) === String(id));   // made from my own request
   document.getElementById('adminContent').innerHTML = `
     <div class="section-header"><div><h2>🎓 Your Courses &amp; Batches</h2><p>Request a new course or batch here. It is created when the admin approves it.</p></div></div>
     <div class="card" style="margin-bottom:20px"><div class="card-inner">
@@ -8302,8 +8328,8 @@ async function renderCoordBatches(){
     </tbody></table></div></div>` : ''}
     <div class="card"><div class="tbl-wrap"><table><thead><tr><th>Batch</th><th>Course</th><th>Students</th><th></th></tr></thead><tbody>
       ${cs.map(c => { const bs = visibleBatchesForCourse(c.id), cn = `${escHtml(c.name)}${c.code ? ` (${escHtml(c.code)})` : ''}`;
-        return bs.length ? bs.map(b => `<tr><td style="font-weight:600">${escHtml(b.name)}</td><td>${cn}</td><td>${n(b.id)}</td><td><button class="btn btn-outline btn-sm" onclick="adminNav('students')">View students</button></td></tr>`).join('')
-          : `<tr><td style="color:var(--text3)">No batch yet</td><td>${cn}</td><td>—</td><td><span style="font-size:12px;color:var(--text3)">Request a batch above, then choose its modules on the Modules page</span></td></tr>`; }).join('')
+        return bs.length ? bs.map(b => `<tr><td style="font-weight:600">${escHtml(b.name)}</td><td>${cn}</td><td>${n(b.id)}</td><td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" onclick="adminNav('students')">View students</button>${n(b.id) ? `<button class="btn btn-outline btn-sm" onclick="removeBatchStudents(${b.id})">Remove students</button>` : ''}${own('batch', b.id) ? `<button class="btn btn-danger btn-sm" onclick="deleteBatch(${b.id}, batchName(${b.id}))">Delete batch</button>` : ''}</div></td></tr>`).join('')
+          : `<tr><td style="color:var(--text3)">No batch yet</td><td>${cn}</td><td>—</td><td><span style="font-size:12px;color:var(--text3)">Request a batch above, then choose its modules on the Modules page</span>${own('course', c.id) ? ` <button class="btn btn-danger btn-sm" onclick="deleteCourse(${c.id}, courseName(${c.id}))">Delete course</button>` : ''}</td></tr>`; }).join('')
         || '<tr><td colspan="4"><div class="empty-state"><h3>No course yet</h3><p>Request your course above.</p></div></td></tr>'}
     </tbody></table></div></div>`;
   if (!err) _reqKind();
@@ -8401,7 +8427,7 @@ async function renderAdminBatches() {
                     <td style="font-weight:600">${escHtml(c.name)}</td>
                     <td><code style="color:var(--cyan)">${escHtml(c.code||'—')}</code></td>
                     <td>${batchesInCourse(c.id)}</td>
-                    <td><button class="btn btn-danger btn-sm" onclick="deleteCourse('${c.id}','${escHtml((c.name||'').replace(/'/g,''))}')">🗑</button></td>
+                    <td><button class="btn btn-danger btn-sm" title="Delete course" onclick="deleteCourse('${c.id}','${escHtml((c.name||'').replace(/'/g,''))}')">🗑</button></td>
                   </tr>`).join('') || `<tr><td colspan="4" style="color:var(--text3);padding:14px;text-align:center">No courses yet</td></tr>`}
               </tbody>
             </table>
@@ -8431,7 +8457,7 @@ async function renderAdminBatches() {
                     <td style="font-weight:600">${escHtml(b.name)}</td>
                     <td style="color:var(--text2);font-size:13px">${escHtml(courseName(b.course_id)||'—')}</td>
                     <td><span class="badge badge-blue">${studentsInBatch(b.id)}</span></td>
-                    <td><button class="btn btn-danger btn-sm" onclick="deleteBatch('${b.id}','${escHtml((b.name||'').replace(/'/g,''))}')">🗑</button></td>
+                    <td style="white-space:nowrap">${studentsInBatch(b.id) ? `<button class="btn btn-outline btn-sm" onclick="removeBatchStudents(${b.id})">Remove students</button> ` : ''}<button class="btn btn-danger btn-sm" title="Delete batch" onclick="deleteBatch('${b.id}','${escHtml((b.name||'').replace(/'/g,''))}')">🗑</button></td>
                   </tr>`).join('') || `<tr><td colspan="4" style="color:var(--text3);padding:14px;text-align:center">No batches yet</td></tr>`}
               </tbody>
             </table>
@@ -8453,18 +8479,7 @@ async function createCourse() {
   renderAdminBatches();
 }
 
-async function deleteCourse(id, name) {
-  const kids = (cache.batches||[]).filter(b => String(b.course_id) === String(id)).length;
-  const msg = kids > 0
-    ? `Delete course "${name}"? This also deletes its ${kids} batch${kids!==1?'es':''}. Students in those batches become unassigned.`
-    : `Delete course "${name}"?`;
-  showConfirm(msg, async () => {
-    const { error } = await ADB('courses').delete().eq('id', id);
-    if (error) return toast('Error: ' + error.message, 'error');
-    toast('Course deleted', 'success');
-    renderAdminBatches();
-  }, 'Delete Course', 'Delete Course', '⚠️', 'btn-danger');
-}
+function deleteCourse(id, name) { _rmAsk({ title: `Delete course “${name}”`, place: { kind: 'course', id } }); }
 
 async function createBatch() {
   const name = document.getElementById('newBatchName').value.trim();
@@ -8477,18 +8492,7 @@ async function createBatch() {
   renderAdminBatches();
 }
 
-async function deleteBatch(id, name) {
-  const kids = cache.students.filter(s => String(s.batch_id) === String(id)).length;
-  const msg = kids > 0
-    ? `Delete batch "${name}"? Its ${kids} student${kids!==1?'s':''} will become unassigned (their scores are kept).`
-    : `Delete batch "${name}"?`;
-  showConfirm(msg, async () => {
-    const { error } = await ADB('batches').delete().eq('id', id);
-    if (error) return toast('Error: ' + error.message, 'error');
-    toast('Batch deleted', 'success');
-    renderAdminBatches();
-  }, 'Delete Batch', 'Delete Batch', '⚠️', 'btn-danger');
-}
+function deleteBatch(id, name) { _rmAsk({ title: `Delete batch “${name}”`, place: { kind: 'batch', id } }); }
 
 // ════════════════════════════════════════════════════════════════
 // ADMIN: STUDENTS
@@ -8522,6 +8526,7 @@ async function renderAdminStudents() {
       </select>
       <span id="studentCount" style="font-size:12px;color:var(--text3);margin-left:4px"></span>
     </div>
+    ${_impHTML()}
     <!-- Bulk assign bar (acts on checked rows) -->
     <div class="filter-bar" id="studentBulkBar" style="display:none;background:rgba(30,94,255,0.06);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;gap:10px;flex-wrap:wrap">
       <span id="studentSelCount" style="font-size:13px;font-weight:700;color:var(--text)">0 selected</span>
@@ -8535,6 +8540,7 @@ async function renderAdminStudents() {
       </select>
       <button class="btn btn-accent btn-sm" onclick="bulkAssignBatch()">✔ Assign to batch</button>
       <button class="btn btn-outline btn-sm" onclick="bulkUnassignBatch()">Unassign</button>
+      <button class="btn btn-danger btn-sm" onclick="bulkRemoveStudents()">Remove students</button>
       <button class="btn btn-outline btn-sm" onclick="clearStudentSelection()">Clear</button>
     </div>
     <div class="card">
@@ -8862,6 +8868,7 @@ async function saveBulkStudents() {
   if (!fresh.length) return toast('All ' + rows.length + ' Enrollment IDs already exist — nothing imported.', 'error');
   let error = null; const added = [];
   for (let i = 0; i < fresh.length && !error; i += 100) { const part = fresh.slice(i, i + 100); ({ error } = await ADB('students').insert(part)); if (!error) added.push(...part); }
+  if (added.length) { _impNote(added, batch_id, course_id); }
   if (added.length) showCreds(added, `${added.length} student login${added.length === 1 ? '' : 's'}`);
   if (error) return toast(`Import error${added.length ? ` after ${added.length} students` : ''}: ` + error.message, 'error');
   const where = batch_id ? ` into ${batchName(batch_id)}` : '';
@@ -8869,19 +8876,58 @@ async function saveBulkStudents() {
   if (existing.size) alert('These Enrollment IDs already exist, so they were NOT changed or re-assigned:\n\n' + [...existing].slice(0, 60).join(', ') + (existing.size > 60 ? ' …' : ''));
   bulkStudentRows = [];
   closeModal('modalAddStudent');
-  await loadStudentsCache();
-  filterStudents();
+  if (adminSection === 'students') await renderAdminStudents(); else { await loadStudentsCache(); filterStudents(); }
 }
 
-async function deleteStudent(id, name) {
-  showConfirm(`Delete student "${name}" (${id})? This cannot be undone.`, async () => {
-    const { error } = await ADB('students').delete().eq('id', id);
-    if (error) return toast('Error: ' + error.message, 'error');
-    toast('Student deleted', 'success');
-    await loadStudentsCache();
-    filterStudents();
-  });
+// ── Safe removal (30 Dec 2026): the server says who has work; those are only made inactive ──
+let _rm = null;
+const _rmS = n => `${n} student${n === 1 ? '' : 's'}`;
+async function _rmAsk(o){   // o: { title, body: {ids} or {batch}, place: {kind,id}, done }
+  toast('Checking…', 'info'); let r;
+  try { r = await CGstaff(o.place ? 'rm_place' : 'rm_students', Object.assign({ dry: true }, o.place || o.body)); } catch (e) { return toast(e.message, 'error'); }
+  if (!o.place && !r.list.length) return toast('No students found there. Refresh the page.', 'info');
+  _rm = Object.assign({ r, students: 'remove' }, o); _rmDraw(); openModal('modalGeneric');
 }
+function _rmDraw(){
+  const { r, place, title } = _rm, L = r.list, W = L.filter(x => x.work), adm = currentUser?.role === 'admin', rem = !place || _rm.students === 'remove', nw = L.length - W.length, bl = r.blocks || [];
+  const box = document.getElementById('modalGenericInner'), rad = (v, t) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:13.5px;cursor:pointer"><input type="radio" name="rmS" ${_rm.students === v ? 'checked' : ''} onchange="_rm.students='${v}';_rmDraw()"><span>${t}</span></label>`;
+  box.innerHTML = `<div class="modal-header"><h3>${escHtml(title)}</h3></div><div style="padding:20px;font-size:13.5px;line-height:1.6;color:var(--text)">
+    ${bl.length ? `<b>This can't be deleted yet:</b><ul style="margin:8px 0 16px 18px">${bl.map(b => `<li style="margin-bottom:6px">${escHtml(b)}</li>`).join('')}</ul>` : `
+    ${place && place.kind === 'course' && r.batches ? `<p style="margin:0 0 10px">Its ${r.batches} batch${r.batches === 1 ? '' : 'es'} will be deleted too.</p>` : ''}
+    ${place && L.length ? rad('remove', `Remove its ${_rmS(L.length)} as well`) + rad('keep', 'Keep the students, without a batch') : place ? '<p style="margin:0 0 10px">There are no students in it.</p>' : ''}
+    ${rem && L.length ? `<ul style="margin:6px 0 12px 18px">${nw ? `<li><b>${_rmS(nw)}</b> never used Saarthi and will be <b>deleted</b>.</li>` : ''}${W.length ? `<li><b>${_rmS(W.length)}</b> ${W.length === 1 ? 'has' : 'have'} marks or submitted work and will be made <b>inactive</b>: no login, but nothing is lost.</li>` : ''}</ul>
+      <details style="margin-bottom:12px"><summary style="cursor:pointer">Show the names</summary><div style="max-height:200px;overflow:auto;margin-top:8px">${L.map(x => `<div>${escHtml(x.id)} · ${escHtml(x.name || '')}${x.work ? ` <b>(${escHtml(x.work.join(', '))})</b>` : ''}</div>`).join('')}</div></details>
+      ${adm && W.length ? `<details style="margin-bottom:12px"><summary style="cursor:pointer">Delete the ${W.length} with work too</summary><p style="margin:8px 0">This can't be undone. Their marks may be deleted, or may show up under a new student who gets the same ID. To do it anyway, type DELETE:</p><input class="filter-select" id="rmF" autocomplete="off" aria-label="Type DELETE"></details>` : ''}
+      <button class="btn btn-outline btn-sm" style="margin-bottom:16px" onclick="_rmCsv()">Download this list first</button>` : ''}`}
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal('modalGeneric')">${bl.length ? 'Close' : 'Cancel'}</button>${bl.length ? '' : `<button class="btn btn-danger" onclick="_rmGo(this)">${place ? 'Delete ' + place.kind : 'Remove ' + _rmS(L.length)}</button>`}</div></div>`;
+}
+async function _rmGo(btn){
+  const f = (document.getElementById('rmF')?.value || '').trim(); if (f && f !== 'DELETE') return toast('Type DELETE in capital letters, or leave the box empty', 'error');
+  const o = _rm, force = f === 'DELETE'; btn.disabled = true; btn.textContent = 'Working…'; let r;
+  try { r = await CGstaff(o.place ? 'rm_place' : 'rm_students', Object.assign({ dry: false, force }, o.place ? Object.assign({ students: o.students }, o.place) : { ids: o.r.list.map(x => x.id) })); }   // exactly the students on the list just shown
+  catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = 'Try again'; return; }
+  closeModal('modalGeneric'); const p = []; if (o.place) p.push(o.place.kind === 'course' ? 'Course deleted' : 'Batch deleted'); if (r.deleted) p.push(_rmS(r.deleted) + ' deleted'); if (r.inactive) p.push(_rmS(r.inactive) + ' made inactive');
+  toast(p.join(' · ') || 'Done', 'success'); if (o.done) o.done(r); await loadStudentsCache(); if (adminSection === 'batches') renderAdminBatches(); else if (adminSection === 'students') renderAdminStudents();
+}
+function _rmCsv(){
+  const q = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const rows = [['ID', 'Name', 'Course', 'Batch', 'Work']].concat(_rm.r.list.map(x => [x.id, x.name, courseName(x.course_id) || courseName(batchCourseId(x.batch_id)), batchName(x.batch_id), (x.work || []).join(' / ')]));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'students_before_removal.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function bulkRemoveStudents(){ const ids = _checkedStudentIds(); if (!ids.length) return toast('No students selected', 'error'); _rmAsk({ title: 'Remove ' + _rmS(ids.length), body: { ids } }); }
+function removeBatchStudents(id){ _rmAsk({ title: 'Remove all students of ' + (batchName(id) || 'this batch'), body: { batch: id } }); }
+// the last imports made in this browser, so a wrong file can be taken back in one click
+const _impKey = () => 'saarthi_imports_' + (currentUser?.id || '');
+function _impList(){ try { return JSON.parse(localStorage.getItem(_impKey()) || '[]').filter(x => Date.now() - x.at < 14 * 864e5); } catch (e) { return []; } }
+function _impSet(l){ try { localStorage.setItem(_impKey(), JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+function _impNote(rows, batch_id, course_id){ _impSet([{ at: Date.now(), ids: rows.map(r => String(r.id)), to: batchName(batch_id) || courseName(course_id) || 'no batch' }, ..._impList()]); }
+function _impHTML(){
+  const here = new Set((cache.students || []).map(s => String(s.id))), l = _impList().map((x, i) => ({ i, x, n: x.ids.filter(id => here.has(id)).length })).filter(y => y.n);
+  return !l.length ? '' : `<details class="card" id="impBox" style="padding:12px 16px;margin-bottom:14px;font-size:13px"><summary style="cursor:pointer;font-weight:600">Imported a wrong file? Undo it here (${l.length})</summary>${l.map(({ i, x, n }) => `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><span>${new Date(x.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · ${_rmS(n)} · ${escHtml(x.to)}</span><button class="btn btn-outline btn-sm" onclick="_impUndo(${i})">Undo this import</button></div>`).join('')}</details>`;
+}
+function _impUndo(i){ const x = _impList()[i]; if (!x) return; _rmAsk({ title: 'Undo this import', body: { ids: x.ids }, done: () => _impSet(_impList().filter(y => y.at !== x.at)) }); }
+
+function deleteStudent(id, name) { _rmAsk({ title: `Remove ${name || id}`, body: { ids: [String(id)] } }); }
 
 // ── Reset a student's password (admin / coordinator) ──
 let _rspStudentId = null;
@@ -22462,6 +22508,235 @@ function _hkProjector(){
   draw(); clearInterval(window._hkPT); window._hkPT = setInterval(() => { if (!document.getElementById('hkProj')) return clearInterval(window._hkPT); _hkAdminLoad(true).then(draw); }, 15000);
 }
 
+// ═══ Case Study Exam (30 Dec 2026): teams share a topic, every student submits and is scored alone ═══
+const _cx = { id: null, D: null, sets: [], tab: 'marks', f: 'all' };
+const _CX_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>';
+const _CX_ST = { draft: ['Draft', ''], open: ['Open', 'g'], closed: ['Closed', 'w'], results: ['Results out', 'b'], soon: ['Starts soon', 'w'] };
+const _cxTag = (t, c) => `<span class="cx-tag ${c || ''}">${_pjEsc(t)}</span>`;
+const _cxWhen = v => v ? new Date(v).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'not set';
+const _cxLocal = v => { if (!v) return ''; const d = new Date(v); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+const _cxTopic = k => (_cx.D.exam.topics || []).find(t => t.k === k);
+const _cxAll = () => _cx.D.teams.flatMap(t => t.members.map(m => Object.assign({ team: t }, m)));
+async function renderAdminCaseExam(){
+  const el = document.getElementById('adminContent'); let r;
+  try { r = await CGstaff('cx_list', {}); } catch (e) { el.innerHTML = `<div class="empty-state"><h3>Could not load the exams</h3><p>${_pjEsc(e.message)}</p></div>`; return; }
+  _cx.sets = r.sets; if (!r.exams.some(e => e.id === _cx.id)) _cx.id = r.exams.length ? r.exams[0].id : null;
+  el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5">${_pgHead({ icon: _CX_ICO, kick: 'INDIVIDUAL EXAM', title: 'Case Study', em: 'Exam', sub: 'Teams share a topic; every student submits their own code and gets their own marks', stats: [{ n: r.exams.length, l: 'Exams' }, { n: r.exams.filter(e => e.status === 'open').length, l: 'Open', hl: 1 }] })}
+    <div class="hkA-bar">${r.exams.map(e => `<button class="${e.id === _cx.id ? 'on' : ''}" onclick="_cx.id=${e.id};renderAdminCaseExam()">${_pjEsc(e.title)} <small>${_CX_ST[e.status][0]}</small></button>`).join('')}<button class="btn btn-accent btn-sm" onclick="_cxForm()">+ New exam</button></div>
+    <div id="cxA">${r.exams.length ? '<div class="spinner"></div>' : '<div class="pg2-empty"><h3>No case study exam yet</h3><p>Press “New exam” and choose the teams. 15 case studies are filled in for you and can be edited.</p></div>'}</div></div>`;
+  if (_cx.id) _cxLoad();
+}
+async function _cxLoad(){
+  const id = _cx.id; try { const d = await CGstaff('cx_board', { id }); if (id !== _cx.id) return; _cx.D = d; } catch (e) { const b = document.getElementById('cxA'); if (b) b.innerHTML = `<p class="pj-blk">${_pjEsc(e.message)}</p>`; return; }
+  _cxDraw();
+}
+async function _cxDo(action, body, msg){ try { const r = await CGstaff(action, Object.assign({ id: _cx.id }, body)); if (msg) toast(msg, 'success'); return r; } catch (e) { toast(e.message, 'error'); return null; } }
+function _cxForm(edit){
+  const x = edit ? _cx.D.exam : { settings: { max: 10, viva: true, viva_min: 10 } }, s = x.settings;
+  if (!edit && !_cx.sets.length) return toast('First make the teams: Projects → Team Sets.', 'error');
+  document.getElementById('modalGenericInner').innerHTML = `<div class="modal-header"><h3>${edit ? 'Exam settings' : 'New case study exam'}</h3><button class="nt-link" onclick="closeModal('modalGeneric')">Close</button></div><div style="padding:20px">
+    <label class="cx-f">Exam name<input id="cxT" maxlength="100" value="${_pjEsc(x.title || 'PML and AI Case Study Exam')}"></label>
+    ${edit ? '' : `<label class="cx-f">Teams<select id="cxS">${_cx.sets.map(t => `<option value="${t.id}">${_pjEsc(t.name)} (${t.teams} teams)</option>`).join('')}</select><small>The teams come from Projects → Team Sets.</small></label>`}
+    <div class="cx-2"><label class="cx-f">Opens<input id="cxO" type="datetime-local" value="${_cxLocal(x.opens_at)}"><small>Topics are hidden until then</small></label><label class="cx-f">Closes<input id="cxC" type="datetime-local" value="${_cxLocal(x.closes_at)}"><small>2 to 3 days suits model training</small></label></div>
+    <label class="cx-f">Instructions for students<textarea id="cxI" rows="4" maxlength="3000">${_pjEsc(x.instructions || '')}</textarea></label>
+    <div class="cx-2"><label class="cx-f">Submissions allowed per student<input id="cxM" type="number" min="1" max="20" value="${s.max}"><small>The last one is marked</small></label><label class="cx-f">Minutes for the 3 questions<input id="cxV" type="number" min="5" max="30" value="${s.viva_min}"></label></div>
+    <label class="cx-row" style="font-size:13px;margin-bottom:16px"><input type="checkbox" id="cxQ" ${s.viva ? 'checked' : ''}> Ask each student 3 questions about their own code</label>
+    <button class="btn btn-accent" onclick="_cxSave(this,${edit ? 1 : 0})">${edit ? 'Save settings' : 'Create exam'}</button></div>`;
+  openModal('modalGeneric');
+}
+async function _cxSave(btn, edit){
+  const g = i => document.getElementById(i), iso = v => v ? new Date(v).toISOString() : null; btn.disabled = true;
+  const r = await _cxDo('cx_save', { exam: { id: edit ? _cx.id : undefined, set_id: edit ? undefined : g('cxS').value, title: g('cxT').value, opens_at: iso(g('cxO').value), closes_at: iso(g('cxC').value), instructions: g('cxI').value, settings: { max: g('cxM').value, viva: g('cxQ').checked, viva_min: g('cxV').value } } }, edit ? 'Settings saved' : 'Exam created. Now give the teams their topics.');
+  btn.disabled = false; if (!r) return; closeModal('modalGeneric'); _cx.id = r.id; if (!edit) _cx.tab = 'topics'; renderAdminCaseExam();
+}
+function _cxDraw(){
+  const box = document.getElementById('cxA'); if (!box) return; const x = _cx.D.exam, all = _cxAll(), sub = all.filter(m => m.at), un = sub.filter(m => m.total == null), noT = _cx.D.teams.filter(t => t.members.length && !t.topic).length;
+  const over = x.status === 'open' && x.closes_at && Date.now() > new Date(x.closes_at);
+  const b = { draft: `<button class="btn btn-accent btn-sm" onclick="_cxStatus('open')">Open the exam</button><button class="btn btn-outline btn-sm" onclick="_cxDel()">Delete</button>`, open: `<button class="btn btn-accent btn-sm" onclick="_cxStatus('closed')">Close now</button>`,
+    closed: `<button class="btn btn-accent btn-sm" onclick="_cxStatus('results')">Publish results</button><button class="btn btn-outline btn-sm" onclick="_cxStatus('open')">Reopen</button>`, results: `<button class="btn btn-accent btn-sm" onclick="_cxStatus('closed')">Hide results</button>` }[x.status];
+  box.innerHTML = `<div class="pj-card"><div class="pj-h"><b>${_pjEsc(x.title)} ${_cxTag(over ? 'Time over' : _CX_ST[x.status][0], over ? 'w' : _CX_ST[x.status][1])}</b><div class="cx-row">${b}<button class="btn btn-outline btn-sm" onclick="_cxForm(1)">Settings</button></div></div>
+      <p class="pj-mut" style="margin:0">${_pjEsc(_cx.D.set.name)} · opens ${_cxWhen(x.opens_at)} · closes ${_cxWhen(x.closes_at)} · ${sub.length} of ${all.length} students submitted · ${sub.length - un.length} have marks</p></div>
+    ${noT ? `<div class="pj-card cx-warn"><b>${noT} team${noT > 1 ? 's have' : ' has'} no topic yet.</b> <span class="pj-mut">Use the Topics tab before opening the exam.</span></div>` : ''}
+    <div class="hkA-bar"><button class="${_cx.tab === 'marks' ? 'on' : ''}" onclick="_cx.tab='marks';_cxDraw()">Students and marks</button><button class="${_cx.tab === 'topics' ? 'on' : ''}" onclick="_cx.tab='topics';_cxDraw()">Topics</button></div>${_cx.tab === 'topics' ? _cxTopicsHTML() : _cxMarksHTML(all, un)}`;
+}
+async function _cxStatus(to){
+  const all = _cxAll(), un = all.filter(m => m.at && m.total == null).length;
+  if (to === 'results' && !confirm(`Publish the results? Every student will see their own marks.${un ? `\n\n${un} student(s) submitted but have no marks yet.` : ''}`)) return;
+  if (to === 'closed' && _cx.D.exam.status === 'open' && !confirm('Close the exam now? Students can no longer submit code.')) return;
+  if (await _cxDo('cx_status', { status: to }, { open: 'The exam is open', closed: to === 'closed' && _cx.D.exam.status === 'results' ? 'Results hidden' : 'Exam closed', results: 'Results published' }[to])) renderAdminCaseExam();
+}
+async function _cxDel(){ if (confirm('Delete this exam?') && await _cxDo('cx_delete', {}, 'Exam deleted')) { _cx.id = null; renderAdminCaseExam(); } }
+function _cxTopicsHTML(){
+  const x = _cx.D.exam, who = {}; _cx.D.teams.forEach(t => { if (t.topic) (who[t.topic] = who[t.topic] || []).push(t.name); });
+  return `<div class="pj-card"><div class="pj-h"><b>Topic for each team</b>${x.status === 'draft' ? '<button class="btn btn-accent btn-sm" onclick="_cxDrawTopics()">Draw at random</button>' : ''}</div><div class="cx-wrap"><table class="cx-tb"><tr><th>Team</th><th>Students</th><th>Topic</th></tr>${_cx.D.teams.map(t => `<tr><td><b>${_pjEsc(t.name)}</b></td><td>${t.members.length}</td><td><select class="cx-in" aria-label="Topic for ${_pjEsc(t.name)}" onchange="_cxAllot(${t.id},this.value)" ${t.members.some(m => m.at) ? 'disabled title="Someone in this team has submitted"' : ''}><option value="">No topic</option>${x.topics.map(p => `<option value="${_pjEsc(p.k)}" ${p.k === t.topic ? 'selected' : ''}>${_pjEsc(p.domain)}: ${_pjEsc(p.title)}</option>`).join('')}</select></td></tr>`).join('')}</table></div></div>
+    <div class="pj-card"><div class="pj-h"><b>${x.topics.length} case studies</b><button class="btn btn-outline btn-sm" onclick="_cxTopicForm(-1)">+ Add a topic</button></div><div class="cx-wrap"><table class="cx-tb"><tr><th>Domain</th><th>Case study</th><th>Techniques</th><th>Teams</th><th></th></tr>${x.topics.map((p, i) => `<tr><td>${_pjEsc(p.domain)}</td><td><b>${_pjEsc(p.title)}</b></td><td>${_pjEsc(p.tech)}</td><td>${_pjEsc((who[p.k] || []).join(', ')) || '–'}</td><td><button class="btn btn-outline btn-sm" onclick="_cxTopicForm(${i})">Edit</button></td></tr>`).join('')}</table></div></div>`;
+}
+async function _cxDrawTopics(){ if (_cx.D.teams.some(t => t.topic) && !confirm('Draw again? The present topics will be replaced.')) return; if (await _cxDo('cx_allot', { draw: true }, 'Topics drawn')) _cxLoad(); }
+async function _cxAllot(team, topic){ await _cxDo('cx_allot', { team, topic }, 'Topic saved'); _cxLoad(); }
+const _CX_TF = [['title', 'Case study', 1, 100], ['domain', 'Domain', 1, 40], ['tech', 'Techniques', 2, 240], ['scenario', 'Situation', 3, 800], ['tasks', 'What to do', 4, 1200], ['metric', 'Metrics', 1, 200], ['data', 'Data link (https)', 1, 300]];
+function _cxTopicForm(i){
+  const p = _cx.D.exam.topics[i] || {};
+  document.getElementById('modalGenericInner').innerHTML = `<div class="modal-header"><h3>${i < 0 ? 'Add a topic' : 'Edit topic'}</h3><button class="nt-link" onclick="closeModal('modalGeneric')">Close</button></div><div style="padding:20px">${_CX_TF.map(([k, l, n, m]) => `<label class="cx-f">${l}${n > 1 ? `<textarea id="cxt_${k}" rows="${n}" maxlength="${m}">${_pjEsc(p[k] || '')}</textarea>` : `<input id="cxt_${k}" maxlength="${m}" value="${_pjEsc(p[k] || '')}">`}</label>`).join('')}
+    <div class="cx-row"><button class="btn btn-accent" onclick="_cxTopicSave(${i})">Save topic</button>${i >= 0 ? `<button class="btn btn-outline" onclick="_cxTopicSave(${i},1)">Remove</button>` : ''}</div></div>`;
+  openModal('modalGeneric');
+}
+async function _cxTopicSave(i, del){
+  const list = _cx.D.exam.topics.slice(), o = Object.assign({}, list[i]); _CX_TF.forEach(([k]) => o[k] = document.getElementById('cxt_' + k).value.trim());
+  if (del) { if (!confirm('Remove this topic?')) return; list.splice(i, 1); } else { if (!o.title) return toast('Give the case study a name', 'error'); if (o.data && !/^https:\/\//i.test(o.data)) return toast('The data link must start with https://', 'error'); if (i < 0) { o.k = 'c' + Date.now().toString(36); list.push(o); } else list[i] = o; }
+  if (await _cxDo('cx_topics', { topics: list }, del ? 'Topic removed' : 'Topic saved')) { closeModal('modalGeneric'); _cxLoad(); }
+}
+const _CX_UN = { clear: ['Clear', 'g'], partly: ['Partly', 'w'], unclear: ['Unclear', 'r'], none: ['Not answered', 'r'] };
+const _CX_FL = [['all', 'All'], ['none', 'Not submitted'], ['un', 'No marks'], ['check', 'Needs a look']];
+const _cxCheck = m => ['unclear', 'none'].includes(m.understanding) || m.asks_marks || m.stale || (m.at && m.read_pct != null && m.read_pct < 100);
+function _cxMarksHTML(all, un){
+  const vv = _cx.D.exam.settings.viva, F = { all: () => true, none: m => !m.at, un: m => m.at && m.total == null, check: _cxCheck }, list = all.filter(F[_cx.f]);
+  return `<div class="pj-card"><div class="pj-h"><div class="cx-row">${_CX_FL.map(([k, l]) => `<button class="btn btn-sm ${_cx.f === k ? 'btn-accent' : 'btn-outline'}" onclick="_cx.f='${k}';_cxDraw()">${l} (${all.filter(F[k]).length})</button>`).join('')}</div>
+      <div class="cx-row">${un.length ? `<button class="btn btn-accent btn-sm" onclick="_cxScoreAll(this)">Score ${un.length} with AI</button>` : ''}<button class="btn btn-outline btn-sm" onclick="_cxSimilar(this)">Compare code</button><button class="btn btn-outline btn-sm" onclick="_cxCsv()">Download CSV</button></div></div>
+    <div id="cxSim"></div><div class="cx-wrap"><table class="cx-tb"><tr><th>Student</th><th>Team and topic</th><th>Submitted</th>${vv ? '<th>Questions</th>' : ''}<th>AI used</th><th>Marks</th><th></th></tr>${list.map(m => { const p = _cxTopic(m.team.topic) || {}, u = _CX_UN[m.understanding];
+      return `<tr><td><b>${_pjEsc(m.name)}</b><br><span class="pj-mut">${_pjEsc(m.id)}</span></td><td>${_pjEsc(m.team.name)}<br><span class="pj-mut">${_pjEsc(p.title || 'no topic')}</span></td><td>${m.at ? `${_cxWhen(m.at)}<br><span class="pj-mut">version ${m.version}</span>` : _cxTag('Not submitted', 'r')}${m.extra && new Date(m.extra) > Date.now() ? `<br>${_cxTag('More time until ' + _cxWhen(m.extra), 'w')}` : ''}</td>
+        ${vv ? `<td>${!m.at ? '' : u ? _cxTag(u[0], u[1]) : m.viva === 'done' ? _cxTag('Answered') : m.viva === 'running' ? _cxTag('Answering now', 'w') : m.viva === 'expired' ? _cxTag('Time ran out', 'w') : _cxTag('Not started', 'w')}</td>` : ''}<td>${m.at ? (m.ai_used ? 'Yes' : 'No') : ''}</td>
+        <td>${m.total != null ? `<b>${m.total}</b> / 100<br>${_cxTag(m.by === 'staff' ? 'Checked by staff' : 'AI marks', m.by === 'staff' ? 'g' : 'b')}` : m.stale ? _cxTag('Marks are for an older version', 'w') : m.at ? _cxTag('No marks yet', 'w') : ''}${m.asks_marks ? '<br>' + _cxTag('Text asks for marks', 'r') : ''}</td>
+        <td><button class="btn btn-outline btn-sm" data-s="${_pjEsc(m.id)}" onclick="${m.at ? '_cxOpen(this.dataset.s)' : '_cxTime(this.dataset.s)'}">${m.at ? 'Open' : 'More time'}</button></td></tr>`; }).join('') || `<tr><td colspan="7" class="pj-empty">Nobody here.</td></tr>`}</table></div></div>`;
+}
+async function _cxScoreAll(btn){   // one student at a time, so the AI limits are not hit
+  const id = _cx.id, list = _cxAll().filter(m => m.at && m.total == null), bad = []; let ok = 0, row = 0;
+  const wait = _cx.D.exam.settings.viva && _cx.D.exam.status === 'open' ? list.filter(m => m.viva !== 'done' && m.viva !== 'expired').length : 0;
+  if (wait && !confirm(`${wait} student(s) have not finished their questions and may still change their code. Score anyway?`)) return;
+  for (let i = 0; i < list.length; i++) {
+    if (!document.body.contains(btn)) break; btn.disabled = true; btn.textContent = `Scoring ${i + 1} of ${list.length}…`;
+    try { await CGstaff('cx_score', { id, student: list[i].id }); ok++; row = 0; } catch (e) { bad.push(list[i].name + ': ' + e.message); if (++row >= 3) { bad.push('Stopped after 3 failures in a row.'); break; } }
+    if (i < list.length - 1) await new Promise(r => setTimeout(r, window._cxGap == null ? 20000 : window._cxGap));
+  }
+  toast(`${ok} of ${list.length} scored`, bad.length ? 'info' : 'success'); if (bad.length) alert('Not scored yet:\n\n' + bad.slice(0, 15).join('\n') + '\n\nPress the button again in a few minutes. Students already scored are skipped.');
+  if (_cx.id === id && document.getElementById('cxA')) _cxLoad();
+}
+async function _cxSimilar(btn){
+  btn.disabled = true; const r = await _cxDo('cx_similar', {}); btn.disabled = false; const b = document.getElementById('cxSim'); if (!r || !b) return;
+  b.innerHTML = `<div class="cx-txt">${!r.pairs.length ? `No pair above 60% among ${r.checked} pairs on the same topic.` : `<b>${r.pairs.length} similar pair${r.pairs.length > 1 ? 's' : ''}</b> on the same topic. Standard machine-learning steps look alike, so open both files before deciding.\n` + r.pairs.map(p => `${p.pct}%  ${_pjEsc(p.an)} (${_pjEsc(p.a)}) and ${_pjEsc(p.bn)} (${_pjEsc(p.b)})`).join('\n')}</div>`;
+}
+async function _cxTime(sid){
+  const h = prompt('Give this student more time. How many hours from now? (0 removes the extra time)', '24'); if (h === null) return; const r = await _cxDo('cx_student', { student: sid, op: 'time', hours: parseFloat(h) }); if (r) { toast(r.until ? 'Open for this student until ' + _cxWhen(r.until) : 'Extra time removed', 'success'); closeModal('modalGeneric'); _cxLoad(); }
+}
+async function _cxUnlock(sid){ if (!confirm('Let this student submit again? Their answers to the 3 questions are deleted and new questions are asked.')) return; if (await _cxDo('cx_student', { student: sid, op: 'unlock' }, 'The student can submit again while the exam is open')) { closeModal('modalGeneric'); _cxLoad(); } }
+async function _cxOpen(sid){
+  const r = await _cxDo('cx_sub', { student: sid }); if (!r) return; const s = r.sub, m = _cxAll().find(x => x.id === sid) || { name: sid }, ai = s.ai, mk = s.marks, v = s.viva, cur = mk || ai || { scores: {} }, u = ai && _CX_UN[ai.understanding]; _cx.S = s;
+  const T = (l, t) => t ? `<b style="font-size:13px">${l}</b><div class="cx-txt">${_pjEsc(t)}</div>` : '';
+  const el = document.getElementById('modalGenericInner');
+  el.innerHTML = `<div class="modal-header"><h3>${_pjEsc(m.name)} · version ${s.version}</h3><button class="nt-link" onclick="closeModal('modalGeneric')">Close</button></div><div style="padding:20px">
+    <p class="pj-mut" style="margin-top:0">${_pjEsc((r.topic || {}).title || 'Topic removed')} · submitted ${_cxWhen(s.at)}</p>
+    ${ai ? `${ai.version !== s.version ? `<p>${_cxTag(`The AI marks are for version ${ai.version}`, 'w')}</p>` : ''}${ai.asks_marks ? `<p>${_cxTag('The student\'s text asks for marks', 'r')}</p>` : ''}${ai.read_pct < 100 ? `<p>${_cxTag(`Long code: the AI read ${ai.read_pct}% of it`, 'w')}</p>` : ''}${u ? `<p>Answers about own code: ${_cxTag(u[0], u[1])} <span class="pj-mut">${_pjEsc(ai.understanding_why)}</span></p>` : ''}` : ''}
+    <table class="cx-tb"><tr><th>Part</th><th>Marks</th><th>AI's reason</th></tr>${r.rubric.map(k => `<tr><td>${k.t}</td><td style="white-space:nowrap"><input class="cx-in cx-mk" aria-label="${k.t}" data-k="${k.k}" type="number" min="0" max="${k.m}" step="0.5" value="${cur.scores[k.k] ?? ''}" style="width:68px"> / ${k.m}</td><td class="pj-mut">${ai ? `${ai.scores[k.k]}: ${_pjEsc(ai.reasons[k.k])}` : ''}</td></tr>`).join('')}</table>
+    <label class="cx-f" style="margin-top:12px">Feedback for the student<textarea id="cxFb" rows="2" maxlength="2000">${_pjEsc(mk ? mk.feedback : '')}</textarea></label>
+    <div class="cx-row" style="margin-bottom:18px"><button class="btn btn-accent btn-sm" id="cxMk">Save as staff marks</button><button class="btn btn-outline btn-sm" id="cxAi">${ai ? 'Score again with AI' : 'Score with AI'}</button>${mk ? '<button class="btn btn-outline btn-sm" id="cxCl">Use AI marks</button>' : ''}<button class="btn btn-outline btn-sm" id="cxTi">More time</button>${v ? '<button class="btn btn-outline btn-sm" id="cxUn">Let them submit again</button>' : ''}</div>
+    ${v ? `<b style="font-size:13px">Questions about their own code</b><div class="cx-txt">${v.q.map((q, i) => `<b>${_pjEsc(q)}</b>\n${_pjEsc(v.a[i] || '(no answer)')}`).join('\n\n')}</div>${v.away ? `<p class="pj-mut">Left the page ${v.away} time${v.away > 1 ? 's' : ''} while answering.</p>` : ''}` : ''}
+    ${s.files.map((f, i) => `<div class="cx-row"><b style="font-size:13px">${_pjEsc(f.name)}</b><button class="nt-link" onclick="_cxFile(${i})">Download</button></div><div class="cx-code">${_pjEsc(f.text)}</div>`).join('')}
+    ${T('Comparison and tuning', s.compare)}${T('Metrics and formulas', s.metrics)}${T('Business conclusion', s.business)}${s.link ? `<p><a href="${_pjEsc(s.link)}" target="_blank" rel="noopener">Open the student's link</a></p>` : ''}
+    <p>${_cxTag(s.ai_used ? 'Used AI: ' + s.ai_tools : 'Says no AI was used', 'b')}</p>${T('Prompts and chat', s.ai_prompts)}${T(s.ai_used ? 'What they checked and changed' : 'How they built and tested it', s.ai_changes)}</div>`;
+  const on = (i, f) => { const b = document.getElementById(i); if (b) b.onclick = async () => { b.disabled = true; await f(); b.disabled = false; }; };
+  const again = async () => { await _cxLoad(); _cxOpen(sid); };
+  on('cxMk', async () => { const scores = {}; el.querySelectorAll('.cx-mk').forEach(i => scores[i.dataset.k] = i.value); if (await _cxDo('cx_mark', { student: sid, version: s.version, scores, feedback: document.getElementById('cxFb').value }, 'Marks saved')) await again(); });
+  on('cxAi', async () => { document.getElementById('cxAi').textContent = 'Scoring…'; if (await _cxDo('cx_score', { student: sid }, 'Scored')) await again(); else { const b = document.getElementById('cxAi'); if (b) b.textContent = 'Score with AI'; } });
+  on('cxCl', async () => { if (await _cxDo('cx_mark', { student: sid, clear: true }, 'Using the AI marks')) await again(); }); on('cxTi', () => _cxTime(sid)); on('cxUn', () => _cxUnlock(sid));
+  openModal('modalGeneric');
+}
+function _cxSaveFile(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function _cxFile(i){ const f = _cx.S.files[i]; _cxSaveFile(_cx.S.student_id + '_' + f.name.replace(/\.ipynb$/i, '.py'), f.text); }
+function _cxCsv(){
+  const q = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const rows = [['ID', 'Name', 'Team', 'Topic', 'Submitted', 'Version', 'AI used', 'Answers about own code', 'Marks out of 100', 'Marked by']].concat(_cxAll().map(m => [m.id, m.name, m.team.name, (_cxTopic(m.team.topic) || {}).title, m.at ? _cxWhen(m.at) : 'Not submitted', m.version, m.at ? (m.ai_used ? 'Yes' : 'No') : '', (_CX_UN[m.understanding] || [''])[0], m.total, m.by === 'ai' ? 'AI' : m.by === 'staff' ? 'Staff' : '']));
+  _cxSaveFile(_cx.D.exam.title.replace(/[^\w]+/g, '_') + '.csv', '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
+}
+// ── student ──
+const _cxs = { id: null, D: null, files: null, skew: 0 };
+let _cxNavAt = 0, _cxNavFor = '';
+async function _cxNavCheck(){   // the sidebar button appears only for students who have an exam
+  const b = document.querySelector('.student-nav-btn[data-section="caseexam"]'); if (!b || !currentUser || currentUser.role !== 'student') return;
+  const me = String(currentUser.token || currentUser.id); if (_cxNavFor !== me) { b.style.display = 'none'; _cxNavAt = 0; _cxNavFor = me; } if (Date.now() - _cxNavAt < 300000) return; _cxNavAt = Date.now();
+  try { const r = await CG('cx_my', { token: currentUser.token || '' }); if (_cxNavFor === me) b.style.display = r.exams.length ? '' : 'none'; } catch (e) { _cxNavAt = 0; }   // try again on the next click
+}
+const _cxCall = (a, b) => CG(a, Object.assign({ token: currentUser.token || '', exam: _cxs.id }, b));
+const _cxKey = () => 'cx_draft_' + currentUser.id + '_' + _cxs.id;
+async function renderStudentCaseExam(){
+  const el = document.getElementById('studentContent'), r = await CG('cx_my', { token: currentUser.token || '' });
+  if (!r.exams.length) { el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5"><div class="pg2-empty"><h3>No case study exam right now</h3><p>When your coordinator opens one for your team, it appears here.</p></div></div>`; return; }
+  if (!r.exams.some(e => e.id === _cxs.id)) { _cxs.id = (r.exams.find(e => e.phase === 'open') || r.exams[0]).id; _cxs.files = null; } _cxs.list = r.exams;
+  _cxs.D = await _cxCall('cx_get'); _cxs.skew = _cxs.D.now - Date.now(); if (studentSection === 'caseexam') _cxStuDraw();
+}
+function _cxPick(id){ _cxs.id = id; _cxs.files = null; studentNav('caseexam'); }
+function _cxTopicHTML(t){ return !t ? '' : `<div class="pj-card cx-topic"><span class="cx-tag b">${_pjEsc(t.domain)}</span><h3>${_pjEsc(t.title)}</h3><p>${_pjEsc(t.scenario)}</p><p><b>What to do:</b> ${_pjEsc(t.tasks)}</p><p><b>Techniques:</b> ${_pjEsc(t.tech)}</p><p><b>Metrics:</b> ${_pjEsc(t.metric)}</p>${t.data ? `<a class="btn btn-outline btn-sm" href="${_pjEsc(t.data)}" target="_blank" rel="noopener">Open the data</a>` : ''}</div>`; }
+function _cxStuDraw(){
+  const D = _cxs.D, x = D.exam, s = D.sub, v = D.viva, el = document.getElementById('studentContent'), open = D.phase === 'open', canSend = open && !v && D.topic && (!s || s.left > 0); clearInterval(window._cxTm);
+  const st = [['Submit code', !!s], ...(x.settings.viva ? [['Answer 3 questions', !!(v && v.done)]] : []), ['Results', !!D.result]], cur = st.findIndex(z => !z[1]);
+  let body = '';
+  if (D.phase === 'soon') body = `<div class="pj-card"><b>Starts ${_cxWhen(x.opens_at)}</b><p class="pj-mut">Your team's topic appears here at that time.</p></div>`;
+  else if (D.result) body = _cxResultHTML(D);
+  else if (v && !v.done) body = _cxVivaHTML(v);
+  else body = `${s ? `<div class="pj-card"><b>Version ${s.version} was received on ${_cxWhen(s.at)}.</b><p class="pj-mut" style="margin:6px 0 0">${v ? 'You have answered your questions. Nothing more to do: wait for the results.' : canSend ? `You can still send a better version (${s.left} left).` : open ? 'You have used all your submissions.' : 'The time for submitting code is over.'}</p>${D.viva_open ? `<p style="font-size:13.5px;margin:12px 0 8px;color:var(--pText2,#454b66)">When your code is final, answer 3 questions about it. You get ${x.settings.viva_min} minutes, and <b>your code can't be changed afterwards</b>. Do this before ${_cxWhen(D.viva_until)}.</p><button class="btn btn-accent" onclick="_cxVivaStart(this)">My code is final, start the questions</button>` : ''}</div>` : !open ? '<div class="pj-card"><b>This exam is closed.</b><p class="pj-mut">You did not submit. If you had a problem, tell your coordinator.</p></div>' : ''}${!D.topic ? '<div class="pj-card cx-warn"><b>Your team has no topic yet.</b> <span class="pj-mut">Please tell your coordinator.</span></div>' : ''}${_cxTopicHTML(D.topic)}${canSend ? _cxFormHTML(D) : ''}`;
+  el.innerHTML = `<div class="pg2" style="--a1:#4f46e5;--a2:#4f46e5">${_pgHead({ icon: _CX_ICO, kick: 'INDIVIDUAL EXAM', title: 'Case Study', em: 'Exam', sub: `${_pjEsc(x.title)} · ${_pjEsc(D.team.name)}`, stats: open && !(v && !v.done) ? [{ n: '<span id="cxLeft">…</span>', l: 'Time left', hl: 1 }] : [] })}
+    ${_cxs.list.length > 1 ? `<div class="hkA-bar">${_cxs.list.map(e => `<button class="${e.id === _cxs.id ? 'on' : ''}" onclick="_cxPick(${e.id})">${_pjEsc(e.title)}</button>`).join('')}</div>` : ''}
+    <div class="cx-steps">${st.map((z, i) => `<span class="${z[1] ? 'ok' : i === cur ? 'on' : ''}">${i + 1}. ${z[0]}</span>`).join('')}</div>${x.instructions && !D.result ? `<div class="pj-card"><b>Instructions</b><div class="cx-txt" style="margin-bottom:0">${_pjEsc(x.instructions)}</div></div>` : ''}${body}</div>`;
+  if (canSend) _cxFilesDraw(); if (v && !v.done) return _cxVivaRun(v);
+  const tick = () => { const e = document.getElementById('cxLeft'); if (!e) return clearInterval(window._cxTm); const ms = new Date(x.closes_at) - Date.now() - _cxs.skew; if (ms <= 0) { clearInterval(window._cxTm); e.textContent = 'over'; return; } const h = Math.floor(ms / 36e5); e.textContent = h >= 48 ? Math.floor(h / 24) + ' days' : `${h}h ${String(Math.floor(ms % 36e5 / 6e4)).padStart(2, '0')}m`; };
+  if (open) { tick(); window._cxTm = setInterval(tick, 15000); }
+}
+const _CX_SF = [['compare', 'Model comparison and tuning', 5, 6000, 'Which models did you compare, with what scores? What did you tune, and what changed?'], ['metrics', 'Metrics with formulas', 5, 6000, 'Write each formula, for example F1 = 2PR / (P + R), and explain what your own values mean.'], ['business', 'Business conclusion', 4, 4000, 'What should the organisation do? What are the limits and risks?']];
+function _cxFormHTML(D){
+  let d = null; try { d = JSON.parse(localStorage.getItem(_cxKey()) || 'null'); } catch (e) {} const s = d || D.sub || {}; if (!_cxs.files) _cxs.files = (D.sub ? D.sub.files : []).slice();
+  const yes = s.ai_used === true, no = s.ai_used === false;
+  return `<div class="pj-card" id="cxForm" oninput="_cxDraft()"><div class="pj-h"><b>${D.sub ? 'Send a new version' : 'Submit your own work'}</b><span class="pj-mut">The last version is marked</span></div>
+    <div class="cx-f">Python files<small>.py or .ipynb, at most 5 files and 300 KB. Do not upload data.</small><div id="cxFiles"></div><input type="file" id="cxFile" aria-label="Python files" multiple accept=".py,.ipynb,.txt" onchange="_cxAddFiles(this)"></div>
+    ${_CX_SF.map(([k, l, n, m, h]) => `<label class="cx-f">${l}<small>${h}</small><textarea id="cxs_${k}" rows="${n}" maxlength="${m}">${_pjEsc(s[k] || '')}</textarea></label>`).join('')}
+    <label class="cx-f">Link (optional)<small>GitHub, Colab or Drive, for charts and images</small><input id="cxs_link" maxlength="400" placeholder="https://" value="${_pjEsc(s.link || '')}"></label>
+    <div class="cx-f">Did you use AI (ChatGPT, Copilot, Gemini or similar)?<small>An honest yes does not lower your marks.</small><div class="cx-seg"><label><input type="radio" name="cxAI" value="1" ${yes ? 'checked' : ''} onchange="_cxAiShow()"> Yes, I used AI</label><label><input type="radio" name="cxAI" value="0" ${no ? 'checked' : ''} onchange="_cxAiShow()"> No, I did not</label></div></div>
+    <div id="cxAIy" ${yes ? '' : 'hidden'}><label class="cx-f">Which AI tools?<input id="cxs_ai_tools" maxlength="200" value="${_pjEsc(s.ai_tools || '')}"></label><label class="cx-f">Prompts and chat<small>Paste them, or load a .txt or .md file below</small><textarea id="cxs_ai_prompts" rows="6" maxlength="30000">${_pjEsc(s.ai_prompts || '')}</textarea></label><input type="file" aria-label="Chat file" accept=".txt,.md" onchange="_cxChat(this)" style="margin-bottom:12px"></div>
+    <label class="cx-f" id="cxHow" ${yes || no ? '' : 'hidden'}><span id="cxHowL">${yes ? 'What did you check and change in the AI\'s output?' : 'How did you build and test your work?'}</span><textarea id="cxs_ai_changes" rows="4" maxlength="4000">${_pjEsc(s.ai_changes || '')}</textarea></label>
+    <button class="btn btn-accent" onclick="_cxSend(this)">Submit version ${D.sub ? D.sub.version + 1 : 1}</button></div>`;
+}
+function _cxAiShow(){ const v = (document.querySelector('input[name=cxAI]:checked') || {}).value; document.getElementById('cxAIy').hidden = v !== '1'; document.getElementById('cxHow').hidden = v == null; document.getElementById('cxHowL').textContent = v === '1' ? 'What did you check and change in the AI\'s output?' : 'How did you build and test your work?'; _cxDraft(); }
+function _cxRead(){ const o = {}; ['compare', 'metrics', 'business', 'link', 'ai_tools', 'ai_prompts', 'ai_changes'].forEach(k => o[k] = document.getElementById('cxs_' + k).value); const v = (document.querySelector('input[name=cxAI]:checked') || {}).value; if (v != null) o.ai_used = v === '1'; return o; }
+function _cxDraft(){ if (!document.getElementById('cxForm')) return; try { localStorage.setItem(_cxKey(), JSON.stringify(_cxRead())); } catch (e) {} }
+function _cxFilesDraw(){ const b = document.getElementById('cxFiles'); if (b) b.innerHTML = _cxs.files.map((f, i) => `<div class="cx-row" style="margin-bottom:6px">${_cxTag(f.name, 'b')}<small>${f.text.split('\n').length} lines</small><button class="nt-link" type="button" onclick="_cxs.files.splice(${i},1);_cxFilesDraw()">Remove</button></div>`).join('') || '<small>No file chosen yet</small>'; }
+// a notebook becomes readable code: code cells, notes as comments, and the start of each printed result
+function _cxNotebook(raw){
+  const nb = JSON.parse(raw), J = v => Array.isArray(v) ? v.join('') : String(v || ''), C = (t, n) => t.slice(0, n).split('\n').map(l => '# ' + l).join('\n'); if (!Array.isArray(nb.cells)) throw new Error('not a notebook');
+  return nb.cells.map((c, i) => c.cell_type === 'code' ? `# %% cell ${i + 1}\n${J(c.source)}` + (c.outputs || []).map(o => J(o.text || (o.data && o.data['text/plain']) || (o.ename ? o.ename + ': ' + o.evalue : ''))).filter(t => t.trim()).map(t => '\n# output:\n' + C(t.trim(), 600)).join('') : c.cell_type === 'markdown' ? C(J(c.source).replace(/!\[[^\]]*\]\(data:[^)]*\)/g, '[image]'), 1500) : '').filter(Boolean).join('\n\n');
+}
+async function _cxAddFiles(inp){
+  for (const f of [...inp.files]) {
+    if (!/\.(py|ipynb|txt)$/i.test(f.name)) { toast(f.name + ': only .py, .ipynb and .txt files', 'error'); continue; } if (f.size > (/ipynb$/i.test(f.name) ? 3e7 : 3e5)) { toast(f.name + ' is too big', 'error'); continue; }
+    let t = await f.text(); if (/\.ipynb$/i.test(f.name)) try { t = _cxNotebook(t); } catch (e) { toast(f.name + ' is not a valid notebook', 'error'); continue; }
+    const i = _cxs.files.findIndex(x => x.name === f.name); if (i >= 0) _cxs.files[i] = { name: f.name, text: t }; else if (_cxs.files.length >= 5) { toast('At most 5 files', 'error'); break; } else _cxs.files.push({ name: f.name, text: t });
+  }
+  inp.value = ''; _cxFilesDraw();
+}
+async function _cxChat(inp){ const f = inp.files[0]; if (!f) return; const t = (await f.text()), b = document.getElementById('cxs_ai_prompts'); const all = (b.value ? b.value + '\n\n' : '') + t; b.value = all.slice(0, 30000); if (all.length > 30000) toast('The chat was longer than 30,000 characters, so the end was left out', 'info'); inp.value = ''; _cxDraft(); }
+async function _cxSend(btn){
+  const o = _cxRead(); if (!_cxs.files.length) return toast('Choose your Python file first', 'error'); if (o.ai_used === undefined) return toast('Tell us whether you used AI: yes or no', 'error');
+  btn.disabled = true; try { const r = await _cxCall('cx_submit', Object.assign(o, { files: _cxs.files })); try { localStorage.removeItem(_cxKey()); } catch (e) {} _cxs.files = null; toast(`Version ${r.version} received`, 'success'); studentNav('caseexam'); } catch (e) { toast(e.message, 'error'); btn.disabled = false; }
+}
+async function _cxVivaStart(btn){
+  if (!confirm(`Start the 3 questions now?\n\nYou get ${_cxs.D.exam.settings.viva_min} minutes. Your code can't be changed afterwards.`)) return; btn.disabled = true; btn.textContent = 'Reading your code…';
+  try { const r = await _cxCall('cx_viva_start'); _cxs.D.viva = r.viva; _cxs.skew = r.now - Date.now(); if (studentSection === 'caseexam') _cxStuDraw(); } catch (e) { toast(e.message, 'error'); btn.disabled = false; btn.textContent = 'My code is final, start the questions'; }
+}
+function _cxVivaHTML(v){ return `<div class="pj-card" id="cxViva"><div class="pj-h"><b>3 questions about your own code</b><span class="cx-time" id="cxVT"></span></div><p class="pj-mut">2 to 4 sentences each. Type your answers; pasting is switched off. Answers are saved as you type.</p>${v.q.map((q, i) => `<label class="cx-f" style="font-size:14px">${i + 1}. ${_pjEsc(q)}<textarea class="cx-va" rows="4" maxlength="2000" onpaste="event.preventDefault();toast('Please type your answer','info')" ondrop="event.preventDefault()">${_pjEsc(v.a[i] || '')}</textarea></label>`).join('')}<button class="btn btn-accent" onclick="_cxVivaEnd(this)">Finish</button></div>`; }
+function _cxVivaRun(v){
+  const end = new Date(v.until).getTime(), get = () => [...document.querySelectorAll('.cx-va')].map(t => t.value); let last = get().join('\u0001'), n = 0, away = 0, busy = false; window._cxVivaGet = () => ({ a: get(), away });
+  const hid = () => { if (document.hidden && document.getElementById('cxViva')) away++; }; document.addEventListener('visibilitychange', hid); const stop = () => { clearInterval(window._cxTm); document.removeEventListener('visibilitychange', hid); };
+  const tick = async () => { const e = document.getElementById('cxVT'); if (!e) return stop(); const ms = end - Date.now() - _cxs.skew; e.textContent = ms > 0 ? `${Math.floor(ms / 6e4)}:${String(Math.floor(ms % 6e4 / 1000)).padStart(2, '0')}` : '0:00';
+    if (ms <= 0) { stop(); return _cxVivaEnd(document.querySelector('#cxViva .btn'), 1); }
+    if (++n % 10 === 0 && !busy) { const a = get(), k = a.join('\u0001'); if (k !== last) { busy = true; try { await _cxCall('cx_viva_save', { a, away }); last = k; } catch (e) {} busy = false; } } };
+  tick(); window._cxTm = setInterval(tick, 1000);
+}
+async function _cxVivaEnd(btn, auto){
+  const o = window._cxVivaGet(); if (!auto && o.a.some(x => x.trim().length < 10) && !confirm('Some answers are empty or very short. Finish anyway?')) return; if (btn) btn.disabled = true;
+  try { await _cxCall('cx_viva_save', Object.assign(o, { done: true })); toast(auto ? 'Time is over. Your answers were saved.' : 'Answers saved', 'success'); studentNav('caseexam'); } catch (e) { toast(e.message, 'error'); if (btn) btn.disabled = false; }
+}
+function _cxResultHTML(D){
+  const r = D.result; if (r.total == null) return `<div class="pj-card"><b>${r.submitted ? 'Your work has not been marked yet.' : 'You did not submit this exam.'}</b><p class="pj-mut">Please contact your coordinator.</p></div>`;
+  const li = (t, a) => a && a.length ? `<b style="font-size:13.5px">${t}</b><ul style="margin:6px 0 14px;font-size:13.5px;line-height:1.6;color:var(--pText2,#454b66)">${a.map(x => `<li>${_pjEsc(x)}</li>`).join('')}</ul>` : '';
+  return `<div class="pj-card"><div class="cx-row" style="margin-bottom:14px"><span class="cx-big">${r.total}<small> / 100</small></span>${r.by === 'ai' ? _cxTag('AI marks · provisional', 'b') : _cxTag('Checked by staff', 'g')}</div><div class="cx-wrap"><table class="cx-tb">${D.rubric.map(k => `<tr><td><b>${k.t}</b>${r.reasons && r.reasons[k.k] ? `<br><span class="pj-mut">${_pjEsc(r.reasons[k.k])}</span>` : ''}</td><td style="white-space:nowrap">${r.scores[k.k]} / ${k.m}</td></tr>`).join('')}</table></div></div>${r.feedback || (r.strengths || []).length || (r.improve || []).length ? `<div class="pj-card">${li('What went well', r.strengths)}${li('What to improve', r.improve)}${r.feedback ? `<b style="font-size:13.5px">Feedback</b><div class="cx-txt">${_pjEsc(r.feedback)}</div>` : ''}</div>` : ''}${_cxTopicHTML(D.topic)}`;
+}
+
 // Project teams and the hackathon are for PGCP-BDA only (11 Dec 2026). Students of other
 // programmes, and coordinators with no BDA programme, do not see them. The server also only
 // shows a team to its own members and to staff of that team's programme.
@@ -22485,6 +22760,7 @@ function _bdaNavApply(){
 }
 async function studentNav(section) {
   if (section === 'hackathon' && !_bdaNavApply()) section = 'modules'; else _bdaNavApply();
+  _cxNavCheck();
   studentSection = section;
   document.documentElement.style.zoom = ''; // restore fit-to-screen zoom (removed by the coding solve overlay)
   // Highlight active nav btn
@@ -22516,6 +22792,7 @@ async function studentNav(section) {
     project:     renderStudentProject,
     pml:         renderStudentPml,
     hackathon:   renderStudentHackathon,
+    caseexam:    renderStudentCaseExam,
   };
   try {
     await (map[section] || renderStudentModules)();
