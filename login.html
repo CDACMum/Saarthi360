@@ -264,6 +264,7 @@ tbody tr:last-child{border-bottom:none}
 .fgroup label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
 .fgroup input,.fgroup select,.fgroup textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:9px 12px;color:var(--text);font-size:13px;transition:border-color 0.2s}
 .fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--accent)}
+#modalCoord .fgroup input[type=checkbox]{width:auto;flex:none;margin:0}
 .fgroup textarea{resize:vertical;min-height:80px;font-family:inherit}
 .fgroup select option{background:var(--bg2)}
 .full{grid-column:1/-1}
@@ -4445,6 +4446,7 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
   <div class="topnav">
     <div class="nav-brand"><svg width="28" height="28" viewBox="0 0 120 120" style="vertical-align:middle;margin-right:8px"><defs><linearGradient id="s360a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e5eff"/><stop offset="1" stop-color="#22c9f5"/></linearGradient></defs><path d="M60 16 a46 46 0 1 1 -32.5 13.5" fill="none" stroke="url(#s360a)" stroke-width="6" stroke-linecap="round"/><path d="M60 8 l8 10 -10 4 z" fill="#22c9f5"/><rect x="34" y="40" width="52" height="46" rx="15" fill="#eef1ff"/><rect x="41" y="49" width="38" height="26" rx="11" fill="#0d1024"/><circle cx="53" cy="62" r="4.4" fill="#3ee0ff"/><circle cx="67" cy="62" r="4.4" fill="#3ee0ff"/><path d="M54 69 q6 5 12 0" fill="none" stroke="#3ee0ff" stroke-width="2.6" stroke-linecap="round"/><path d="M60 22 L84 31 60 40 36 31 Z" fill="#1e2350"/></svg>Saarthi 360 <span style="font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.5px;margin-left:6px;font-family:'Space Grotesk',sans-serif">Admin</span></div>
     <div class="nav-spacer"></div>
+    <div id="coordCourseBar" style="display:none;align-items:center;gap:8px;font-size:12px;color:var(--text2)"></div>
     <button class="nav-btn" onclick="openChangePassword()">🔑 Password</button>
     <button class="nav-btn" onclick="doLogout()">Sign Out</button>
     <div class="nav-user">
@@ -4478,7 +4480,7 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
           <span class="si-icon">👥</span> Students
         </div>
         <div class="sidebar-item" onclick="adminNav('batches')">
-          <span class="si-icon">🎓</span> Batches &amp; Courses
+          <span class="si-icon">🎓</span> Batches &amp; Courses <span id="reqBadge" class="badge badge-red" style="display:none;margin-left:6px" title="Requests waiting for you"></span>
         </div>
         <div class="sidebar-item" onclick="adminNav('certs')">
           <span class="si-icon">📜</span> Certifications
@@ -4742,7 +4744,7 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
         <div class="frow">
           <div class="fgroup">
             <label>Password (optional)</label>
-            <input type="text" id="sPass" placeholder="Leave blank = first name">
+            <input type="text" id="sPass" placeholder="Leave blank = random password">
           </div>
           <div class="fgroup">
             <label>Status</label>
@@ -4775,7 +4777,7 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
           <div class="dz-icon">📂</div>
           <strong>Drop CSV file here or click to browse</strong>
           <p>Format: id, name, pass (optional)</p>
-          <p style="margin-top:8px;font-size:11px;color:var(--text3)">Example: STU2024001, Priya Sharma, priya</p>
+          <p style="margin-top:8px;font-size:11px;color:var(--text3)">Example: STU2024001, Priya Sharma. Without a password (or with an easy one) each student gets a random one; you can download the list after the import.</p>
         </div>
         <input type="file" id="studentCsvFile" accept=".csv" style="display:none" onchange="handleStudentFile(event)">
         <div class="frow" style="margin-top:12px">
@@ -4843,11 +4845,11 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
       <div class="modal-close" onclick="closeModal('modalResetStudentPass')">✕</div>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Setting a new password for <b id="rspName" style="color:var(--text)"></b>. Share it with the student — they can change it later from their dashboard.</p>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Setting a new password for <b id="rspName" style="color:var(--text)"></b>. Share it with the student — they must choose their own at the next login.</p>
       <div class="fgroup"><label>New password *</label>
-        <input type="text" id="rspNewPass" placeholder="e.g. their enrollment ID">
+        <input type="text" id="rspNewPass" placeholder="At least 6 characters">
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-top:6px">Tip: a simple reset is the student's enrollment ID or first name — ask them to change it after logging in.</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:6px">A random password is filled in. The first name or enrollment ID is not accepted.</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('modalResetStudentPass')">Cancel</button>
@@ -4886,15 +4888,16 @@ html.sp-dark .hkA-steps .on small,html.sp-dark .hkA-alloc label.on small,html.sp
     <div class="modal-header">
       <span style="font-size:22px">🔑</span>
       <h3>Change Password</h3>
-      <div class="modal-close" onclick="closeModal('modalChangePass')">✕</div>
+      <div class="modal-close" id="cpClose" onclick="closeModal('modalChangePass')">✕</div>
     </div>
     <div class="modal-body">
+      <p id="cpForced" style="display:none;font-size:13px;margin-bottom:12px"><b>Choose your own password to continue.</b> You are using a temporary or easy one. Use at least 6 characters, not your first name or enrollment ID.</p>
       <div class="fgroup"><label>Current password</label><input type="password" id="cpCurrent" autocomplete="current-password"></div>
       <div class="fgroup"><label>New password</label><input type="password" id="cpNew" autocomplete="new-password"></div>
       <div class="fgroup"><label>Confirm new password</label><input type="password" id="cpConfirm" autocomplete="new-password"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('modalChangePass')">Cancel</button>
+      <button class="btn btn-outline" id="cpCancel" onclick="_cpCancel()">Cancel</button>
       <button class="btn btn-accent" onclick="saveNewPassword()">Update Password</button>
     </div>
   </div>
@@ -5593,10 +5596,32 @@ async function CG(action, body) {
 // Columns of coding_submissions the browser may read — the submitted code
 // itself is never readable from the browser (students could copy answers).
 const CS_COLS = 'id,questionId,studentId,studentName,passed,total,score,submittedAt,tabSwitches,pasteAttempts,aiFlags,violations,approved';
+// A coordinator with several courses picks the one new content is for (list in the top bar).
+function _coordCid(){
+  const cs = (currentUser?.courses || []).map(String); if (!cs.length) return null;
+  let saved = null; try { saved = localStorage.getItem('coord_course_' + currentUser.id); } catch(e) {}
+  return Number(cs.includes(saved) ? saved : cs[0]);
+}
+function _coordSetCourse(v){ try { localStorage.setItem('coord_course_' + currentUser.id, String(v)); } catch(e) {} _coordCourseBar(); if (adminSection === 'modules') renderAdminModules(); toast('New content now goes to ' + (courseCode(v) || courseName(v)), 'info'); }
+function _coordCourseBar(){
+  const el = document.getElementById('coordCourseBar'); if (!el) return;
+  const many = currentUser?.role === 'coordinator' && !currentUser.faculty && (currentUser.courses || []).length > 1;
+  el.style.display = many ? 'flex' : 'none';
+  el.innerHTML = many ? `<span>Adding content for</span><select class="filter-select" onchange="_coordSetCourse(this.value)">${visibleCourses().map(c => `<option value="${c.id}" ${Number(c.id) === _coordCid() ? 'selected' : ''}>${escHtml(c.code || c.name)}</option>`).join('')}</select>` : '';
+}
+// New sets, MCQs and coding questions carry the chosen course (the server checks it).
+function _coordStamp(action, body){
+  if (currentUser?.role !== 'coordinator' || (currentUser.courses || []).length < 2) return;
+  const cid = _coordCid(), put = v => { if (v && v.course_id == null) v.course_id = cid; };
+  if (action === 'admin_save_question' && body?.question && !body.question.id) put(body.question);
+  const q = action === 'admin_db' && body?.q;
+  if (q && (q.op === 'insert' || q.op === 'upsert') && (q.table === 'sets' || q.table === 'mcq_bank')) [].concat(q.values || []).forEach(put);
+}
 // Staff actions need the session token issued at login.
 function staffToken() { return (currentUser && currentUser.token) || ''; }
 async function CGstaff(action, body) {
   if (!staffToken()) { const e = new Error('Please log out and log in again to continue (staff session missing).'); e.status = 401; throw e; }
+  _coordStamp(action, body);
   try { return await CG(action, Object.assign({ token: staffToken() }, body || {})); }
   catch (e) { if (e.status === 401) toast('Your staff session has expired — please log out and log in again.', 'error'); throw e; }
 }
@@ -5942,22 +5967,11 @@ async function doLogin() {
     if (r.role === 'admin') {
       currentUser = { id:'admin', name:'Administrator', role:'admin', token: r.token };
     } else {
-      let batches = [], courses = [];
-      try {
-        const { data: cb } = await SB.from('coordinator_batches').select('batch_id').eq('coordinator_id', r.id);
-        batches = (cb || []).map(x => x.batch_id);
-      } catch(e) {}
-      try {
-        const { data: cc } = await SB.from('coordinator_courses').select('course_id').eq('coordinator_id', r.id);
-        courses = (cc || []).map(x => x.course_id);
-      } catch(e) {}
-      let frow = null;   // faculty = a coordinators row with role 'faculty' (works under a coordinator)
-      try { const { data: fr } = await SB.from('coordinators').select('role,parent_id').eq('id', r.id).maybeSingle(); frow = fr; } catch(e) {}
-      currentUser = { id: r.id, name: r.name, role: 'coordinator', batches, courses, token: r.token, faculty: !!(frow && frow.role === 'faculty'), parentId: frow ? frow.parent_id : null };
+      currentUser = { id: r.id, name: r.name, role: 'coordinator', batches: [], courses: [], token: r.token, faculty: false, parentId: null };   // access is read in launchAdmin()
     }
     localStorage.setItem('pgcp_user', JSON.stringify(currentUser));
     launchAdmin();
-    if (r.weakPassword) setTimeout(() => toast('⚠️ Your admin password is weak or the default. Change it now from the key icon / Change Password.', 'error'), 800);
+    if (r.weakPassword) setTimeout(() => { toast('⚠️ Your password is weak or the default. Please set a new one now (at least 8 characters).', 'error'); try { openChangePassword(); } catch(e) {} }, 800);
     return;
   }
 
@@ -5968,11 +5982,10 @@ async function doLogin() {
   let r;
   try { r = await CG('student_login', { id: sid, pass: spass }); }
   catch (e) { return showErr(e.message || 'Invalid enrollment ID or password'); }
-  currentUser = Object.assign({}, r.student, { token: r.token });
+  currentUser = Object.assign({}, r.student, { token: r.token }, r.weakPassword ? { mustChange: true } : {});
   localStorage.setItem('pgcp_user', JSON.stringify(currentUser));
   launchStudent();
-  // Default (first-name) password: ask for a new one straight away (VAPT 10 Dec 2026).
-  if (r.weakPassword) setTimeout(() => { toast('⚠️ You are using the default password. Please set a new one now.', 'error'); try { openChangePassword(); } catch(e) {} }, 900);
+  if (r.weakPassword) document.getElementById('cpCurrent').value = spass;   // launchStudent() opened the box; they just typed it
 }
 
 // ── Student self-service password recovery ──
@@ -6004,6 +6017,7 @@ function doLogout() {
 // Sections a Course Coordinator may see (everything else is admin-only)
 const COORD_SECTIONS = ['placement','dashboard','analytics','leaderboard','students','batches','certs','modules','sets','questions','coding','tests',
   'assignments','contests','gradebook','scores','badges','integrity','projects','hackathon'];
+const FACULTY_SECTIONS = ['placement', 'leaderboard'];   // faculty work under a coordinator
 const COORD_SECTION_LABELS = { dashboard:'Dashboard', analytics:'Analytics', leaderboard:'Leaderboard', placement:'Placement', students:'Students', batches:'Batches',
   certs:'Certifications', modules:'Modules', sets:'Practice sets', questions:'Question bank', assignments:'Assignments', coding:'Coding tests', contests:'Contests',
   tests:'Placement tests', gradebook:'Gradebook', scores:'Scores', badges:'Badges', integrity:'Exam integrity', announcements:'Announcements', flashcards:'Flashcards', projects:'Project teams', hackathon:'Hackathon (grid, verify, judge)' };
@@ -6016,9 +6030,25 @@ async function _loadCoordScope(id){
       return { modules: Array.isArray(v.modules) ? v.modules.map(Number) : null, sections: Array.isArray(v.sections) ? v.sections.map(String) : null }; } } catch(e) {}
   return { modules: null, sections: null };
 }
+// Courses, batches and faculty flag of the signed-in coordinator, read fresh every time the page opens
+// (the admin may have changed them since the last login).
+async function _loadCoordAccess(){
+  const id = currentUser.id;
+  const [a, b, c] = await Promise.all([
+    SB.from('coordinator_batches').select('batch_id').eq('coordinator_id', id),
+    SB.from('coordinator_courses').select('course_id').eq('coordinator_id', id),
+    SB.from('coordinators').select('role,parent_id').eq('id', id).maybeSingle()   // faculty = role 'faculty' under a coordinator
+  ]);
+  if (!a.error && a.data) currentUser.batches = a.data.map(x => x.batch_id);
+  if (!b.error && b.data) currentUser.courses = b.data.map(x => x.course_id);
+  if (!c.error && c.data) { currentUser.faculty = c.data.role === 'faculty'; currentUser.parentId = c.data.parent_id; }
+  if (currentUser.faculty && !(currentUser.batches || []).length) currentUser.courses = [];   // no batch given = sees nothing
+  localStorage.setItem('pgcp_user', JSON.stringify(currentUser));
+}
 function coordSections(){
+  if (currentUser?.faculty) return FACULTY_SECTIONS;
   const sc = cache.coordScope && cache.coordScope.sections;
-  const list = sc ? sc.filter(x => COORD_SECTIONS.includes(x) || x === 'announcements' || x === 'flashcards') : COORD_SECTIONS;
+  const list = sc ? sc.filter(x => COORD_SECTIONS.includes(x) || x === 'announcements') : COORD_SECTIONS;
   return list.includes('dashboard') ? list : ['dashboard', ...list];
 }
 function applyRoleUI(){
@@ -6067,17 +6097,20 @@ function coordCanSeeStudent(s){
 
 async function launchAdmin() {
   showPage('adminPage');
-  if (currentUser?.role === 'coordinator') cache.coordScope = await _loadCoordScope(currentUser.id);
+  if (currentUser?.role === 'coordinator') { try { await _loadCoordAccess(); } catch(e) { console.warn('coordinator access', e); } cache.coordScope = await _loadCoordScope(currentUser.id); }
   applyRoleUI();
   await loadCoursesCache();
   await loadBatchesCache();
   await loadModuleCoursesCache();
   await loadModulesCache();
   await loadAssignmentScopeCache();
+  _coordCourseBar(); _reqBadge();
+  if (currentUser?.role === 'coordinator') await loadStudentsCache();   // fresh list for this account (faculty skip the dashboard, which used to load it)
   adminNav('dashboard');
 }
 
 async function launchStudent() {
+  if (_cpMust()) openChangePassword();   // also after a page reload
   showPage('studentPage'); try { applySaarthiTheme(); } catch (e) {}
   document.getElementById('studentAvatar').textContent = currentUser.name[0].toUpperCase();
   document.getElementById('studentNameDisplay').textContent = currentUser.name;
@@ -6160,7 +6193,7 @@ async function _ntfCollect(){
   try {
     const { data } = await SB.from('config').select('value').eq('key', 'announcements').maybeSingle();
     const anns = data && data.value ? JSON.parse(data.value) : [];
-    (anns || []).filter(a => a && a.active !== false && a.createdAt && new Date(a.createdAt) > _ntfSince).forEach(a => {
+    _annForMe(anns).filter(a => a && a.active !== false && a.createdAt && new Date(a.createdAt) > _ntfSince).forEach(a => {
       items.push({ at: a.createdAt, icon: '📢', text: a.title || 'Announcement', sub: (a.body || '').slice(0, 90), go: () => studentNav('modules') });
     });
   } catch (e) {}
@@ -6476,7 +6509,7 @@ const MOD_CODING_TIP = {
   12:'Add scenario MCQs on EC2, S3, IAM and pricing; a hands-on AWS task as an assignment.'
 };
 function _coordSuggestions(){
-  const cid = (currentUser?.courses || [])[0];
+  const cid = _coordCid();
   if (cid == null) return '';
   const prog = _progShort(cid);
   const plan = (typeof MONTH_PLAN !== 'undefined' && MONTH_PLAN[prog]) ? MONTH_PLAN[prog] : null;
@@ -6663,7 +6696,7 @@ function showPage(id) {
 // ADMIN NAVIGATION
 // ════════════════════════════════════════════════════════════════
 async function adminNav(section) {
-  if (currentUser?.role === 'coordinator' && !coordSections().includes(section)) section = 'dashboard';
+  if (currentUser?.role === 'coordinator' && !coordSections().includes(section)) section = currentUser.faculty ? 'placement' : 'dashboard';
   if (section === 'hackathon' && !_bdaNavApply()) section = 'dashboard'; else _bdaNavApply();
   adminSection = section;
   document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
@@ -6849,11 +6882,12 @@ async function renderAdminDashboard() {
 async function loadCoordinatorsCache(){
   try {
     const [{ data: coords }, { data: cb }, { data: cc }] = await Promise.all([
-      SB.from('coordinators').select('id,name,status,createdAt').order('name'),
+      SB.from('coordinators').select('id,name,status,createdAt,role,parent_id').order('name'),
       SB.from('coordinator_batches').select('*'),
       SB.from('coordinator_courses').select('*')
     ]);
-    cache.coordinators = coords || [];
+    cache.coordinators = (coords || []).filter(c => c.role !== 'faculty');   // faculty are managed in Placement Readiness → Faculty
+    cache.coordFaculty = (coords || []).filter(c => c.role === 'faculty');
     cache.coordinatorBatches = cb || [];
     cache.coordinatorCourses = cc || [];
   } catch(e){ cache.coordinators = []; cache.coordinatorBatches = []; cache.coordinatorCourses = []; }
@@ -6868,7 +6902,7 @@ function coordCoursesOf(cid){
 function _coordCourseCheckboxes(selectedIds){
   const sel = new Set((selectedIds||[]).map(String));
   return (cache.courses||[]).map(c =>
-    `<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" class="coord-course" value="${c.id}" ${sel.has(String(c.id))?'checked':''}> ${escHtml((c.code?c.code+' — ':'')+(c.name||('#'+c.id)))}</label>`
+    `<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" class="coord-course" onchange="_coordProgChanged(this)" value="${c.id}" ${sel.has(String(c.id))?'checked':''}> ${escHtml((c.code?c.code+' — ':'')+(c.name||('#'+c.id)))}</label>`
   ).join('') || '<div style="color:var(--text3);font-size:12px">No programs found.</div>';
 }
 async function renderAdminCoordinators(){
@@ -6879,7 +6913,7 @@ async function renderAdminCoordinators(){
   const el = document.getElementById('adminContent');
   el.innerHTML = `
     <div class="section-header">
-      <div><h2>🧑‍🏫 Coordinators</h2><p>Course Coordinator accounts. For each one, choose the programmes (BDA/AI/AC), the modules they can see and the sections they can open.</p></div>
+      <div><h2>🧑‍🏫 Coordinators</h2><p>Course Coordinator accounts. For each one, choose the programmes (BDA/AI/AC), the modules they can see and the sections they can open. Faculty logins are under Placement Readiness → Faculty.</p></div>
       <div class="hd-right"><button class="btn btn-accent" onclick="openAddCoord()">+ Add Coordinator</button></div>
     </div>
     <div class="card"><div class="tbl-wrap"><table>
@@ -6896,7 +6930,8 @@ async function renderAdminCoordinators(){
             <td>${scopes[c.id] && Array.isArray(scopes[c.id].modules) ? `<span class="badge badge-blue">${scopes[c.id].modules.length} chosen</span>` : '<span style="font-size:12px;color:var(--text3)">programme modules</span>'}</td>
             <td>${scopes[c.id] && Array.isArray(scopes[c.id].sections) ? `<span class="badge badge-gray">${scopes[c.id].sections.length}</span>` : '<span style="font-size:12px;color:var(--text3)">default</span>'}</td>
             <td><div style="display:flex;gap:6px">
-              <button class="btn btn-outline btn-sm" onclick="editCoord('${escHtml(c.id)}')">✏️</button>
+              <button class="btn btn-outline btn-sm" onclick="editCoord('${escHtml(c.id)}')" title="Edit">✏️</button>
+              <button class="btn btn-outline btn-sm" onclick="setCoordStatus('${escHtml(c.id)}','${c.status === 'inactive' ? 'active' : 'inactive'}')">${c.status === 'inactive' ? 'Activate' : 'Deactivate'}</button>
               <button class="btn btn-danger btn-sm" onclick="deleteCoord('${escHtml(c.id)}','${escHtml((c.name||'').replace(/'/g,''))}')">🗑</button>
             </div></td>
           </tr>`;
@@ -6923,8 +6958,14 @@ function _coordModCheckboxes(selected){
 }
 function _coordSecCheckboxes(selected){
   const sel = new Set(selected || COORD_SECTIONS);
-  return [...COORD_SECTIONS, 'announcements', 'flashcards'].filter(k => k !== 'dashboard').map(k =>
+  return [...COORD_SECTIONS, 'announcements'].filter(k => k !== 'dashboard').map(k =>
     `<label style="display:flex;gap:8px;align-items:center;font-size:12.5px"><input type="checkbox" class="coord-sec" value="${k}" ${sel.has(k)?'checked':''}> ${COORD_SECTION_LABELS[k]||k}</label>`).join('');
+}
+// Ticking a programme ticks its modules; unticking removes the modules no other ticked programme uses.
+function _coordProgChanged(box){
+  const on = new Set([...document.querySelectorAll('.coord-course:checked')].map(c => String(c.value))), me = String(box.value);
+  document.querySelectorAll('.coord-mod').forEach(x => { const ms = [...moduleCourseSet(x.value)]; if (!ms.includes(me)) return;
+    if (box.checked) x.checked = true; else if (!ms.some(c => on.has(c))) x.checked = false; });
 }
 function _coordModFilter(q){ q = String(q||'').toLowerCase(); document.querySelectorAll('.coord-mod-row').forEach(r => r.style.display = !q || r.dataset.n.includes(q) ? '' : 'none'); }
 function _coordModsFromProgs(){
@@ -6972,11 +7013,16 @@ async function saveCoord(){
   const name = document.getElementById('coordFormName').value.trim();
   const pass = document.getElementById('coordFormPass').value.trim();
   if (!id || !name) return toast('ID and Name are required', 'error');
+  if (!coordEditId && !/^[A-Za-z0-9_.@-]{3,40}$/.test(id)) return toast('Coordinator ID: 3–40 letters, digits, - _ . @', 'error');
+  if (!coordEditId && /^(admin|0000)$/i.test(id)) return toast('This ID is reserved for the admin', 'error');
   if (!coordEditId && !pass) return toast('Set a password for the new coordinator', 'error');
+  if (pass && pass.length < 8) return toast('Password must be at least 8 characters', 'error');
   const chosenCourses = Array.from(document.querySelectorAll('.coord-course:checked')).map(c => Number(c.value));
   if (!chosenCourses.length) return toast('Select at least one program (BDA / AI / AC)', 'error');
-  const rec = { id, name, status: 'active' };
-  if (pass) rec.passHash = await sha256(pass);
+  if (!document.querySelector('.coord-mod:checked')) return toast('Tick at least one module, or use "Use the programmes\' modules"', 'error');
+  const rec = { id, name };
+  if (!coordEditId) rec.status = 'active';   // editing never re-opens a deactivated account
+  if (pass) rec.pass = pass;                 // checked and hashed on the server
   const { error } = coordEditId
     ? await ADB('coordinators').update(rec).eq('id', id)
     : await ADB('coordinators').insert(rec);
@@ -7002,7 +7048,14 @@ async function saveCoord(){
   renderAdminCoordinators();
 }
 // ── Change own password (admin or coordinator) ──
+// A student on a temporary or easy password can't use the page until they choose their own.
+function _cpMust(){ return currentUser?.role === 'student' && !!currentUser.mustChange; }
+function _cpCancel(){ closeModal('modalChangePass'); if (_cpMust()) doLogout(); }
 function openChangePassword(){
+  const must = _cpMust();
+  document.getElementById('cpClose').style.display = must ? 'none' : '';
+  document.getElementById('cpForced').style.display = must ? '' : 'none';
+  document.getElementById('cpCancel').textContent = must ? 'Sign out' : 'Cancel';
   ['cpCurrent','cpNew','cpConfirm'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   openModal('modalChangePass');
 }
@@ -7026,12 +7079,25 @@ async function saveNewPassword(){
     try { await CG('student_change_password', { token: currentUser.token || '', current: cur, next: nw }); }
     catch (e) { return toast(e.message, 'error'); }
   } else { return toast('Password change not available for this account', 'error'); }
+  if (_cpMust()) { delete currentUser.mustChange; localStorage.setItem('pgcp_user', JSON.stringify(currentUser)); }
   toast('Password updated!', 'success');
   closeModal('modalChangePass');
 }
 
+function _coordFacultyNote(cid){ const n = (cache.coordFaculty||[]).filter(f => String(f.parent_id) === String(cid)).length; return n ? ` ${n} faculty login${n === 1 ? '' : 's'} under them will stop working too.` : ''; }
+function setCoordStatus(cid, status){
+  const off = status === 'inactive';
+  const go = async () => {
+    const { error } = await ADB('coordinators').update({ status }).eq('id', cid);
+    if (error) return toast('Error: ' + error.message, 'error');
+    toast(off ? 'Coordinator deactivated and signed out' : 'Coordinator activated', 'success');
+    renderAdminCoordinators();
+  };
+  if (!off) return go();
+  showConfirm(`Deactivate ${cid}? They are signed out at once and can't log in until you activate them again.${_coordFacultyNote(cid)}`, go, 'Deactivate', 'Deactivate Coordinator', '⏸️', 'btn-danger');
+}
 function deleteCoord(cid, name){
-  showConfirm(`Delete coordinator "${name}" (${cid})? Their account, program and batch links are removed (students unaffected).`, async () => {
+  showConfirm(`Delete coordinator "${name}" (${cid})? Their account, program and batch links are removed (students unaffected).${_coordFacultyNote(cid)}`, async () => {
     await ADB('coordinator_courses').delete().eq('coordinator_id', cid);
     await ADB('coordinator_batches').delete().eq('coordinator_id', cid);
     try { await ADB('config').delete().eq('key', 'coord_scope_' + cid); } catch (e) {}
@@ -8192,6 +8258,105 @@ async function downloadFinalPortfolio(sid){
 }
 
 // ════════════════════════════════════════════════════════════════
+// COURSE / BATCH REQUESTS (30 Dec 2026): coordinator asks → admin approves or rejects
+// ════════════════════════════════════════════════════════════════
+const REQ_ST = { pending: ['badge-yellow', '⏳ Waiting'], approved: ['badge-green', '✓ Approved'], rejected: ['badge-red', '✕ Rejected'], cancelled: ['badge-gray', 'Cancelled'] };
+const _reqDate = d => d ? new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const _reqWhat = q => q.kind === 'course' ? `<b>${escHtml(q.name)}</b>${q.code ? ` (${escHtml(q.code)})` : ''}<br><span class="badge badge-blue">New course</span>` : `<b>${escHtml(q.name)}</b><br><span class="badge badge-gray">New batch · ${escHtml(courseCode(q.course_id) || courseName(q.course_id) || 'course')}</span>`;
+async function _reqBadge(n){
+  const b = document.getElementById('reqBadge'); if (!b) return;
+  if (currentUser?.role !== 'admin') { b.style.display = 'none'; return; }
+  if (n == null) { try { n = (await CG('req_list', { token: staffToken() })).pending.length; } catch(e) { n = 0; } }
+  b.textContent = n; b.style.display = n ? '' : 'none';
+}
+async function renderCoordBatches(){
+  // An approval may have added a course since this page was opened.
+  const before = JSON.stringify(currentUser.courses);
+  try { await _loadCoordAccess(); } catch(e) {}
+  if (JSON.stringify(currentUser.courses) !== before) { await loadModuleCoursesCache(); await loadModulesCache(); await loadStudentsCache(); applyRoleUI(); _bdaNavApply(); }
+  _coordCourseBar();
+  let R = { pending: [], past: [] }, err = '';
+  try { R = await CGstaff('req_list', {}); } catch(e) { err = e.message; }
+  const n = id => (cache.students||[]).filter(s => String(s.batch_id) === String(id)).length;
+  const cs = visibleCourses(), mine = [...R.pending, ...R.past];
+  document.getElementById('adminContent').innerHTML = `
+    <div class="section-header"><div><h2>🎓 Your Courses &amp; Batches</h2><p>Request a new course or batch here. It is created when the admin approves it.</p></div></div>
+    <div class="card" style="margin-bottom:20px"><div class="card-inner">
+      <div class="chart-title">➕ Request a new course or batch</div>
+      ${err ? `<p style="color:var(--red,#e05);font-size:13px">Requests are not available: ${escHtml(err)}</p>` : `
+      <div class="frow" style="margin-top:10px">
+        <div class="fgroup"><label>What do you need? *</label><select id="reqKind" onchange="_reqKind()">${cs.length ? '<option value="batch">A new batch</option>' : ''}<option value="course">A new course</option></select></div>
+        <div class="fgroup" id="reqCourseW"><label>Course *</label><select id="reqCourse">${cs.map(c => `<option value="${c.id}">${escHtml(c.name)}${c.code ? ` (${escHtml(c.code)})` : ''}</option>`).join('')}</select></div>
+        <div class="fgroup" id="reqCodeW"><label>Short code *</label><input type="text" id="reqCode" maxlength="20" placeholder="e.g. DBDA"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Name *</label><input type="text" id="reqName" maxlength="120"></div>
+        <div class="fgroup"><label>Note for the admin</label><input type="text" id="reqNote" maxlength="500" placeholder="Optional: start date, number of students…"></div>
+      </div>
+      <button class="btn btn-accent" id="reqSend" onclick="sendReq()">📨 Send to admin</button>`}
+    </div></div>
+    ${mine.length ? `<div class="card" style="margin-bottom:20px"><div class="card-inner" style="padding-bottom:0"><div class="chart-title">📨 Your requests</div></div><div class="tbl-wrap"><table>
+      <thead><tr><th>Request</th><th>Sent</th><th>Status</th><th>Admin's reply</th><th></th></tr></thead><tbody>
+      ${mine.map(q => `<tr><td>${_reqWhat(q)}</td><td style="font-size:12px">${_reqDate(q.created_at)}</td><td><span class="badge ${REQ_ST[q.status][0]}">${REQ_ST[q.status][1]}</span></td>
+        <td style="font-size:12.5px;max-width:280px">${escHtml(q.reason || '') || '—'}</td><td>${q.status === 'pending' ? `<button class="btn btn-outline btn-sm" onclick="cancelReq(${q.id})">Cancel</button>` : ''}</td></tr>`).join('')}
+    </tbody></table></div></div>` : ''}
+    <div class="card"><div class="tbl-wrap"><table><thead><tr><th>Batch</th><th>Course</th><th>Students</th><th></th></tr></thead><tbody>
+      ${cs.map(c => { const bs = visibleBatchesForCourse(c.id), cn = `${escHtml(c.name)}${c.code ? ` (${escHtml(c.code)})` : ''}`;
+        return bs.length ? bs.map(b => `<tr><td style="font-weight:600">${escHtml(b.name)}</td><td>${cn}</td><td>${n(b.id)}</td><td><button class="btn btn-outline btn-sm" onclick="adminNav('students')">View students</button></td></tr>`).join('')
+          : `<tr><td style="color:var(--text3)">No batch yet</td><td>${cn}</td><td>—</td><td><span style="font-size:12px;color:var(--text3)">Request a batch above, then choose its modules on the Modules page</span></td></tr>`; }).join('')
+        || '<tr><td colspan="4"><div class="empty-state"><h3>No course yet</h3><p>Request your course above.</p></div></td></tr>'}
+    </tbody></table></div></div>`;
+  if (!err) _reqKind();
+}
+function _reqKind(){
+  const k = document.getElementById('reqKind').value;
+  document.getElementById('reqCourseW').style.display = k === 'batch' ? '' : 'none';
+  document.getElementById('reqCodeW').style.display = k === 'course' ? '' : 'none';
+  document.getElementById('reqName').placeholder = k === 'batch' ? 'e.g. Feb 2027' : 'e.g. PG Certificate Programme in Big Data Analytics';
+}
+async function sendReq(){
+  const v = id => document.getElementById(id).value.trim(), kind = v('reqKind');
+  if (v('reqName').length < 3) return toast('Enter the ' + kind + ' name (at least 3 characters)', 'error');
+  if (kind === 'course' && !v('reqCode')) return toast('Enter a short course code, e.g. DBDA', 'error');
+  const btn = document.getElementById('reqSend'); btn.disabled = true;
+  try { await CGstaff('req_add', { kind, name: v('reqName'), code: v('reqCode'), course_id: v('reqCourse'), note: v('reqNote') }); }
+  catch(e) { btn.disabled = false; return toast(e.message, 'error'); }
+  toast('Request sent to the admin', 'success'); renderAdminBatches();
+}
+function cancelReq(id){
+  showConfirm('Cancel this request?', async () => {
+    try { await CGstaff('req_cancel', { id }); toast('Request cancelled', 'success'); } catch(e) { toast(e.message, 'error'); }
+    renderAdminBatches();
+  }, 'Cancel request', 'Cancel request', '⚠️', 'btn-danger');
+}
+// Admin: requests waiting + what was decided
+async function _reqAdminBox(){
+  const el = document.getElementById('reqBox'); if (!el) return;
+  let R; try { R = await CGstaff('req_list', {}); } catch(e) { el.innerHTML = `<div class="card" style="margin-bottom:20px"><div class="card-inner" style="font-size:13px;color:var(--text3)">Coordinator requests are not available: ${escHtml(e.message)}</div></div>`; return; }
+  _reqBadge(R.pending.length);
+  el.innerHTML = `<div class="card" style="margin-bottom:20px"><div class="card-inner">
+    <div class="chart-title">📨 Coordinator requests <span class="badge ${R.pending.length ? 'badge-yellow' : 'badge-gray'}">${R.pending.length} waiting</span></div>
+    ${R.pending.map(q => `<div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px">
+      <div style="font-size:13px;margin-bottom:10px"><b>${escHtml(q.requested_by_name || q.requested_by)}</b> <span style="color:var(--text3)">(${escHtml(q.requested_by)}) · ${_reqDate(q.created_at)}</span> asks for ${q.kind === 'course' ? 'a <b>new course</b>' : `a <b>new batch</b> in <b>${escHtml(courseName(q.course_id) || '#' + q.course_id)}</b>`}${q.note ? `<br><span style="color:var(--text2)">“${escHtml(q.note)}”</span>` : ''}</div>
+      <div class="frow"><div class="fgroup" style="flex:2"><label>Name</label><input type="text" id="rqN${q.id}" maxlength="120" value="${escHtml(q.name)}"></div>
+        ${q.kind === 'course' ? `<div class="fgroup"><label>Code</label><input type="text" id="rqC${q.id}" maxlength="20" value="${escHtml(q.code || '')}"></div>` : ''}
+        <div class="fgroup" style="flex:2"><label>Reply (needed to reject)</label><input type="text" id="rqR${q.id}" maxlength="500"></div></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-accent btn-sm" onclick="decideReq(${q.id}, true, this)">✓ Approve and create</button><button class="btn btn-danger btn-sm" onclick="decideReq(${q.id}, false, this)">✕ Reject</button></div>
+    </div>`).join('') || '<p style="font-size:13px;color:var(--text3);margin:8px 0 0">Nothing is waiting for you.</p>'}
+    ${R.past.length ? `<details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px">History (last ${R.past.length})</summary><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>Request</th><th>By</th><th>Status</th><th>Decided</th><th>Reply</th></tr></thead><tbody>
+      ${R.past.map(q => `<tr><td>${_reqWhat(q)}</td><td>${escHtml(q.requested_by_name || q.requested_by)}</td><td><span class="badge ${REQ_ST[q.status][0]}">${REQ_ST[q.status][1]}</span></td><td style="font-size:12px">${_reqDate(q.decided_at)}</td><td style="font-size:12.5px">${escHtml(q.reason || '') || '—'}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+  </div></div>`;
+}
+async function decideReq(id, approve, btn){
+  const g = p => { const e = document.getElementById(p + id); return e ? e.value.trim() : undefined; }, reason = g('rqR');
+  if (!approve && (reason || '').length < 3) { document.getElementById('rqR' + id).focus(); return toast('Write the reason, so the coordinator knows what to change', 'error'); }
+  btn.disabled = true;
+  try { await CGstaff('req_decide', { id, approve, reason, name: g('rqN'), code: g('rqC') }); }
+  catch(e) { btn.disabled = false; return toast(e.message, 'error'); }
+  toast(approve ? 'Approved and created' : 'Request rejected', 'success'); renderAdminBatches();
+}
+
+// ════════════════════════════════════════════════════════════════
 // ADMIN: BATCHES & COURSES
 // A course is a program (e.g. DBDA). A batch is an intake within a course
 // (e.g. "Aug 2026"). Every student belongs to one batch (which implies the
@@ -8199,17 +8364,7 @@ async function downloadFinalPortfolio(sid){
 // ════════════════════════════════════════════════════════════════
 async function renderAdminBatches() {
   await Promise.all([loadCoursesCache(), loadBatchesCache(), loadStudentsCache()]);
-  if (currentUser?.role === 'coordinator') {
-    const n = id => (cache.students||[]).filter(s => String(s.batch_id) === String(id)).length;
-    document.getElementById('adminContent').innerHTML = `
-      <div class="section-header"><div><h2>🎓 Your Batches</h2><p>Batches of your program. Ask the admin to add a new batch.</p></div></div>
-      <div class="card"><div class="tbl-wrap"><table><thead><tr><th>Batch</th><th>Program</th><th>Students</th><th></th></tr></thead><tbody>
-      ${visibleBatches().map(b => `<tr><td style="font-weight:600">${escHtml(b.name)}</td><td>${escHtml(courseName(b.course_id))} ${courseCode(b.course_id) ? '(' + escHtml(courseCode(b.course_id)) + ')' : ''}</td>
-        <td>${n(b.id)}</td><td><button class="btn btn-outline btn-sm" onclick="adminNav('students')">View students</button></td></tr>`).join('')
-        || '<tr><td colspan="4"><div class="empty-state"><h3>No batches yet</h3><p>Ask the admin to create a batch for your program.</p></div></td></tr>'}
-      </tbody></table></div></div>`;
-    return;
-  }
+  if (currentUser?.role === 'coordinator') return renderCoordBatches();
   const el = document.getElementById('adminContent');
 
   const studentsInBatch = id => cache.students.filter(s => String(s.batch_id) === String(id)).length;
@@ -8221,6 +8376,7 @@ async function renderAdminBatches() {
     <div class="section-header">
       <div><h2>🎓 Batches &amp; Courses</h2><p>Group students into programs (courses) and intakes (batches). Leaderboards are scoped per batch.</p></div>
     </div>
+    <div id="reqBox"></div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
 
@@ -8284,6 +8440,7 @@ async function renderAdminBatches() {
       </div>
 
     </div>`;
+  _reqAdminBox();
 }
 
 async function createCourse() {
@@ -8479,17 +8636,26 @@ async function bulkAssignBatch(){
   if (!batchSel) return toast('Pick a batch first', 'error');
   const batch_id = Number(batchSel);
   const course_id = batchCourseId(batch_id);
-  const { error } = await ADB('students').update({ course_id, batch_id }).in('id', ids);
+  const { data: done, error } = await ADB('students').update({ course_id, batch_id }).in('id', ids);
   if (error) return toast('Error: ' + error.message, 'error');
-  toast(`${ids.length} student${ids.length!==1?'s':''} assigned to ${batchName(batch_id)}`, 'success');
+  const n = (done || []).length;
+  if (n < ids.length) toast(`${ids.length - n} of ${ids.length} students were not changed (not in your course)`, 'error');
+  if (n) toast(`${n} student${n!==1?'s':''} assigned to ${batchName(batch_id)}`, 'success');
   await loadStudentsCache();
   filterStudents();
 }
 async function bulkUnassignBatch(){
   const ids = _checkedStudentIds();
   if (!ids.length) return toast('No students selected', 'error');
-  showConfirm(`Remove ${ids.length} student${ids.length!==1?'s':''} from their batch/course? (scores are kept)`, async () => {
-    const { error } = await ADB('students').update({ course_id: null, batch_id: null }).in('id', ids);
+  const isCoord = currentUser?.role === 'coordinator';   // a coordinator's student stays in the course, only the batch is cleared
+  showConfirm(isCoord ? `Remove ${ids.length} student${ids.length!==1?'s':''} from their batch? They stay in your course, under "Unassigned". (scores are kept)`
+      : `Remove ${ids.length} student${ids.length!==1?'s':''} from their batch/course? (scores are kept)`, async () => {
+    let error = null;
+    if (isCoord) {
+      const by = {};
+      ids.forEach(id => { const s = (cache.students||[]).find(x => String(x.id) === String(id)); const c = s && (s.course_id != null ? s.course_id : batchCourseId(s.batch_id)); if (c != null) (by[c] = by[c] || []).push(id); });
+      for (const c of Object.keys(by)) if (!error) ({ error } = await ADB('students').update({ course_id: Number(c), batch_id: null }).in('id', by[c]));
+    } else ({ error } = await ADB('students').update({ course_id: null, batch_id: null }).in('id', ids));
     if (error) return toast('Error: ' + error.message, 'error');
     toast(`${ids.length} student${ids.length!==1?'s':''} unassigned`, 'success');
     await loadStudentsCache();
@@ -8517,6 +8683,24 @@ async function _ensureBatchCaches(){
   if (!cache.batches) await loadBatchesCache();
 }
 
+// Temporary passwords: random, easy to read aloud (no 0/O, 1/l), changed by the student at the first login.
+function _newPass(){ const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint32Array(8)); return [...b].map(x => a[x % a.length]).join(''); }
+function _weakPass(p, id, name){ p = String(p || '').toLowerCase(); return p.length < 6 || p === String(name || '').split(' ')[0].toLowerCase() || p === String(id).toLowerCase() || /^[a-z]{3}\d{2}_\d{3}$/.test(p); }
+let _credRows = [];
+function showCreds(rows, title){
+  _credRows = rows;
+  let m = document.getElementById('modalCreds');
+  if (!m) { m = document.createElement('div'); m.id = 'modalCreds'; m.className = 'modal-overlay'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="modal" style="max-width:560px;max-height:90vh;display:flex;flex-direction:column"><div class="modal-header"><span style="font-size:22px">🔑</span><h3>${escHtml(title)}</h3></div>
+    <div class="modal-body" style="overflow-y:auto"><p style="font-size:13px;margin-bottom:12px"><b>Save these now.</b> Passwords can't be shown again. Each student must choose a new one at the first login.</p>
+      <table><thead><tr><th>Enrollment ID</th><th>Name</th><th>Password</th></tr></thead><tbody>${rows.map(r => `<tr><td>${escHtml(r.id)}</td><td>${escHtml(r.name)}</td><td><code style="font-size:14px;user-select:all">${escHtml(r.pass)}</code></td></tr>`).join('')}</tbody></table></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="_credCsv()">⬇ Download list (CSV)</button><button class="btn btn-accent" onclick="_credClose()">I have saved them</button></div></div>`;
+  openModal('modalCreds');
+}
+function _credClose(){ closeModal('modalCreds'); _credRows = []; document.getElementById('modalCreds').innerHTML = ''; }
+function _credCsv(){ const q = v => { v = String(v); if (/^[=+@-]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  downloadFile('\ufeff' + ['Enrollment ID,Name,Password', ..._credRows.map(r => [r.id, r.name, r.pass].map(q).join(','))].join('\r\n'), 'student_passwords.csv', 'text/csv'); }
+
 async function openAddStudent() {
   await _ensureBatchCaches();
   document.getElementById('addStudentTitle').textContent = 'Add Student';
@@ -8525,16 +8709,17 @@ async function openAddStudent() {
   studentEditId = null;
   document.getElementById('sId').disabled = false;
   document.getElementById('sId').style.borderColor = '';
-  document.getElementById('sPass').placeholder = 'Leave blank = first name';
+  document.getElementById('sPass').placeholder = 'Leave blank = random password';
   switchStudentTab('single');
   document.getElementById('sId').value = '';
   document.getElementById('sName').value = '';
   document.getElementById('sPass').value = '';
   document.getElementById('sStatus').value = 'active';
-  _fillCourseSelect(document.getElementById('sCourse'), '');
-  _fillBatchSelect(document.getElementById('sBatch'), '', '');
-  _fillCourseSelect(document.getElementById('sBulkCourse'), '');
-  _fillBatchSelect(document.getElementById('sBulkBatch'), '', '');
+  const only = currentUser?.role === 'coordinator' && visibleCourses().length === 1 ? visibleCourses()[0].id : '';   // one course = already chosen
+  _fillCourseSelect(document.getElementById('sCourse'), only);
+  _fillBatchSelect(document.getElementById('sBatch'), only, '');
+  _fillCourseSelect(document.getElementById('sBulkCourse'), only);
+  _fillBatchSelect(document.getElementById('sBulkBatch'), only, '');
   document.getElementById('bulkStudentPreview').innerHTML = '';
   openModal('modalAddStudent');
 }
@@ -8595,11 +8780,13 @@ async function saveStudent() {
   const course_id = batch_id ? batchCourseId(batch_id) : (courseSel ? Number(courseSel) : null);
   // Defense-in-depth: a coordinator can only place a student in their own program(s),
   // even if the dropdown were somehow bypassed (the UI already only lists their own).
+  if (currentUser?.role === 'coordinator' && course_id == null) return toast('Choose the course for this student', 'error');
   if (currentUser?.role === 'coordinator' && course_id != null) {
     const cs = coordCourseSet();
     if (!cs || !cs.has(String(course_id))) return toast('You can only assign students to your own program.', 'error');
   }
-  const rec = { id, name, pass: pass || name.split(' ')[0].toLowerCase(), status, course_id, batch_id };
+  if (pass && _weakPass(pass, id, name)) return toast("Password: at least 6 characters, not the first name or the enrollment ID. Leave it blank for a random one.", 'error');
+  const rec = { id, name, pass: pass || _newPass(), status, course_id, batch_id };
   const upd = { name, status, course_id, batch_id };
   if (pass) upd.pass = pass;                       // blank = keep the current password
   const { error } = studentEditId
@@ -8609,7 +8796,8 @@ async function saveStudent() {
     if (/duplicate|unique|already exists/i.test(error.message||'')) return toast('A student with Enrollment ID "' + id + '" already exists', 'error');
     return toast('Error: ' + error.message, 'error');
   }
-  toast(studentEditId ? 'Student updated!' : ('Student added — Enrollment ID ' + id + ', password ' + rec.pass), 'success');
+  toast(studentEditId ? 'Student updated!' : 'Student added', 'success');
+  if (!studentEditId || pass) showCreds([{ id, name, pass: rec.pass }], studentEditId ? 'New password' : 'Student login');
   studentEditId = null;
   document.getElementById('sId').disabled = false;
   closeModal('modalAddStudent');
@@ -8633,14 +8821,14 @@ function handleStudentFile(e) {
     const startIdx = lines[0].toLowerCase().includes('id') ? 1 : 0;
     for (let i = startIdx; i < lines.length; i++) {
       const [id, name, pass] = lines[i].split(',').map(x => x.trim());
-      if (id && name) bulkStudentRows.push({ id, name, pass: pass || name.split(' ')[0].toLowerCase(), status: 'active' });
+      if (id && name) bulkStudentRows.push({ id, name, pass: _weakPass(pass, id, name) ? _newPass() : pass, status: 'active' });   // easy passwords are replaced
     }
     const preview = document.getElementById('bulkStudentPreview');
     preview.innerHTML = `
       <div class="badge badge-green" style="margin-bottom:10px">✓ ${bulkStudentRows.length} students ready to import</div>
       <div class="card" style="max-height:200px;overflow-y:auto">
         <table><thead><tr><th>ID</th><th>Name</th><th>Password</th></tr></thead>
-        <tbody>${bulkStudentRows.slice(0,20).map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.pass}</td></tr>`).join('')}</tbody>
+        <tbody>${bulkStudentRows.slice(0,20).map(s=>`<tr><td>${escHtml(s.id)}</td><td>${escHtml(s.name)}</td><td>${escHtml(s.pass)}</td></tr>`).join('')}</tbody>
         </table>
       </div>
       ${bulkStudentRows.length>20?`<p style="font-size:11px;color:var(--text3);margin-top:6px">...and ${bulkStudentRows.length-20} more</p>`:''}`;
@@ -8655,6 +8843,7 @@ async function saveBulkStudents() {
   const bCourse = document.getElementById('sBulkCourse')?.value || '';
   const batch_id = bBatch ? Number(bBatch) : null;
   const course_id = batch_id ? batchCourseId(batch_id) : (bCourse ? Number(bCourse) : null);
+  if (currentUser?.role === 'coordinator' && course_id == null) return toast('Choose the course for these students', 'error');
   // Only stamp the assignment when the admin actually picked one (don't wipe
   // existing assignments to null on re-import).
   const rows = (batch_id != null || course_id != null)
@@ -8671,9 +8860,10 @@ async function saveBulkStudents() {
   }
   const fresh = rows.filter(r => !existing.has(String(r.id)));
   if (!fresh.length) return toast('All ' + rows.length + ' Enrollment IDs already exist — nothing imported.', 'error');
-  let error = null;
-  for (let i = 0; i < fresh.length && !error; i += 100) ({ error } = await ADB('students').insert(fresh.slice(i, i + 100)));
-  if (error) return toast('Import error: ' + error.message, 'error');
+  let error = null; const added = [];
+  for (let i = 0; i < fresh.length && !error; i += 100) { const part = fresh.slice(i, i + 100); ({ error } = await ADB('students').insert(part)); if (!error) added.push(...part); }
+  if (added.length) showCreds(added, `${added.length} student login${added.length === 1 ? '' : 's'}`);
+  if (error) return toast(`Import error${added.length ? ` after ${added.length} students` : ''}: ` + error.message, 'error');
   const where = batch_id ? ` into ${batchName(batch_id)}` : '';
   toast(`${fresh.length} students imported${where}!` + (existing.size ? ` · ${existing.size} skipped (ID already exists)` : ''), existing.size ? 'info' : 'success');
   if (existing.size) alert('These Enrollment IDs already exist, so they were NOT changed or re-assigned:\n\n' + [...existing].slice(0, 60).join(', ') + (existing.size > 60 ? ' …' : ''));
@@ -8703,20 +8893,21 @@ function resetStudentPassword(id, name){
   }
   _rspStudentId = id;
   document.getElementById('rspName').textContent = (name||'') + ' (' + id + ')';
-  document.getElementById('rspNewPass').value = id;   // sensible default = enrollment ID
+  document.getElementById('rspNewPass').value = _newPass();
   openModal('modalResetStudentPass');
   setTimeout(()=>{ const el=document.getElementById('rspNewPass'); if(el){el.focus(); el.select();} }, 60);
 }
 async function confirmResetStudentPassword(){
   const id = _rspStudentId; if (!id) return;
   const np = document.getElementById('rspNewPass').value.trim();
-  if (!np || np.length < 3) return toast('Password must be at least 3 characters', 'error');
-  const hash = await sha256(np);
-  const { error } = await ADB('students').update({ passHash: hash, pass: null }).eq('id', id);
+  const st = (cache.students||[]).find(x => String(x.id) === String(id)) || {};
+  if (_weakPass(np, id, st.name)) return toast("Password: at least 6 characters, not the first name or the enrollment ID", 'error');
+  const { error } = await ADB('students').update({ pass: np }).eq('id', id);   // checked and hashed on the server
   if (error) return toast('Error: ' + error.message, 'error');
   closeModal('modalResetStudentPass');
   _rspStudentId = null;
-  toast('Password reset. New password: ' + np, 'success');
+  toast('Password reset', 'success');
+  showCreds([{ id, name: st.name || '', pass: np }], 'New password');
 }
 
 async function exportStudents() {
@@ -8751,7 +8942,7 @@ function _coordModulePicker(){
   const codeBy = {}; (cache.codingModuleCounts||[]).forEach(x => { if (!x.hidden) { const k = String(x.moduleId); codeBy[k] = (codeBy[k]||0) + 1; } });
   const rows = ((cache.coordScope && cache.coordScope.modules) ? (cache.modules||[]) : (cache.allModules||cache.modules||[])).slice().sort((a,b) => String(a.name).localeCompare(String(b.name))).map(m => {
     const ms = moduleCourseSet(m.id);
-    const on = [...ms].some(c => cs.has(c));
+    const on = ms.has(String(_coordCid()));
     const shared = [...ms].some(c => !cs.has(c));
     return `<tr>
       <td><label style="display:flex;align-items:center;gap:10px;cursor:pointer">
@@ -8763,13 +8954,13 @@ function _coordModulePicker(){
     </tr>`;
   }).join('');
   return `<div class="card" style="margin-bottom:20px"><div class="card-inner">
-    <div class="chart-title">🎯 Modules for your program (MCQ & content)</div>
+    <div class="chart-title">🎯 Modules for ${escHtml(cs.size > 1 ? (courseCode(_coordCid()) || courseName(_coordCid())) : 'your program')} (MCQ & content)</div>
     ${_modAdminOnly ? '<p style="font-size:12px;color:var(--text3);margin:4px 0 12px">🔒 The admin assigns modules to programmes — ask the admin to add or remove one. You can still choose coding modules and modules per batch below.</p>' : '<p style="font-size:12px;color:var(--text3);margin:4px 0 12px">Tick a module to give your students its MCQ sets and coding questions. Untick to hide it from your students only — other programs are not affected.</p>'}
     <div style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Module</th><th>MCQ sets</th><th>Coding questions</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
   </div></div>`;
 }
 async function _coordCodingPicker(){
-  const cid = (currentUser?.courses||[])[0]; if (cid == null) return '';
+  const cid = _coordCid(); if (cid == null) return '';
   const cfg = await loadCodingModules(cid);
   const codeBy = {}; (cache.codingModuleCounts||[]).forEach(x => { if (!x.hidden) { const k = String(x.moduleId); codeBy[k] = (codeBy[k]||0) + 1; } });
   const mods = (cache.modules||[]).slice().sort((a,b) => (codeBy[b.id]||0) - (codeBy[a.id]||0) || String(a.name).localeCompare(String(b.name)));
@@ -8778,14 +8969,14 @@ async function _coordCodingPicker(){
       <span>${m.icon||'📚'} ${escHtml(m.name)}</span></label></td><td>${codeBy[String(m.id)]||0}</td></tr>`).join('');
   return `<div class="card" style="margin-bottom:20px"><div class="card-inner">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div class="chart-title">💻 Coding modules for your program</div>
+      <div class="chart-title">💻 Coding modules for ${escHtml((currentUser.courses || []).length > 1 ? (courseCode(cid) || courseName(cid)) : 'your program')}</div>
       <button class="btn btn-accent btn-sm" onclick="saveCoordCodingModules()">💾 Save coding modules</button></div>
     <p style="font-size:12px;color:var(--text3);margin:4px 0 12px">Choose which modules' coding questions appear in your students' Coding Arena. ${cfg ? '' : '<b>Not saved yet</b> — your students currently see coding from all your modules.'}</p>
     <div style="max-height:360px;overflow-y:auto"><table><thead><tr><th>Module</th><th>Coding questions</th></tr></thead><tbody>${rows}</tbody></table></div>
   </div></div>`;
 }
 async function saveCoordCodingModules(){
-  const cid = (currentUser?.courses||[])[0]; if (cid == null) return;
+  const cid = _coordCid(); if (cid == null) return;
   const ids = [...document.querySelectorAll('.coordCodeMod:checked')].map(c => Number(c.value));
   const { error } = await ADB('config').upsert({ key: 'coding_modules_' + cid, value: JSON.stringify(ids) }, { onConflict: 'key' });
   if (error) return toast('Could not save: ' + error.message, 'error');
@@ -8794,7 +8985,7 @@ async function saveCoordCodingModules(){
 }
 async function coordToggleModule(mid, on, box){
   if (_modAdminOnly) { box.checked = !on; return toast('The admin assigns modules to programmes — please ask the admin.', 'error'); }
-  const courses = (currentUser?.courses||[]).map(Number);
+  const courses = _coordCid() == null ? [] : [_coordCid()];
   if (!courses.length) return;
   box.disabled = true;
   const { error } = on
@@ -8897,7 +9088,8 @@ async function saveModule() {
   // Auto-assign an id for new modules (the column has no default). Manual id still honoured if given.
   let newId = id;
   if (!modEditId && (!newId || isNaN(newId))) {
-    newId = (cache.modules||[]).reduce((mx,m)=>Math.max(mx, Number(m.id)||0), 0) + 1;
+    await loadModulesCache();   // count every module, not only the ones this coordinator sees
+    newId = (cache.allModules||cache.modules||[]).reduce((mx,m)=>Math.max(mx, Number(m.id)||0), 0) + 1;
   }
   const rec = { id: newId, name, desc, icon: icon||'📚', topics };
 
@@ -8910,9 +9102,11 @@ async function saveModule() {
   // only appears for that program (BDA/AI/AC isolation).
   if (!modEditId && currentUser?.role === 'coordinator' && Array.isArray(currentUser.courses) && currentUser.courses.length) {
     try {
-      const rows = currentUser.courses.map(cid => ({ module_id: newId, course_id: cid }));
-      await ADB('module_courses').insert(rows);
+      const rows = [{ module_id: newId, course_id: _coordCid() }];
+      const { error: me } = await ADB('module_courses').insert(rows);
+      if (me) toast('Module added, but it could not be linked to your course: ' + me.message + '. Please tell the admin.', 'error');
     } catch(e) { console.warn('module_courses tag failed', e); }
+    cache.coordScope = await _loadCoordScope(currentUser.id);   // the server added it to this coordinator's modules
   }
   if (currentUser?.role === 'admin') { const pe = await _modProgSave(modEditId || newId); if (pe) toast('Module saved, but its programmes were not updated: ' + pe, 'error'); }
   toast(modEditId ? 'Module updated!' : 'Module added!', 'success');
@@ -12927,9 +13121,9 @@ function renderLeaderboard(containerId, isAdmin=false) {
   // Course + Batch scope switch
   let filterBar = '';
   if (isAdmin) {
-    const courseOpts = (cache.courses||[]).map(c =>
+    const courseOpts = visibleCourses().map(c =>
       `<option value="${c.id}" ${String(_adminLbCourse)===String(c.id)?'selected':''}>${escHtml(c.name)}${c.code?` (${escHtml(c.code)})`:''}</option>`).join('');
-    const batchList = _adminLbCourse ? batchesForCourse(_adminLbCourse) : (cache.batches||[]);
+    const batchList = _adminLbCourse ? visibleBatchesForCourse(_adminLbCourse) : visibleBatches();
     const batchOpts = batchList.map(b =>
       `<option value="${b.id}" ${String(_adminLbBatch)===String(b.id)?'selected':''}>${escHtml(b.name)}${!_adminLbCourse&&courseCode(b.course_id)?` — ${escHtml(courseCode(b.course_id))}`:''}</option>`).join('');
     const scopeLabel = _adminLbBatch
@@ -19949,10 +20143,12 @@ async function deleteCodingQuestion(id) {
 // ════════════════════════════════════════════════════════════════
 async function renderAdminAnnouncements() {
   const el = document.getElementById('adminContent');
+  const isCoord = currentUser?.role === 'coordinator', cs = coordCourseSet() || new Set();
+  const mineOnly = list => isCoord ? list.filter(a => !Array.isArray(a.courses) || a.courses.some(c => cs.has(String(c)))) : list;
   let announcements = [];
   try {
     const { data } = await SB.from('config').select('value').eq('key','announcements').maybeSingle();
-    if (data?.value) announcements = JSON.parse(data.value);
+    if (data?.value) announcements = mineOnly(JSON.parse(data.value));
   } catch(e) {}
 
   const renderList = () => {
@@ -19972,8 +20168,8 @@ async function renderAdminAnnouncements() {
               <div style="font-size:11px;color:var(--text3)">${new Date(a.createdAt).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>
             </div>
             <div style="display:flex;gap:8px;flex-shrink:0">
-              <button class="btn btn-outline btn-sm" onclick="toggleAnnouncement(${i})">${a.active ? '👁 Hide' : '👁 Show'}</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement(${i})">🗑</button>
+              ${isCoord && String(a.by || '') !== String(currentUser.id) ? '<span class="badge badge-gray">Posted by ' + escHtml(a.byName || 'Admin') + '</span>' : `<button class="btn btn-outline btn-sm" onclick="toggleAnnouncement(${i})">${a.active ? '👁 Hide' : '👁 Show'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement(${i})">🗑</button>`}
             </div>
           </div>
         </div>`).join('');
@@ -19981,7 +20177,7 @@ async function renderAdminAnnouncements() {
 
   el.innerHTML = `
     <div class="section-header">
-      <div><h2>Announcements</h2><p>Post notices to all students</p></div>
+      <div><h2>Announcements</h2><p>${isCoord ? 'Post notices to the students of your course' : 'Post notices to all students'}</p></div>
     </div>
     <div class="card" style="margin-bottom:24px">
       <h3 style="margin-bottom:16px;font-size:15px">+ New Announcement</h3>
@@ -20004,8 +20200,7 @@ async function renderAdminAnnouncements() {
     const title = document.getElementById('annTitle')?.value?.trim();
     const body  = document.getElementById('annBody')?.value?.trim();
     if (!title || !body) { toast('Title and body required', 'error'); return; }
-    announcements.unshift({ title, body, pinned: document.getElementById('annPinned')?.checked || false, active: true, createdAt: new Date().toISOString() });
-    await saveAnnouncementsConfig();
+    if (!await save({ op: 'add', title, body, pinned: document.getElementById('annPinned')?.checked || false })) return;
     document.getElementById('annTitle').value = '';
     document.getElementById('annBody').value = '';
     document.getElementById('annPinned').checked = false;
@@ -20013,23 +20208,19 @@ async function renderAdminAnnouncements() {
     toast('📢 Announcement posted!', 'success');
   };
   window.toggleAnnouncement = async (i) => {
-    announcements[i].active = !announcements[i].active;
-    await saveAnnouncementsConfig();
-    renderList();
+    const a = announcements[i]; if (a && await save({ op: 'toggle', createdAt: a.createdAt, title: a.title })) renderList();
   };
   window.deleteAnnouncement = async (i) => {
     if (!confirm('Delete this announcement?')) return;
-    announcements.splice(i, 1);
-    await saveAnnouncementsConfig();
+    const a = announcements[i]; if (!a || !await save({ op: 'delete', createdAt: a.createdAt, title: a.title })) return;
     renderList();
     toast('Deleted', 'success');
   };
 
-  async function saveAnnouncementsConfig() {
-    const val = JSON.stringify(announcements);
-    const { data: existing } = await SB.from('config').select('id').eq('key','announcements').maybeSingle();
-    if (existing) await ADB('config').update({ value: val }).eq('key','announcements');
-    else await ADB('config').insert({ key: 'announcements', value: val });
+  // Saved on the server, which keeps a coordinator's notices to their own courses.
+  async function save(req) {
+    try { announcements = mineOnly((await CGstaff('ann_save', req)).list || []); return true; }
+    catch (e) { toast('Could not save: ' + e.message, 'error'); return false; }
   }
 }
 
@@ -20120,7 +20311,7 @@ async function saveFlashcard() {
   const moduleId = document.getElementById('fcModule')?.value || null;
   if (!question || !answer) { toast('Question and Answer are required','error'); return; }
   try {
-    await ADB('flashcards').insert({ question, answer, moduleId });
+    const { error } = await ADB('flashcards').insert({ question, answer, moduleId }); if (error) throw error;
     toast('Flashcard added ✓','success');
     closeModal();
     renderAdminFlashcards();
@@ -20132,7 +20323,7 @@ async function saveFlashcard() {
 async function deleteFlashcard(id) {
   if (!confirm('Delete this flashcard?')) return;
   try {
-    await ADB('flashcards').delete().eq('id', id);
+    const { error } = await ADB('flashcards').delete().eq('id', id); if (error) throw error;
     toast('Deleted','success');
     renderAdminFlashcards();
   } catch(e) { toast('Error deleting','error'); }
@@ -21542,7 +21733,7 @@ async function _hkFinal(btn){
   if (!confirm(`Submit version ${n + 1} of ${s.final_max} for your whole team? ${n + 1 === s.final_max ? 'This is your team\'s last one.' : 'Tell your team first, so two of you do not use up versions.'}`)) return;
   btn.disabled = true; btn.textContent = 'Submitting… the AI is reading your repository';
   try { const r = await CG('hack_final', { token: currentUser.token || '', repo: g('hkFr'), video: g('hkFv'), slides: g('hkFs'), diagram: g('hkFd'), notes: g('hkFn'), stretch: !!(document.getElementById('hkFx') || {}).checked });
-    toast(`📦 Version ${r.version} submitted${r.left ? ` · ${r.left} left` : ''}`, 'success'); _hkConfetti(); await renderStudentHackathon(); }
+    toast(`📦 Version ${r.version} submitted${r.left ? ` · ${r.left} left` : ''}${r.scored === false ? ' · it is saved; AI feedback will come later' : ''}`, 'success'); _hkConfetti(); await renderStudentHackathon(); }
   catch (e) { btn.disabled = false; btn.textContent = 'Submit'; toast(e.message, 'error'); }
 }
 function _hkMetricsHTML(){
@@ -21636,6 +21827,7 @@ async function renderStudentHackathon(soft){
       <div id="hkProg">${_hkRing(prog)}</div><div id="hkTk" class="hk-tkw">${_hkTicker(d.feed)}</div></div>
     ${_hkTeamStrip()}
     ${res && res.length ? `<div class="hk-pod">${res.slice(0, 3).map((r, i) => `<div class="hk-p${i + 1}"><span>${['🥇', '🥈', '🥉'][i]}</span><b>${_pjEsc(r.name)}</b><small>${r.total} / ${_hkMax(_hkBrief(ev))}</small></div>`).join('')}</div>` : ''}
+    ${_hkMineHTML()}
     ${_hkPrivateHTML()}
     ${picking ? _hkPickHTML() : ''}
     <div class="hk-tabs">${[['steps', '🧭 My steps'], ['brief', '📄 Problem & rules'], ['final', '📦 Final submission'], ['tele', _hkIsML() ? '🏆 Leaderboard' : '📡 Live telemetry'], ['race', '🏁 Race board']].map(([k, l]) => `<button data-t="${k}" onclick="_hkTab='${k}';_hkRenderTab()">${l}</button>`).join('')}</div>
@@ -21646,6 +21838,11 @@ async function renderStudentHackathon(soft){
   _hkTimer = setInterval(() => { if (studentSection !== 'hackathon' || !document.getElementById('hkHero')) { clearInterval(_hkTimer); return; } _hkTick(); }, 1000);
   clearInterval(window._hkPoll);
   window._hkPoll = setInterval(() => { if (studentSection !== 'hackathon' || !document.getElementById('hkHero')) { clearInterval(window._hkPoll); return; } if (!document.hidden && !document.querySelector('.hk-rev') && !(document.getElementById('hkRail') || {}).dataset?.lock) renderStudentHackathon(true); }, 30000);
+}
+function _hkMineHTML(){   // each team's own marks, once results are published
+  const m = _hkData.my_result; if (!m) return '';
+  return `<div class="pj-card" id="hkMine"><div class="pj-h"><b>🎓 Your team's result</b></div>${m.total != null ? `<p style="font-size:18px;margin:6px 0"><b>${m.total} / ${_hkMax(_hkBrief(_hkData.event))}</b> <span class="pj-mut">· place ${m.rank} of ${m.of}</span></p>`
+    : `<p class="pj-mut">${m.submitted ? 'Your final submission is in. The marks are not ready yet; the judges still have to score it.' : 'Your team has no final submission, so there are no marks yet. Please talk to your coordinator.'}</p>`}</div>`;
 }
 function _hkRing(pct){ const r = 46, c = 2 * Math.PI * r; return `<div class="hk-ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
   <circle cx="60" cy="60" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s"/></svg><b>${pct}%</b><small>progress</small></div>`; }
@@ -21980,7 +22177,7 @@ async function _hkAdminLoad(soft){
   const box = document.getElementById('hkA'); if (!box) return;
   try { _hkA.data = await CGstaff('hack_admin_board', { hack: _hkA.id }); } catch (e) { box.innerHTML = `<p class="pj-blk">${_pjEsc(e.message)}</p>`; return; }
   _hkPops(_hkA.data.feed);
-  if (soft && document.getElementById('hkGrid')) { if (['over', 'grid', 'lb', 'feed', 'subs'].includes(_hkA.tab) && !document.querySelector('#hkCell .hkA-cell')) _hkAdminTab(); return; }
+  if (soft && document.getElementById('hkGrid')) { if (!window._hkBulk && ['over', 'grid', 'lb', 'feed', 'subs'].includes(_hkA.tab) && !document.querySelector('#hkCell .hkA-cell')) _hkAdminTab(); return; }
   const ev = _hkA.data.event, isAdmin = currentUser?.role === 'admin', brief = _hkBrief(ev);
   const dt = v => v ? new Date(new Date(v).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
   const li = _HK_LIFE.findIndex(x => x[0] === ev.status), n = _hkA.data.teams.length, picked = _hkA.data.teams.filter(t => t.problem).length;
@@ -22025,7 +22222,8 @@ async function _hkGo(status){
   }
   if (status === 'ended' && !confirm('Code freeze now? Proofs and final submissions close for every team.')) return;
   if (status === 'ended' && ev.status === 'live') patch.ends_at = new Date().toISOString();
-  if (status === 'results' && !confirm('Publish results? Students see the top three.')) return;
+  if (status === 'results') { const miss = _hkUnscored(_hkA.data).length;
+    if (!confirm(`Publish results? Students see the top three and their own team's marks.${miss ? `\n\n⚠️ ${miss} team(s) submitted but have NO marks yet. Score them first on the Judging tab.` : ''}`)) return; }
   const feed = { upcoming: '📣 Hackathon announced — read your brief and get your problem', live: '🚀 The hackathon is LIVE — good luck, teams!', ended: '⏹️ Code freeze — judging has started', results: '🏆 Results are out!' }[status] || '';
   try { await _hkSaveEvent(patch, ev.status === status ? '' : feed, 'Saved'); if (status === 'live' || status === 'results') _hkConfetti(); renderAdminHackathon(); } catch (e) { toast(e.message, 'error'); }
 }
@@ -22053,14 +22251,17 @@ function _hkAdminTab(){
   }
   if (_hkA.tab === 'judge') {
     const res = d.results || [], mix = brief.settings.mix;
-    g.innerHTML = `${res.length ? `<div class="pj-card hkA-rank"><div class="pj-h"><b>🏆 Current ranking</b><span class="pj-mut">${mix === 'blend' ? '70% judges + 30% AI' : 'judges\' average'} · AI-only marks are provisional</span></div>
+    const miss = _hkUnscored(d);
+    g.innerHTML = `${miss.length ? `<div class="pj-card" id="hkMissing" style="border-left:4px solid #d97706"><div class="pj-h"><b>⚠️ ${miss.length} team${miss.length === 1 ? '' : 's'} submitted but ${miss.length === 1 ? 'has' : 'have'} no marks</b></div>
+        <p class="pj-mut">${miss.map(t => _pjEsc((t.team || {}).name || t.team_id)).join(', ')}. The AI did not answer when they submitted, and no judge has scored them, so they are missing from the results.</p>
+        <button class="btn btn-accent btn-sm" onclick="_hkScoreMissing(this)">🤖 Score these teams now</button></div>` : ''}${res.length ? `<div class="pj-card hkA-rank"><div class="pj-h"><b>🏆 Current ranking</b><span class="pj-mut">${mix === 'blend' ? '70% judges + 30% AI' : 'judges\' average'} · AI-only marks are provisional</span></div>
         ${res.map((r, i) => { const p = prob(r.problem); return `<div class="hkA-rk"><span class="hk-rk">${i + 1}</span><b>${_pjEsc(r.name)}</b><span>${p ? p.icon + ' ' + _pjEsc(p.title) : ''}</span><span class="pj-mut">judges ${r.judges ?? '—'} (${r.judge_count}) · AI ${r.ai ?? '—'}</span><b class="hkA-tot">${r.total}${r.provisional ? ' <small>provisional</small>' : ''}</b></div>`; }).join('')}</div>` : ''}
       <div class="hkA-judge">${teams.map(t => { const mine = (d.scores || []).find(s => s.team_id === t.team_id && String(s.judge) === String(currentUser.id)) || {};
       const all = (d.scores || []).filter(s => s.team_id === t.team_id), avg = all.length ? (all.reduce((a, s) => a + Number(s.total), 0) / all.length).toFixed(1) : '—'; const p = prob(t.problem);
       const sub = subOf(t), ai = sub && sub.ai, e = sub && sub.evidence;
       return `<div class="pj-card"><div class="pj-h"><b>${_pjEsc((t.team || {}).name)} ${p ? '· ' + p.icon + ' ' + _pjEsc(p.title) : ''}</b><span class="pj-mut">judges' average ${avg} / ${MX} · ${all.length} judge${all.length === 1 ? '' : 's'}</span></div>
         ${e ? `<p class="pj-mut">📦 v${e.version}: ${e.repo ? `<a href="${_pjEsc(e.repo)}" target="_blank" rel="noopener">repo</a>` : ''} ${e.video ? `· <a href="${_pjEsc(e.video)}" target="_blank" rel="noopener">video</a>` : ''} ${e.slides ? `· <a href="${_pjEsc(e.slides)}" target="_blank" rel="noopener">slides</a>` : ''}${e.stretch ? ' · ⭐ stretch claimed' : ''}</p>` : '<p class="pj-mut">No final submission yet.</p>'}
-        ${ai && ai.scores ? `<div class="hkA-ai">🤖 <b>AI pre-score ${ai.total} / ${MX}</b> <span class="pj-mut">(capped by proved steps · ${_pjAgo(ai.at)})</span>${(ai.strengths || []).length ? `<div>💪 ${ai.strengths.map(_pjEsc).join(' · ')}</div>` : ''}${(ai.improve || []).length ? `<div>🔧 ${ai.improve.map(_pjEsc).join(' · ')}</div>` : ''}</div>` : ''}
+        ${ai && ai.scores ? `<div class="hkA-ai">🤖 <b>AI pre-score ${ai.total} / ${MX}</b> <span class="pj-mut">(capped by proved steps · ${_pjAgo(ai.at)})${e && ai.version && ai.version !== e.version ? ` · ⚠️ scored on v${ai.version}, the latest is v${e.version}: re-run it` : ''}</span>${(ai.strengths || []).length ? `<div>💪 ${ai.strengths.map(_pjEsc).join(' · ')}</div>` : ''}${(ai.improve || []).length ? `<div>🔧 ${ai.improve.map(_pjEsc).join(' · ')}</div>` : ''}</div>` : ''}
         <div class="hkA-rub hkA-rub2">${brief.rubric.map(([k, l, mx]) => { const av = ai && ai.scores ? ai.scores[k] : null, why = ai && ai.reasons ? ai.reasons[k] : '';
           return `<label class="hkA-cr"><span class="t">${_pjEsc(l)} <small>/ ${mx}</small></span>${av != null ? `<span class="hkA-aib" title="AI mark${ai.caps && ai.caps[k] < mx ? ', capped at ' + ai.caps[k] + ' by proved steps' : ''}">🤖 ${av}${ai.caps && ai.caps[k] < mx ? `<i>cap ${ai.caps[k]}</i>` : ''}</span>` : '<span></span>'}<input type="number" min="0" max="${mx}" step="0.5" data-k="${k}" data-ai="${av != null ? av : ''}" value="${mine.scores && mine.scores[k] != null ? mine.scores[k] : ''}" placeholder="—">${why ? `<em>${_pjEsc(why)}</em>` : ''}</label>`; }).join('')}</div>
         <textarea rows="2" placeholder="Notes for this team">${_pjEsc(mine.notes || '')}</textarea>
@@ -22203,6 +22404,25 @@ function _hkCell(teamId, stepKey){
 async function _hkVerify(team, step, status){ try { await CGstaff('hack_admin_verify', { hack: _hkA.id, team, step, status, note: (document.getElementById('hkNote') || {}).value || '' }); toast('Saved', 'success'); document.getElementById('hkCell').innerHTML = ''; _hkAdminLoad(true); } catch (e) { toast(e.message, 'error'); } }
 async function _hkScore(team, btn){ const card = btn.closest('.pj-card'), scores = {}; card.querySelectorAll('input[data-k]').forEach(i => scores[i.dataset.k] = i.value);
   try { const r = await CGstaff('hack_admin_score', { hack: _hkA.id, team, scores, notes: card.querySelector('textarea').value }); toast(`Saved · ${r.total} / ${_hkMax(_hkBrief(_hkA.data.event))}`, 'success'); _hkAdminLoad(); } catch (e) { toast(e.message, 'error'); } }
+// Teams that submitted but have neither judges' marks nor an AI pre-score: they are missing from the results.
+function _hkUnscored(d){
+  return ((d && d.teams) || []).filter(t => { const x = (t.steps || []).find(y => y.step === 'SUBMIT');
+    return x && x.evidence && !(x.ai && x.ai.total != null) && !(d.scores || []).some(q => q.team_id === t.team_id); });
+}
+async function _hkScoreMissing(btn){   // one team at a time, so the AI and GitHub limits are not hit
+  const id = _hkA.id, list = _hkUnscored(_hkA.data), bad = []; let ok = 0; if (!list.length) return;
+  window._hkBulk = true;
+  for (let i = 0; i < list.length; i++) {
+    if (!document.body.contains(btn)) break;
+    btn.disabled = true; btn.textContent = `🤖 Scoring ${i + 1} of ${list.length}…`;
+    try { await CGstaff('hack_admin_ai_score', { hack: id, team: list[i].team_id }); ok++; } catch (e) { bad.push(((list[i].team || {}).name || list[i].team_id) + ': ' + e.message); }
+    if (i < list.length - 1) await new Promise(r => setTimeout(r, window._hkGap == null ? 8000 : window._hkGap));
+  }
+  window._hkBulk = false;
+  toast(`${ok} of ${list.length} team${list.length === 1 ? '' : 's'} scored`, bad.length ? 'info' : 'success');
+  if (bad.length) alert('Not scored yet:\n\n' + bad.join('\n') + '\n\nTry again in a few minutes, or enter judges\' marks.');
+  if (_hkA.id === id) _hkAdminLoad();
+}
 function _hkUseAi(btn){ let n = 0; btn.closest('.pj-card').querySelectorAll('input[data-k]').forEach(i => { if (i.value === '' && i.dataset.ai !== '') { i.value = i.dataset.ai; n++; } }); toast(n ? `${n} boxes filled — check them, then Save` : 'No empty boxes', 'info'); }
 async function _hkAiScore(team, btn){ btn.disabled = true; btn.textContent = '🤖 Reading the repository…';
   try { const r = await CGstaff('hack_admin_ai_score', { hack: _hkA.id, team }); toast(`AI pre-score ${r.ai.total} / ${_hkMax(_hkBrief(_hkA.data.event))}`, 'success'); _hkAdminLoad(); } catch (e) { btn.disabled = false; btn.textContent = '🤖 Run AI pre-score'; toast(e.message, 'error'); } }
@@ -22216,7 +22436,10 @@ async function _hkAdminSave(){
     renderAdminHackathon(); } catch (e) { toast(e.message, 'error'); }
 }
 async function _hkAiTest(btn){ btn.disabled = true; const t = btn.textContent; btn.textContent = '🤖 Testing…';
-  try { const r = await CGstaff('hack_admin_ai_test', {}); r.ok ? toast(`🤖 AI is answering via ${r.via || '?'} (${(r.ms / 1000).toFixed(1)} s) · keys set: ${(r.keys || []).join(', ') || 'none'}`, 'success') : alert('The AI is NOT answering right now.\n\nKeys set in Supabase: ' + ((r.keys || []).join(', ') || 'none') + '\n\nReason: ' + (r.error || 'unknown') + '\n\nHTTP 429 = Groq limit reached (wait, or upgrade the Groq plan). HTTP 401 = wrong GROQ_API_KEY.'); }
+  try { const r = await CGstaff('hack_admin_ai_test', {}); const g = r.github || {};
+    const gh = g.left != null ? `GitHub: ${g.left} / ${g.limit} calls left this hour${g.token ? '' : ' (no GITHUB_TOKEN — only 60/hour; add one in Supabase Secrets)'}` : `GitHub: not reachable (${g.error || '?'})`;
+    if (g.left != null && g.left < 10) alert('⚠️ ' + gh + (g.resets_in_min != null ? `, resets in ${g.resets_in_min} min.` : '') + '\n\nStudents will see "GitHub hourly limit" until it resets.' + (g.token ? '' : '\n\nFix: create a GitHub token (Settings → Developer settings → Fine-grained token, public repositories read-only) and add it in Supabase → Edge Functions → Secrets as GITHUB_TOKEN.'));
+    r.ok ? toast(`🤖 AI is answering via ${r.via || '?'} (${(r.ms / 1000).toFixed(1)} s) · keys set: ${(r.keys || []).join(', ') || 'none'} · ${gh}`, 'success') : alert('The AI is NOT answering right now.\n\nKeys set in Supabase: ' + ((r.keys || []).join(', ') || 'none') + '\n\nReason: ' + (r.error || 'unknown') + '\n\nHTTP 429 = Groq limit reached (wait, or upgrade the Groq plan). HTTP 401 = wrong GROQ_API_KEY.'); }
   catch (e) { toast(e.message, 'error'); } finally { btn.disabled = false; btn.textContent = t; } }
 async function _hkAdminTeams(){ try { const r = await CGstaff('hack_admin_teams', { hack: _hkA.id }); toast(`${r.teams} teams enrolled`, 'success'); _hkAdminLoad(); } catch (e) { toast(e.message, 'error'); } }
 async function _hkAdminDraw(redo){
@@ -22255,8 +22478,9 @@ function _bdaNavApply(){
   // Team sets and project work are course-wise (every course, inside a batch); only the Hackathon stays BDA-only.
   document.querySelectorAll('.student-nav-btn[data-section="project"],.student-nav-btn[data-section="pml"]').forEach(b => { b.style.display = ''; });
   document.querySelectorAll('.student-nav-btn[data-section="hackathon"]').forEach(b => { b.style.display = ok ? '' : 'none'; });
-  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'projects\')"]').forEach(i => { const sec = i.closest('.sidebar-section'); if (sec) sec.style.display = ''; });
-  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'hackathon\')"]').forEach(i => { i.style.display = ok ? '' : 'none'; });
+  const can = k => currentUser?.role !== 'coordinator' || coordSections().includes(k);   // sections the admin switched on
+  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'hackathon\')"]').forEach(i => { i.style.display = ok && can('hackathon') ? '' : 'none'; });
+  document.querySelectorAll('.sidebar-item[onclick="adminNav(\'projects\')"]').forEach(i => { const sec = i.closest('.sidebar-section'); if (sec) sec.style.display = can('projects') || (ok && can('hackathon')) ? '' : 'none'; });
   return ok;
 }
 async function studentNav(section) {
@@ -24279,6 +24503,8 @@ async function renderStudentNotes() {
 // ════════════════════════════════════════════════════════════════
 // STUDENT: ASSIGNMENTS
 // ════════════════════════════════════════════════════════════════
+// A coordinator's notice goes only to the students of their courses; the admin's go to everyone.
+function _annForMe(list){ const mc = _myCourseId(); return (Array.isArray(list) ? list : []).filter(a => !Array.isArray(a.courses) || (mc != null && a.courses.map(String).includes(String(mc)))); }
 async function renderStudentAssignments() {
   const el = document.getElementById('studentContent');
 
@@ -24286,7 +24512,7 @@ async function renderStudentAssignments() {
   let announcements = [];
   try {
     const { data } = await SB.from('config').select('value').eq('key', 'announcements').maybeSingle();
-    if (data?.value) announcements = JSON.parse(data.value);
+    if (data?.value) announcements = _annForMe(JSON.parse(data.value));
   } catch(e) { /* table may not have this key yet */ }
 
   // Load assignments from cache / table
@@ -28684,7 +28910,6 @@ function _plcBarsHTML(R) {
 }
 
 // ── Faculty role (a coordinators row with role = 'faculty' under a coordinator) ──
-const FACULTY_SECTIONS = ['placement', 'leaderboard'];
 (function () {
   const _a = window.applyRoleUI;
   if (typeof _a === 'function') window.applyRoleUI = function () {
@@ -28871,7 +29096,8 @@ async function _plcFacultyCard() {
     if (fac.length) { const r = await SB.from('coordinator_batches').select('coordinator_id,batch_id').in('coordinator_id', fac.map(f => f.id)); fb = r.data || []; }
   } catch (e) { console.warn(e); }
   window._plcCoords = coords;
-  const myBatches = (cache.batches || []).filter(b => (cache.students || []).some(s => String(s.batch_id) === String(b.id)));
+  const myBatches = visibleBatches();   // new batches too, before their first student
+  window._plcFacB = {}; fb.forEach(x => (window._plcFacB[x.coordinator_id] = window._plcFacB[x.coordinator_id] || []).push(String(x.batch_id)));
   const bName = id => { const b = (cache.batches || []).find(x => String(x.id) === String(id)); return b ? ((typeof courseCode === 'function' && courseCode(b.course_id) ? courseCode(b.course_id) + ' · ' : '') + b.name) : '#' + id; };
   box.innerHTML = `<div class="plc-row" style="justify-content:space-between"><h4 style="margin:0">👩‍🏫 Faculty</h4><button class="btn btn-accent btn-sm" onclick="document.getElementById('plcFacNew').style.display='block'">+ Add faculty</button></div>
     <p class="d">Faculty log in with their own ID, see only the batches you give them, and record mock interviews and profile checks. They cannot open or lock Placement Prep or change settings.</p>
@@ -28885,7 +29111,7 @@ async function _plcFacultyCard() {
     ${fac.map(f => `<tr><td class="nm"><b>${escHtml(f.name)}</b><br><span style="font-size:11.5px;color:var(--text3)">${escHtml(f.id)}</span></td>${isAdmin ? `<td>${escHtml(((coords.find(c => String(c.id) === String(f.parent_id)) || {}).name) || f.parent_id || '—')}</td>` : ''}
       <td style="font-size:12.5px">${fb.filter(x => x.coordinator_id === f.id).map(x => escHtml(bName(x.batch_id))).join(', ') || '—'}</td>
       <td>${f.status === 'inactive' ? '<span style="color:var(--text3)">Inactive</span>' : '<b style="color:var(--text)">Active</b>'}</td>
-      <td style="text-align:right"><button class="btn btn-sm btn-outline" onclick="_plcFacStatus('${escHtml(f.id)}','${f.status === 'inactive' ? 'active' : 'inactive'}')">${f.status === 'inactive' ? 'Activate' : 'Deactivate'}</button></td></tr>`).join('') || `<tr><td colspan="${isAdmin ? 5 : 4}" style="padding:12px;color:var(--text3)">No faculty yet.</td></tr>`}
+      <td style="text-align:right;white-space:nowrap"><button class="btn btn-sm btn-outline" onclick="_plcFacBatches('${escHtml(f.id)}','${escHtml(String(f.parent_id || ''))}')">Batches</button> <button class="btn btn-sm btn-outline" onclick="_plcFacStatus('${escHtml(f.id)}','${f.status === 'inactive' ? 'active' : 'inactive'}')">${f.status === 'inactive' ? 'Activate' : 'Deactivate'}</button></td></tr>`).join('') || `<tr><td colspan="${isAdmin ? 5 : 4}" style="padding:12px;color:var(--text3)">No faculty yet.</td></tr>`}
     </tbody></table>`;
 }
 async function _plcAddFaculty() {
@@ -28900,6 +29126,23 @@ async function _plcAddFaculty() {
   if (!bids.length) return toast('Give the faculty at least one batch', 'error');
   try { await _plcStaffCall('faculty_add', { id, name, pass, parent, batches: bids }); } catch (e) { return toast('Could not create: ' + (e.message || e), 'error'); }
   toast(`Faculty login ${id} created`, 'success'); _plcFacultyCard();
+}
+async function _plcFacBatches(id, parent) {
+  let list = visibleBatches();
+  if (currentUser.role === 'admin') {   // only batches of the coordinator this faculty works under
+    const { data } = await SB.from('coordinator_courses').select('course_id').eq('coordinator_id', parent);
+    const cs = new Set((data || []).map(x => String(x.course_id))); list = list.filter(b => cs.has(String(b.course_id)));
+  }
+  const have = new Set((window._plcFacB || {})[id] || []);
+  _plcModal(`<div class="plc-modal-h"><div><div class="plc-tc-code">FACULTY</div><h3>Batches for ${escHtml(id)}</h3></div><button class="plc-x" onclick="_plcCloseModal()">✕</button></div>
+    <div id="plcFacEdit">${list.map(b => `<span class="plc-tgl ${have.has(String(b.id)) ? 'on' : ''}" data-b="${b.id}" onclick="this.classList.toggle('on')">${escHtml((courseCode(b.course_id) ? courseCode(b.course_id) + ' · ' : '') + b.name)}</span>`).join('') || '<span class="d">No batches available.</span>'}</div>
+    <div class="plc-row" style="justify-content:flex-end;margin-top:12px"><button class="btn btn-outline btn-sm" onclick="_plcCloseModal()">Cancel</button><button class="btn btn-accent btn-sm" onclick="_plcSaveFacBatches('${escHtml(id)}')">💾 Save batches</button></div>`);
+}
+async function _plcSaveFacBatches(id) {
+  const batches = [...document.querySelectorAll('#plcFacEdit .plc-tgl.on')].map(x => parseInt(x.dataset.b, 10));
+  if (!batches.length) return toast('Give the faculty at least one batch', 'error');
+  try { await _plcStaffCall('faculty_batches', { id, batches }); } catch (e) { return toast('Could not update: ' + (e.message || e), 'error'); }
+  _plcCloseModal(); toast('Faculty batches updated', 'success'); _plcFacultyCard();
 }
 async function _plcFacStatus(id, status) {
   try { await _plcStaffCall('faculty_status', { id, status }); } catch (e) { return toast('Could not update: ' + (e.message || e), 'error'); }
@@ -29113,7 +29356,7 @@ function _miGaps(revs) {   // recent answers below 7, newest first, max 5; quest
 function _miDevChips(r) {
   if (!r) return '<span class="mi-chip">🎙️ Mic: not checked</span><span class="mi-chip">📶 Network: not checked</span>';
   const c = (ok, t) => `<span class="mi-chip ${ok === true ? 'ok' : ok === 'warn' ? 'warn' : 'bad'}">${t}</span>`;
-  return c(r.mic, r.mic === true ? '🎙️ Mic is clear' : r.mic === 'warn' ? '🎙️ Mic is quiet: move closer' : '🎙️ Could not hear you') + c(r.net, r.net === true ? `📶 Network good · ${r.ms} ms` : r.net === 'warn' ? `📶 Network slow · ${r.ms} ms` : '📶 Server not reachable') + c(r.voice, r.voice ? '🗣️ Voice answers supported' : '🗣️ Use Chrome or Edge');
+  return c(r.mic, r.mic === true ? '🎙️ Mic is clear' : r.mic === 'warn' ? '🎙️ Mic is quiet: move closer' : r.micWhy ? '🎙️ Mic not working' : '🎙️ Could not hear you') + c(r.net, r.net === true ? `📶 Network good · ${r.ms} ms` : r.net === 'warn' ? `📶 Network slow · ${r.ms} ms` : '📶 Server not reachable') + c(r.voice, r.voice ? '🗣️ Voice answers supported' : '🗣️ Use Chrome or Edge');
 }
 async function _miDevCheck(btn) {
   btn.disabled = true; btn.textContent = 'Listening…';
@@ -29436,26 +29679,62 @@ const MI_SAY = { tech: 'Great choice. Pick your role and I will cover the subjec
   jd: 'Tell me which job you want. Pick one, upload the JD, or paste it. I will ask exactly what that job needs.', hr: 'A relaxed chat about you. Nothing to fill in. Answer with Situation, Task, Action, Result.', drill: 'Let us fix your gaps. Five quick questions, and you will see before and after scores.' };
 // camera + mic + network check, with the live self-view in the tile
 function _miStopPrev() { const s = window._miPrev; if (s) { s.getTracks().forEach(t => t.stop()); window._miPrev = null; } cancelAnimationFrame(window._miRaf); try { window._miPrevAc && window._miPrevAc.close(); } catch (e) {} window._miPrevAc = null; }
+// Opens camera and microphone and says exactly what is wrong when one of them does not work (30 Dec 2026).
+// Returns { stream, cam: null | reason, mic: null | reason }; one working device is still returned if the other fails.
+const _miWait = ms => new Promise(r => setTimeout(r, ms));
+function _miMediaWhy(kind, e) {
+  const n = (e && e.name) || '', msg = String((e && e.message) || ''), K = kind === 'cam' ? 'Camera' : 'Microphone';
+  if (n === 'NotAllowedError' || n === 'SecurityError') return /system/i.test(msg) ? `${K} is switched off for this browser in the computer's settings. Windows: Settings → Privacy & security → ${K} → allow desktop apps. Then reload this page.`
+    : `${K} is blocked for this site. Click the icon left of the web address → ${K} → Allow, then reload this page.`;
+  if (n === 'NotFoundError' || n === 'DevicesNotFoundError') return `No ${K.toLowerCase()} was found. Plug one in or switch it on, then try again.`;
+  if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') return `${K} is being used by another app. Close Teams, Zoom, Meet, the Camera app and other tabs that use it, then try again.`;
+  return `${K} did not start${n ? ` (${n})` : ''}. Try again, or use Chrome or Edge.`;
+}
+async function _miGetMedia() {
+  const md = navigator.mediaDevices;
+  if (!(md && md.getUserMedia)) { const why = window.isSecureContext === false ? 'Camera and microphone work only on the secure address. Open the site with https://' : 'This browser cannot use a camera or microphone. If you opened the link inside WhatsApp or another app, open it in Chrome or Edge.'; return { stream: null, cam: why, mic: why }; }
+  const live = k => window._miPrev && window._miPrev[k]().some(t => t.readyState === 'live');
+  if (live('getAudioTracks') && live('getVideoTracks')) return { stream: window._miPrev, cam: null, mic: null };   // the preview is already running: use it, do not reopen the devices
+  _miStopPrev();
+  const A = { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, V = { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' };
+  const open = async c => { try { return [await md.getUserMedia(c), null]; } catch (e) {
+    if (['NotReadableError', 'TrackStartError', 'AbortError'].includes(e.name)) { await _miWait(900); }   // Windows needs a moment to let go of a camera
+    else if (!['OverconstrainedError', 'TypeError'].includes(e.name)) return [null, e];
+    try { return [await md.getUserMedia({ audio: !!c.audio, video: !!c.video }), null]; } catch (e2) { return [null, e2]; } } };
+  const [both, err] = await open({ audio: A, video: V }); if (both) return { stream: both, cam: null, mic: null };
+  if (err && /dismissed/i.test(err.message || '')) { const why = 'You closed the permission question. Press the button again and choose Allow.'; return { stream: null, cam: why, mic: why }; }
+  const [au, ea] = await open({ audio: A }), [vi, ev] = await open({ video: V });
+  const tracks = [...(au ? au.getTracks() : []), ...(vi ? vi.getTracks() : [])];
+  return { stream: tracks.length ? new MediaStream(tracks) : null, mic: au ? null : _miMediaWhy('mic', ea), cam: vi ? null : _miMediaWhy('cam', ev) };
+}
 async function _miCamCheck(btn) {
   btn.disabled = true; btn.textContent = 'Starting camera…'; _miStopPrev();
   const res = { mic: false, net: false, ms: 0, voice: _plcHasSR() || _plcCanRec(), cam: false };
-  const netP = (async () => { const t0 = performance.now(); try { await _plcAiCall('ping', {}); res.ms = Math.round(performance.now() - t0); res.net = res.ms < 1500 ? true : res.ms < 5000 ? 'warn' : false; } catch (e) { res.net = false; } })();
-  try {
-    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { width: 640, height: 480, facingMode: 'user' } });
-    window._miPrev = st; res.cam = st.getVideoTracks().length > 0;
-    const v = document.getElementById('miSelf'); if (v) { v.srcObject = st; v.play().catch(() => {}); document.getElementById('miSelfTile').classList.add('live'); }
-    const ac = window._miPrevAc = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(st).connect(an);
-    const buf = new Float32Array(an.fftSize), m = document.getElementById('miMeter'); let peak = 0; const t0 = Date.now();
-    _miType_say('I can see you! Now say: "Hello, I am ready for my interview."');
-    await new Promise(done => { const tick = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; const rms = Math.sqrt(s / buf.length); peak = Math.max(peak, rms);
-      if (m) m.style.width = Math.min(100, rms * 600) + '%'; btn.textContent = `Listening… ${Math.max(0, 8 - Math.floor((Date.now() - t0) / 1000))}s`;
-      if (Date.now() - t0 < 8000 && !(peak > 0.08 && Date.now() - t0 > 3000)) window._miRaf = requestAnimationFrame(tick); else done(); }; tick(); });
-    res.mic = peak > 0.05 ? true : peak > 0.015 ? 'warn' : false;
-    const keepMeter = () => { if (!window._miPrev) return; an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; if (m) m.style.width = Math.min(100, Math.sqrt(s / buf.length) * 600) + '%'; window._miRaf = requestAnimationFrame(keepMeter); }; keepMeter();
-  } catch (e) { toast('Allow camera and microphone (the icon in the address bar), then try again.', 'error'); }
+  const netP = (async () => { const t0 = performance.now(); try { await _plcAiCall('ping', {}); res.ms = Math.round(performance.now() - t0); res.net = res.ms < 1500 ? true : 'warn'; } catch (e) { res.net = false; } })();   // slow (server waking up) is a warning, not a failure
+  const G = await _miGetMedia(); res.camWhy = G.cam; res.micWhy = G.mic;
+  if (G.stream) try {
+    const st = window._miPrev = G.stream; res.cam = st.getVideoTracks().length > 0;
+    if (res.cam) { const v = document.getElementById('miSelf'); if (v) { v.srcObject = st; v.play().catch(() => {}); document.getElementById('miSelfTile').classList.add('live'); } }
+    if (st.getAudioTracks().length) {
+      const ac = window._miPrevAc = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state !== 'running') await Promise.race([ac.resume().catch(() => {}), _miWait(1000)]);   // a sleeping audio engine measures silence
+      const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(new MediaStream(st.getAudioTracks())).connect(an);
+      const buf = new Float32Array(an.fftSize), m = document.getElementById('miMeter'); let peak = 0; const t0 = Date.now();
+      _miType_say(`I can ${res.cam ? 'see' : 'reach'} you! Now say: "Hello, I am ready for my interview."`);
+      const lvl = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; return Math.sqrt(s / buf.length); };
+      await new Promise(done => { const iv = setInterval(() => { const rms = lvl(); peak = Math.max(peak, rms);
+        if (m) m.style.width = Math.min(100, rms * 600) + '%'; btn.textContent = `Listening… ${Math.max(0, 8 - Math.floor((Date.now() - t0) / 1000))}s`;
+        if (Date.now() - t0 >= 8000 || (peak > 0.08 && Date.now() - t0 > 3000)) { clearInterval(iv); done(); } }, 50); });
+      if (ac.state !== 'running') res.mic = 'warn';   // could not measure: do not call a working mic broken
+      else { res.mic = peak > 0.05 ? true : peak > 0.004 ? 'warn' : false;
+        if (!res.mic) res.micWhy = st.getAudioTracks()[0].muted ? 'The microphone is muted. Check the mute key on your keyboard or headset.' : 'The microphone is on but we heard nothing. Speak during the check, unmute it, or choose another microphone in the browser (icon left of the web address).'; }
+      const keepMeter = () => { if (!window._miPrev) return; if (m) m.style.width = Math.min(100, lvl() * 600) + '%'; window._miRaf = requestAnimationFrame(keepMeter); }; keepMeter();
+    }
+  } catch (e) { console.warn('device check', e); if (!res.micWhy && res.mic === false) res.micWhy = _miMediaWhy('mic', e); }
   await netP;
   window._plcDevRes = res; window._plcDevOK = res.mic !== false && res.net !== false && res.cam;
-  const el = document.getElementById('miDevRes'); if (el) el.innerHTML = _miDevChips(res) + (res.cam ? '<span class="mi-chip ok">📷 Camera works</span>' : '<span class="mi-chip bad">📷 No camera</span>');
+  const el = document.getElementById('miDevRes'); if (el) el.innerHTML = _miDevChips(res) + (res.cam ? '<span class="mi-chip ok">📷 Camera works</span>' : '<span class="mi-chip bad">📷 Camera not working</span>')
+    + [res.micWhy, res.camWhy !== res.micWhy ? res.camWhy : ''].filter(Boolean).map(w => `<p class="mi-help" style="flex-basis:100%;margin:6px 0 0">⚠️ ${escHtml(w)}</p>`).join('');
   _miType_say(window._plcDevOK ? (res.mic === 'warn' ? 'I can hear you, but softly. Move a little closer to the mic.' : 'Perfect, I can see and hear you clearly. You are all set!') : 'Something is not working. Check the red items below and try again.');
   btn.disabled = false; btn.textContent = '↻ Check again'; _miSync();
 }
@@ -29992,16 +30271,19 @@ async function _plcAiStart() {
   if (sel.mode === 'graded' && sel.round !== 'drill' && !window._plcDevOK) { const h = document.getElementById('miGoHelp'); if (h) h.textContent = 'Run the device check first (step 4).'; document.getElementById('miDevBtn')?.focus(); return toast('Graded interview: run the quick device check first', 'error'); }
   const roleEl = document.querySelector('#plcAiRole .plc-tgl.on'), lvEl = document.querySelector('#plcAiLvl .plc-tgl.on');
   const role = roleEl ? roleEl.dataset.r : '', level = lvEl ? +lvEl.dataset.l : 2;
-  _miStopPrev(); clearInterval(window._miTw); try { _plcStopVoice(); } catch (e) {}
+  clearInterval(window._miTw); try { _plcStopVoice(); } catch (e) {}
   _plcFace.ctx();   // audio for the lip/energy sync must be unlocked by this click
   const b = document.getElementById('plcAiGo'); if (b) { b.disabled = true; b.textContent = sel.round === 'project' ? 'Reading your project…' : sel.round === 'jd' ? 'Reading the job description…' : 'Preparing your interview…'; }
   let stream = null;
   const camFail = m => { if (stream) stream.getTracks().forEach(t => t.stop()); toast(m, 'error'); if (b) { b.disabled = false; b.textContent = 'Start interview →'; } };
-  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return camFail('This browser cannot use a camera. Please use Chrome or Edge on a laptop.');
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }, video: { width: 640, height: 480, facingMode: 'user' } }); }
-  catch (e) { return camFail('Please allow camera and microphone access (click the camera icon in the address bar), then press Start again. The camera is required.'); }
-  if (!stream.getVideoTracks().length) return camFail('No camera found. The camera is required for the mock interview.');
-  stream.getVideoTracks().forEach(t => { t.onended = () => { if (_plcAI.st && _plcAI.st.stream === stream) { toast('The camera was turned off, so the interview has stopped. Please start again with the camera on.', 'error'); _plcAiClose(); } }; });
+  const practice = sel.mode !== 'graded' || sel.round === 'drill';
+  const G = await _miGetMedia(); stream = G.stream;
+  if (stream && stream === window._miPrev) { window._miPrev = null; _miStopPrev(); }   // take over the preview without switching the camera off and on
+  if (G.cam && !practice) return camFail(G.cam + ' A graded interview needs the camera.');
+  if (G.mic && !practice) return camFail(G.mic + ' A graded interview needs the microphone.');
+  if (G.mic) toast(G.mic + ' You can type your answers in this practice round.', 'info'); else if (G.cam) toast(G.cam + ' Practice continues without the camera.', 'info');
+  if (stream) stream.getAudioTracks().forEach(t => { t.onended = () => { if (_plcAI.st && _plcAI.st.stream === stream) { toast('The microphone was disconnected. Please type your answer.', 'error'); _plcAiType(); } }; });
+  if (stream) stream.getVideoTracks().forEach(t => { t.onended = () => { if (_plcAI.st && _plcAI.st.stream === stream) { if (practice) return toast('The camera was turned off. Practice continues without it.', 'info'); toast('The camera was turned off, so the interview has stopped. Please start again with the camera on.', 'error'); _plcAiClose(); } }; });
   try {
     const d = await _plcAiCall('start', Object.assign({ areas, role, level, mode: sel.mode, round: sel.round }, extra));
     if (['project', 'jd', 'drill'].includes(sel.round) && d.round !== sel.round) throw new Error('The interview server has not been updated yet, so it cannot run a ' + ({ project: 'project deep-dive', jd: 'job description', drill: 'gap drill' })[sel.round] + ' round. Please ask your admin to deploy the mock-interview function. Technical and HR rounds work now.');
@@ -30189,7 +30471,7 @@ function _plcPanelistSVG() {
   }
   return `<div class="plc-trw"><i class="r1"></i><i class="r2"></i>${_plcTrishaSVG()}</div>`;
 }
-function _plcAiQ() {
+function _plcAiQ(quiet) {
   setTimeout(() => _plcFace.blinks(), 0);
   const S = _plcAI.st; if (!S) return;
   const q = S.qs[S.i], fu = S.phase === 'fu';
@@ -30230,17 +30512,17 @@ function _plcAiQ() {
       ${self('plc-vc-self')}
       <div class="plc-vc-cap">${cap}</div>
     </div>`}
-    ${voice || coding ? '' : '<textarea id="plcAiTxt" class="plc-call-ta plc-vc-ta" rows="3" placeholder="Type your answer here."></textarea>'}
+    ${(voice && !S.typeMode) || (coding && !S.typeMode) ? '' : '<textarea id="plcAiTxt" class="plc-call-ta plc-vc-ta" rows="3" placeholder="Type your answer here."></textarea>'}
     <div class="plc-vc-bar">
       <div class="plc-vc-l"><button class="plc-vc-btn" onclick="_plcSay(_plcAI.st.say)" title="Say it again">⟲ <span>Repeat</span></button>
         <button class="plc-vc-btn" id="plcAiCapBtn" onclick="_plcAI.st.showQ=!_plcAI.st.showQ;_plcAiRefreshQ()" title="Show question text">▤ <span>${S.showQ ? 'Hide text' : 'Show text'}</span></button></div>
-      <div class="plc-vc-mic">${voice ? `${wave('l')}<button class="plc-air-orb plc-call-mic" id="plcAiOrb" onclick="_plcAiMic()" title="Answer"><span>🎙️</span></button>${wave('r')}` : ''}</div>
-      <div class="plc-vc-r"><button class="plc-vc-btn ghost" onclick="_plcAiNext(true)">Skip</button>
+      <div class="plc-vc-mic">${voice && !S.typeMode ? `${wave('l')}<button class="plc-air-orb plc-call-mic" id="plcAiOrb" onclick="_plcAiMic()" title="Answer"><span>🎙️</span></button>${wave('r')}` : ''}</div>
+      <div class="plc-vc-r">${voice ? `<button class="plc-vc-btn ghost" id="plcAiTypeBtn" onclick="${S.typeMode ? '_plcAiVoice()' : '_plcAiType()'}">${S.typeMode ? '🎙️ Use mic' : '⌨ Type'}</button>` : ''}<button class="plc-vc-btn ghost" onclick="_plcAiNext(true)">Skip</button>
         <button class="plc-vc-btn done" id="plcAiNextBtn" onclick="_plcAiNext()">Done ✓</button></div>
     </div></div>`);
   if (hasVid) { const v = document.getElementById('plcAiVid'); if (v) v.srcObject = S.stream; }
   requestAnimationFrame(() => { _plcVcFit(); _plcFace.ensure(); });
-  _plcSay(S.say);
+  if (!quiet) _plcSay(S.say);
 }
 const _PLC_LANG_N = { python: 'Python', sql: 'SQL', java: 'Java', any: 'Any language' };
 function _plcAiCodeSave(ta) { const S = _plcAI.st; if (S && S.ans[S.i]) S.ans[S.i].code = ta.value; }
@@ -30267,6 +30549,16 @@ function _plcAiMic() {
   else if (S.rec.state === 'paused') { S.rec.resume(); S.recT0 = Date.now(); _plcAiSrStart(); _plcAiOrb(true); _plcAiStatus('Listening… press to pause', 'on'); }
 }
 function _plcAiOrb(on) { const av = document.getElementById('plcAiAvatar'); if (av) av.classList.toggle('listen', !!on); if (!on) { const room = document.querySelector('#plcAiRoom .plc-vc'); if (room) room.style.setProperty('--lvl', 0); } const o = document.getElementById('plcAiOrb'); if (o) { o.classList.toggle('on', on); o.querySelector('span').textContent = on ? '⏸' : '🎙️'; } }
+// Typing is always possible when the mic or the speech service fails; what was already heard is kept.
+function _plcAiType() {
+  const S = _plcAI.st; if (!S || S.busy) return;
+  const heard = String(S.srBuf || '').trim(); _plcAiSrStop(); clearTimeout(S.capT);
+  try { if (S.rec && S.rec.state !== 'inactive') { S.rec.onstop = null; S.rec.stop(); } } catch (e) {}
+  S.typeMode = true; _plcAiQ(true);
+  const ta = document.getElementById('plcAiTxt'); if (ta) { ta.value = heard; ta.focus(); }
+  _plcAiStatus('Type your answer, then press Done.');
+}
+function _plcAiVoice() { const S = _plcAI.st; if (!S || S.busy) return; S.typeMode = false; _plcAiQ(true); _plcAiStatus('Press the mic when you are ready to answer'); }
 function _plcAiRecStart() {
   const S = _plcAI.st;
   if (!_plcCanRec()) {   // no recorder: the browser's free speech recognition does the listening
@@ -30331,6 +30623,8 @@ function _plcAiLevel(S, m) {
 // Browser speech recognition runs quietly as a backup in case the server cannot transcribe.
 function _plcAiSrStart() {
   const S = _plcAI.st, SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || S.sr) return;
+  // Phones let only one of them use the microphone: running both records silence. The recording goes to the server there.
+  if (_plcCanRec() && (/Android|iPhone|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) return;
   try { const r = new SR(); r.lang = 'en-IN'; r.continuous = true; r.interimResults = true;
     r.onresult = ev => { let im = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { if (ev.results[i].isFinal) S.srBuf += ' ' + ev.results[i][0].transcript; else im += ev.results[i][0].transcript; }
       const lv = document.getElementById('plcAiLive'); if (lv) { lv.textContent = (S.srBuf + ' ' + im).trim(); lv.scrollTop = lv.scrollHeight; } };
@@ -30359,7 +30653,7 @@ async function _plcAiNext(skip) {
   const codeEl = document.getElementById('plcAiCode'); if (codeEl) a.code = codeEl.value;
   const codeTyped = coding && String(a.code || '').replace(/\s+/g, '') !== String(q.starter || '').replace(/\s+/g, '') && String(a.code || '').trim().length > 10;
   const wc = t => String(t || '').split(/\s+/).filter(Boolean).length;
-  let text = '', secs = 0, unclear = false;
+  let text = '', secs = 0, unclear = false, sttDown = false;
   const ta = document.getElementById('plcAiTxt');
   if (ta) { text = skip ? '' : ta.value.trim(); secs = Math.round(wc(text) / 2.2); }
   else if (!S.rec) {
@@ -30371,7 +30665,7 @@ async function _plcAiNext(skip) {
     const sr = String(S.srBuf || '').trim();
     if (!skip) {
       let w = null;
-      if (blob && blob.size > 2000) { try { w = await _plcAiCall('transcribe', { sessionId: S.sid, audio: await _plcB64(blob), mime: blob.type, context: q.text, seconds: secs }); } catch (e) {} }
+      if (blob && blob.size > 2000) { try { w = await _plcAiCall('transcribe', { sessionId: S.sid, audio: await _plcB64(blob), mime: blob.type, context: q.text, seconds: secs }); } catch (e) { sttDown = true; } }
       text = String((w && w.text) || '').trim();
       // Whisper sometimes drops most of an Indian-accent answer; if the browser heard clearly more, use that.
       if (!text || (wc(sr) >= 6 && wc(text) < wc(sr) * 0.5)) text = sr || text;
@@ -30389,6 +30683,9 @@ async function _plcAiNext(skip) {
     _plcAiStatus('Press the 🎙️ mic and answer again.');
     _plcSay(say);
   };
+  if (sttDown && !codeTyped && wc(text) < 6) {   // our side failed, not the student's microphone
+    S.busy = false; S.srBuf = text; toast('Your microphone is fine, but the speech service is not answering. Please type this answer.', 'info'); return _plcAiType();
+  }
   if (!skip && !String(text || '').trim() && !codeTyped) {
     return again(ta ? 'Please type your answer.' : 'Sorry, I couldn\'t hear you. Could you check your mic and say that again?',
       ta ? 'Please type your answer, or press Skip.' : 'I could not hear your answer. Check your mic, press 🎙️ and answer again, or press Skip.');
