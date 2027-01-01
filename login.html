@@ -5750,6 +5750,7 @@ async function _cgLocalOutputs(q, code, onProgress, forScore) {
   const dl = _dsaLang(q);
   try { res = (q.language === 'java' || dl === 'java') ? await runJavaTests(code, tcs, onProgress) : dl === 'cpp' ? await runCppTests(code, tcs, onProgress) : await runPythonTests(isSpk ? _spkWrapCode(q, code) : code, tcs, onProgress, isSpk ? { spark: true, heavy: _spkHeavy(q) } : null); }
   catch (e) {
+    if (e && e.runnerDown) throw e;       // an outage is never marked
     if (e && e.javaDisabled) return [];   // Java auto-run off → saved for instructor review
     const msg = String((e && e.message) || e);
     // When scoring, a syntax error or timeout in the student's own code counts as
@@ -13595,20 +13596,59 @@ async function _loadJavaCfg() {
       if (r.key === 'javaGraderProtocol') protocol = (String(r.value||'').trim().toLowerCase() === 'judge0') ? 'judge0' : 'piston';
       if (r.key === 'javaGraderLangId') langId = String(r.value||'').trim() || '91';
       if (r.key === 'javaGraderFallbackUrl') fbUrl = String(r.value||'').trim();
-      if (r.key === 'javaGraderFallbackProtocol') fbProtocol = (String(r.value||'').trim().toLowerCase() === 'piston') ? 'piston' : 'judge0';
+      if (r.key === 'javaGraderFallbackProtocol') fbProtocol = ['piston','wandbox'].includes(String(r.value||'').trim().toLowerCase()) ? String(r.value).trim().toLowerCase() : 'judge0';
     });
   } catch(e) {}
-  let via = 'main';
+  if (fbProtocol === 'wandbox') fbUrl = WANDBOX_URL;
+  let via = 'main'; const fb = url && fbUrl && fbUrl !== url ? { url: fbUrl, protocol: fbProtocol } : null;
   if (on && url && fbUrl) {
     if (!(await _javaProbe(url, protocol))) { url = fbUrl; protocol = fbProtocol; via = 'fallback'; }
   } else if (on && !url && fbUrl) { url = fbUrl; protocol = fbProtocol; via = 'fallback'; }
   // No URL configured → treat as not usable, regardless of the 'javaExec' toggle.
-  _javaCfg = { on: on && !!url, url, protocol, langId, custom: !!url, unconfigured: on && !url, via };
+  _javaCfg = { on: on && !!url, url, protocol, langId, custom: !!url, unconfigured: on && !url, via, fb: via === 'main' ? fb : null, skipUntil: 0 };
   try { console.info('[Saarthi] Java/C++ runner:', via, protocol, url); } catch (e) {}
   return _javaCfg;
 }
+// ── One place that runs a Java or C++ program (1 Jan 2027) ──
+// If the main runner fails, the backup from Settings is used for the next 5 minutes. If nothing answers, an error is
+// thrown, so an outage is never graded as a wrong answer.
+const WANDBOX_URL = 'https://wandbox.org';
+const _RUN_DOWN = 'Could not reach the code runner. The service is down, not your code. Nothing was marked. Try again in a few minutes.';
+async function _codeRun(lang, cfg, code, stdin) {
+  const on = c => c.protocol === 'wandbox' ? _wandboxRun(lang, code, stdin) : lang === 'cpp' ? _cppRunOnce(c, code, stdin, c.quick ? 3 : 0) : _javaRunOnce(c, code, stdin);
+  let why = null;
+  if (!cfg.fb || Date.now() > cfg.skipUntil) {
+    try { return await on(cfg.fb ? Object.assign({}, cfg, { quick: true }) : cfg); } catch (e) { why = e; if (cfg.fb) cfg.skipUntil = Date.now() + 300000; }
+  }
+  if (cfg.fb) try { return await on(Object.assign({}, cfg, cfg.fb, { quick: false })); } catch (e) { why = e; cfg.skipUntil = 0; }   // both failed: start with the main one next time
+  try { console.warn('[Saarthi] code runner:', why && why.message); } catch (e) {}
+  const slow = why && why.name === 'TimeoutError', err = new Error(slow ? 'No answer in time, so nothing was marked. Check for an endless loop, or try again: the code runner may be busy.' : _RUN_DOWN); err.runnerDown = true; err.slow = slow; throw err;
+}
+const _runSignal = ms => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined;
+// Wandbox saves Java as prog.java, so a top-level class may not be public there.
+async function _wandboxRun(lang, code, stdin, _attempt) {
+  _attempt = _attempt || 0;
+  const src = lang === 'java' ? String(code || '').replace(/(^|[;}\/])([ \t]*)public\s+((?:(?:final|abstract|sealed|strictfp)\s+)*(?:class|interface|enum|record)\b)/gm, '$1$2$3') : code;
+  const resp = await fetch(WANDBOX_URL + '/api/compile.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: _runSignal(30000),
+    body: JSON.stringify({ compiler: lang === 'java' ? 'openjdk-jdk-21+35' : 'gcc-13.2.0', code: src, stdin: stdin == null ? '' : String(stdin).replace(/\\n/g, '\n') }) });
+  if (!resp.ok) {
+    if ((resp.status === 429 || resp.status >= 502) && _attempt < 3) { await new Promise(r => setTimeout(r, 1200 * Math.pow(2, _attempt) + Math.floor(Math.random() * 600))); return _wandboxRun(lang, code, stdin, _attempt + 1); }
+    throw new Error('Wandbox HTTP ' + resp.status);
+  }
+  const d = await resp.json(), good = String(d.status) === '0' && !d.signal, out = d.program_output || '', err = d.program_error || '';
+  const compileError = !good && !out && !err && /\berror\b/i.test(d.compiler_error || '') ? d.compiler_error : '';
+  return { ok: good, stdout: out, stderr: good ? '' : (err || (compileError ? '' : 'The program stopped with an error' + (d.signal ? ' (' + d.signal + ')' : ''))), compileError, message: compileError || err };
+}
 async function _javaExecEnabled() { return (await _loadJavaCfg()).on; }
 function _resetJavaCfg() { _javaCfg = null; }
+async function _runnerTest(btn) {   // Settings: one tiny Java program on each saved runner
+  const box = document.getElementById('runnerTest'); btn.disabled = true; box.textContent = 'Testing…'; _resetJavaCfg();
+  const c = await _loadJavaCfg(), L = !c.url ? [] : c.via === 'fallback' ? [['Backup runner (the main one did not answer)', c]] : [['Main runner', c]].concat(c.fb ? [['Backup runner', Object.assign({}, c, c.fb)]] : []);
+  const rows = await Promise.all(L.map(async ([n, x]) => { const t = Date.now(); let ok = false, m = '';
+    try { const r = x.protocol === 'wandbox' ? await _wandboxRun('java', 'public class Main{public static void main(String[] a){System.out.println(6*7);}}', '', 3) : await _javaRunOnce(Object.assign({}, x, { quick: true }), 'public class Main{public static void main(String[] a){System.out.println(6*7);}}', ''); ok = String(r.stdout).trim() === '42'; m = ok ? `working, ${((Date.now() - t) / 1000).toFixed(1)} seconds` : 'answered, but the result was wrong'; } catch (e) { m = 'not working: ' + ((e && e.message) || e); }
+    return `<div>${ok ? '✅' : '❌'} <b>${n}</b> (${escHtml(x.protocol === 'wandbox' ? 'wandbox.org' : x.url)}): ${escHtml(m)}</div>`; }));
+  box.innerHTML = rows.join('') + (!L.length ? 'No runner is saved yet.' : L.length < 2 && c.via !== 'fallback' ? '<div>No backup is saved. If the main runner stops, Java and C++ stop too.</div>' : ''); btn.disabled = false;
+}
 
 // Best-effort: name the source file after the student's public class so the
 // compiler is happy; default to Main.
@@ -13651,7 +13691,7 @@ async function _javaRunOncePiston(url, code, stdin, _attempt) {
     stdin: stdin == null ? '' : String(stdin).replace(/\\n/g, '\n'),
     compile_timeout: 12000, run_timeout: 8000
   };
-  const resp = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const resp = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, signal: _runSignal(40000), body: JSON.stringify(body) });
   if (!resp.ok) {
     const retryable = (resp.status === 429 || resp.status === 502 || resp.status === 503 || resp.status === 504);
     if (retryable && _attempt < 4) {
@@ -13685,7 +13725,7 @@ async function _javaRunOnceJudge0(url, code, stdin, langId, _attempt) {
     source_code: _judge0RenameToMain(code),
     stdin: stdin == null ? '' : String(stdin).replace(/\\n/g, '\n')
   };
-  const resp = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const resp = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, signal: _runSignal(30000), body: JSON.stringify(body) });
   if (!resp.ok) {
     const retryable = (resp.status === 429 || resp.status === 502 || resp.status === 503 || resp.status === 504);
     if (retryable && _attempt < 4) {
@@ -13701,6 +13741,7 @@ async function _javaRunOnceJudge0(url, code, stdin, langId, _attempt) {
   // judge verdict); 6 = Compilation Error; anything else = a runtime failure
   // (TLE, SIGSEGV, NZEC, etc.) reported via stderr/message.
   const st = (data.status && data.status.id) || 0;
+  if (!st || st === 13) throw new Error('Judge0 internal error');
   const compileError = st === 6 ? (data.compile_output || 'Compilation failed') : '';
   return {
     ok: !compileError && st === 3,
@@ -13726,7 +13767,7 @@ async function _cppRunOnce(cfg, code, stdin, _attempt) {
   let resp;
   if (cfg.protocol === 'judge0') {
     const endpoint = cfg.url.replace(/\/+$/, '') + '/submissions?base64_encoded=false&wait=true';
-    resp = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ language_id: Number(await _loadCppLangId()) || 54, source_code: code, stdin: input }) });
+    resp = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, signal: _runSignal(30000), body: JSON.stringify({ language_id: Number(await _loadCppLangId()) || 54, source_code: code, stdin: input }) });
   } else {
     resp = await fetch(cfg.url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ language:'c++', version:'*', files:[{ name:'main.cpp', content: code }], stdin: input, compile_timeout: 12000, run_timeout: 8000 }) });
   }
@@ -13737,6 +13778,7 @@ async function _cppRunOnce(cfg, code, stdin, _attempt) {
   const data = await resp.json();
   if (cfg.protocol === 'judge0') {
     const st = (data.status && data.status.id) || 0;
+    if (!st || st === 13) throw new Error('Judge0 internal error');
     const compileError = st === 6 ? (data.compile_output || 'Compilation failed') : '';
     return { ok: !compileError && st === 3, stdout: data.stdout != null ? data.stdout : '', compileError,
       stderr: data.stderr || (st !== 3 && st !== 6 ? (data.status && data.status.description) : '') || '' };
@@ -13754,14 +13796,14 @@ async function runCppTests(code, testCases, onProgress) {
     const tc = cases[i]; if (onProgress) onProgress(i + 1, cases.length);
     const exp = String(tc.expected).replace(/\\n/g,'\n').trim();
     try {
-      const r = await _cppRunOnce(cfg, code, tc.stdin);
+      const r = await _codeRun('cpp', cfg, code, tc.stdin);
       if (r.compileError) results.push({ description: tc.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: exp });
       else {
         const out = String(r.stdout).replace(/\r/g,'').trim();
         const tok = x => x.split(/[\s\n]+/).map(y=>y.trim()).filter(Boolean).join('\n');
         results.push({ description: tc.description, passed: out === exp || tok(out) === tok(exp), output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) });
       }
-    } catch (e) { results.push({ description: tc.description, passed:false, error:true, output: 'Could not reach the C++ runner: ' + ((e && e.message) || e), expected: exp }); }
+    } catch (e) { if (e && e.runnerDown) throw e; results.push({ description: tc.description, passed:false, error:true, output: 'Could not reach the C++ runner: ' + ((e && e.message) || e), expected: exp }); }
     if (i < cases.length - 1) await new Promise(r => setTimeout(r, 250));
   }
   return results;
@@ -13844,8 +13886,8 @@ function _dsaSwitchLang(lang){
 
 async function _javaRunOnce(cfg, code, stdin) {
   return cfg.protocol === 'judge0'
-    ? _javaRunOnceJudge0(cfg.url, code, stdin, cfg.langId)
-    : _javaRunOncePiston(cfg.url, code, stdin);
+    ? _javaRunOnceJudge0(cfg.url, code, stdin, cfg.langId, cfg.quick ? 3 : 0)
+    : _javaRunOncePiston(cfg.url, code, stdin, cfg.quick ? 3 : 0);
 }
 
 // Grades Java against all test cases (stdin/expected), mirroring runPythonTests' shape.
@@ -13859,7 +13901,7 @@ async function runJavaTests(code, testCases, onProgress) {
     const tc = cases[i];
     if (onProgress) onProgress(i + 1, cases.length);
     try {
-      const r = await _javaRunOnce(cfg, code, tc.stdin);
+      const r = await _codeRun('java', cfg, code, tc.stdin);
       if (r.compileError) {
         results.push({ description: tc.description, passed:false, error:true,
           output: 'Compilation error:\n' + r.compileError,
@@ -13873,6 +13915,7 @@ async function runJavaTests(code, testCases, onProgress) {
           output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) });
       }
     } catch (e) {
+      if (e && e.runnerDown) throw e;
       results.push({ description: tc.description, passed:false, error:true,
         output: 'Could not reach the Java runner: ' + ((e && e.message) || e),
         expected: String(tc.expected).replace(/\\n/g,'\n').trim() });
@@ -16787,7 +16830,7 @@ async function runCodingTests() {
     if (resultsEl) resultsEl.innerHTML = `
       <div style="background:rgba(255,85,85,0.1);border:1px solid rgba(255,85,85,0.3);border-radius:10px;padding:16px;text-align:center">
         <div style="font-size:22px;margin-bottom:8px">${isTimeout?'⏱':'❌'}</div>
-        <div style="color:#ff8080;font-weight:700;margin-bottom:6px">${isTimeout?'Execution Timed Out (10s)':'Runtime Error'}</div>
+        <div style="color:#ff8080;font-weight:700;margin-bottom:6px">${e && e.runnerDown?(e.slow?'No answer in time':'The code runner is not answering'):isTimeout?'Execution Timed Out (10s)':'Runtime Error'}</div>
         <div style="color:#ff8080;font-size:12px;background:rgba(255,85,85,0.1);border:1px solid rgba(255,85,85,0.2);border-radius:6px;padding:10px;font-family:'JetBrains Mono',monospace;word-break:break-all;text-align:left;margin-top:8px">${escHtml(cleanCodeError(e.message))}</div>
         ${isTimeout?'<div style="color:#6272a4;font-size:11px;margin-top:10px">Tip: Check for infinite loops or very slow algorithms</div>':''}
       </div>`;
@@ -20774,12 +20817,15 @@ async function renderAdminSettings() {
             <select id="cfgJavaGraderFallbackProtocol">
               <option value="judge0" ${String(cfg.javaGraderFallbackProtocol||'judge0').toLowerCase()!=='piston'?'selected':''}>Judge0</option>
               <option value="piston" ${String(cfg.javaGraderFallbackProtocol||'').toLowerCase()==='piston'?'selected':''}>Piston</option>
+              <option value="wandbox" ${String(cfg.javaGraderFallbackProtocol||'').toLowerCase()==='wandbox'?'selected':''}>Wandbox (free public service, no URL needed)</option>
             </select>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px">Wandbox (wandbox.org) is run by other people: a student's Java or C++ code and test input are sent there when the main runner fails. It is fine for practice, but too slow for a whole class at once.</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="_runnerTest(this)">Test the saved runners</button><div id="runnerTest" style="font-size:13px;line-height:1.7;margin-top:8px"></div>
           </div>
           <div style="font-size:12px;color:var(--text3);line-height:1.6">
             <b>Off</b> (default) = Java is saved for instructor review; no student code leaves the app.<br>
             <b>⚠️ The public Piston service (emkc.org) went whitelist-only on 15 Feb 2026</b> and no longer accepts requests without approval — leaving the URL blank (or pointing it there) will make every Java submission fail.<br>
-            <b>Judge0 + ce.judge0.com</b> is a free public demo instance that is live and working right now (verified) — good for trying auto-grading out, but it is rate-limited and offers no uptime guarantee, so it is not meant to carry a whole batch's exam traffic.<br>
+            <b>Judge0 + ce.judge0.com</b> is a free public demo instance. It is good for trying auto-grading out, but it is rate-limited and offers no uptime guarantee (it was down on 31 Dec 2026), so it is not meant to carry a whole batch's exam traffic.<br>
             <b>Piston, self-hosted</b> = your own server, keeping student code on your infrastructure and with no rate limit you don't set yourself. Self-hosting is a single Docker command (see github.com/engineer-man/piston) — recommended before relying on this for real grading at scale.
           </div>
           <button class="btn btn-accent" style="margin-top:12px" onclick="saveSettings()">💾 Save Settings</button>
