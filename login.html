@@ -13605,7 +13605,7 @@ async function _loadJavaCfg() {
     if (!(await _javaProbe(url, protocol))) { url = fbUrl; protocol = fbProtocol; via = 'fallback'; }
   } else if (on && !url && fbUrl) { url = fbUrl; protocol = fbProtocol; via = 'fallback'; }
   // No URL configured → treat as not usable, regardless of the 'javaExec' toggle.
-  _javaCfg = { on: on && !!url, url, protocol, langId, custom: !!url, unconfigured: on && !url, via, fb: via === 'main' ? fb : null, skipUntil: 0 };
+  _javaCfg = { on: on && !!url, url, protocol, langId, custom: !!url, unconfigured: on && !url, via, fb: via === 'main' ? fb : null, skipUntil: _until('saarthi_run_skip') };
   try { console.info('[Saarthi] Java/C++ runner:', via, protocol, url); } catch (e) {}
   return _javaCfg;
 }
@@ -13615,32 +13615,61 @@ async function _loadJavaCfg() {
 const WANDBOX_URL = 'https://wandbox.org';
 const _RUN_DOWN = 'Could not reach the code runner. The service is down, not your code. Nothing was marked. Try again in a few minutes.';
 async function _codeRun(lang, cfg, code, stdin) {
-  const on = c => c.protocol === 'wandbox' ? _wandboxRun(lang, code, stdin) : lang === 'cpp' ? _cppRunOnce(c, code, stdin, c.quick ? 3 : 0) : _javaRunOnce(c, code, stdin);
+  const on = c => c.protocol === 'wandbox' ? _wandboxRun(lang, code, stdin) : lang === 'cpp' ? _cppRunOnce(c, code, stdin, c.quick ? (c.protocol === 'judge0' ? 4 : 3) : 0) : _javaRunOnce(c, code, stdin);
   let why = null;
+  if (cfg.fb && cfg.fb.protocol === 'wandbox') _wbReach();   // find out early, while the main runner is tried
   if (!cfg.fb || Date.now() > cfg.skipUntil) {
-    try { return await on(cfg.fb ? Object.assign({}, cfg, { quick: true }) : cfg); } catch (e) { why = e; if (cfg.fb) cfg.skipUntil = Date.now() + 300000; }
+    try { return await on(cfg.fb ? Object.assign({}, cfg, { quick: true }) : cfg); } catch (e) { why = e; if (cfg.fb) { cfg.skipUntil = Date.now() + 300000; _keep('saarthi_run_skip', cfg.skipUntil); } }
   }
-  if (cfg.fb) try { return await on(Object.assign({}, cfg, cfg.fb, { quick: false })); } catch (e) { why = e; cfg.skipUntil = 0; }   // both failed: start with the main one next time
+  if (cfg.fb) try { return await on(Object.assign({}, cfg, cfg.fb, { quick: false })); } catch (e) { why = e; cfg.skipUntil = 0; _keep('saarthi_run_skip', 0); }   // both failed: start with the main one next time
   try { console.warn('[Saarthi] code runner:', why && why.message); } catch (e) {}
   const slow = why && why.name === 'TimeoutError', err = new Error(slow ? 'No answer in time, so nothing was marked. Check for an endless loop, or try again: the code runner may be busy.' : _RUN_DOWN); err.runnerDown = true; err.slow = slow; throw err;
 }
 const _runSignal = ms => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined;
 // Wandbox saves Java as prog.java, so a top-level class may not be public there.
 let _wbViaServer = false;
+// Remembered across page reloads (this browser only), so every reload does not wait for the same dead address again.
+function _keep(k, t) { try { if (t) localStorage.setItem(k, String(t)); else localStorage.removeItem(k); } catch (e) {} }
+function _until(k) { try { const t = Number(localStorage.getItem(k)) || 0; return t > Date.now() && t < Date.now() + 3600000 ? t : 0; } catch (e) { return 0; } }
+function _wbServer(on) { _wbViaServer = on; if (!on) _wbReachP = null; _keep('saarthi_wb_server', on ? Date.now() + 1800000 : 0); }
+// Can this network open wandbox.org? At most 3 seconds, asked once (a failing campus DNS takes 10 seconds to say no).
+let _wbReachP = null, _wbBusy = 0;
+function _wbReach() {
+  if (!_wbReachP) _wbReachP = (async () => {
+    if (_wbViaServer || _until('saarthi_wb_server')) { _wbViaServer = true; return; }
+    try { await fetch(WANDBOX_URL + '/favicon.ico', { method: 'HEAD', mode: 'no-cors', signal: _runSignal(3000) }); } catch (e) { _wbServer(true); }
+  })();
+  return _wbReachP;
+}
+// Runs the tests of one answer. The first runs alone (it also checks that the code compiles); on Wandbox the others run three
+// at a time, or one at a time while Wandbox says it is busy. Other runners: one by one with a short gap, as before.
+async function _runCases(cfg, cases, one, onProgress) {
+  const out = []; let done = 0;
+  const step = async i => { if (onProgress) onProgress(Math.min(done + 1, cases.length), cases.length); out[i] = await one(cases[i]); done++; };
+  await step(0);
+  if (out[0].noCompile) { for (let i = 1; i < cases.length; i++) out[i] = out[0].noCompile(cases[i]); return out; }
+  const wb = (cfg.fb && Date.now() < cfg.skipUntil ? cfg.fb : cfg).protocol === 'wandbox';
+  let next = 1, stop = false;
+  const worker = async w => { while (!stop && next < cases.length && (w === 0 || Date.now() > _wbBusy)) { const i = next++; if (!wb) await new Promise(r => setTimeout(r, 250)); try { await step(i); } catch (e) { stop = true; throw e; } } };
+  await Promise.all((wb ? [0, 1, 2] : [0]).map(worker));
+  return out;
+}
 async function _wandboxRun(lang, code, stdin, _attempt) {
   _attempt = _attempt || 0;
   const src = lang === 'java' ? String(code || '').replace(/(^|[;}\/])([ \t]*)public\s+((?:(?:final|abstract|sealed|strictfp)\s+)*(?:class|interface|enum|record)\b)/gm, '$1$2$3') : code;
   const input = stdin == null ? '' : String(stdin).replace(/\\n/g, '\n');
   let resp, d = null;
+  await _wbReach();
   if (!_wbViaServer) try {
     resp = await fetch(WANDBOX_URL + '/api/compile.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: _runSignal(30000),
       body: JSON.stringify({ compiler: lang === 'java' ? 'openjdk-jdk-21+35' : 'gcc-13.2.0', code: src, stdin: input }) });
-  } catch (e) { if (e && e.name === 'TimeoutError') throw e; _wbViaServer = true; }   // this network can't reach wandbox.org (e.g. campus DNS): go through our server until the page is reloaded
+  } catch (e) { if (e && e.name === 'TimeoutError') throw e; _wbServer(true); }   // this network can't reach wandbox.org (e.g. campus DNS): go through our server for the next 30 minutes
   if (_wbViaServer) {
     try { d = (await CG('wandbox_run', { token: staffToken(), lang, code: src, stdin: input })).run; resp = { ok: true }; }
-    catch (e) { if (!e.status) { _wbViaServer = false; throw e; } if (e.status === 504) { e.name = 'TimeoutError'; throw e; } if (e.status !== 429) throw e; resp = { ok: false, status: 429 }; }
+    catch (e) { if (!e.status) { _wbServer(false); throw e; } if (e.status === 504) { e.name = 'TimeoutError'; throw e; } if (e.status !== 429) throw e; resp = { ok: false, status: 429 }; }
   }
   if (!resp.ok) {
+    if (resp.status === 429) _wbBusy = Date.now() + 60000;
     if ((resp.status === 429 || resp.status >= 502) && _attempt < 3) { await new Promise(r => setTimeout(r, 1200 * Math.pow(2, _attempt) + Math.floor(Math.random() * 600))); return _wandboxRun(lang, code, stdin, _attempt + 1); }
     throw new Error('Wandbox HTTP ' + resp.status);
   }
@@ -13650,7 +13679,7 @@ async function _wandboxRun(lang, code, stdin, _attempt) {
   return { ok: good, stdout: out, stderr: good ? '' : (err || (compileError ? '' : 'The program stopped with an error' + (d.signal ? ' (' + d.signal + ')' : ''))), compileError, message: compileError || err };
 }
 async function _javaExecEnabled() { return (await _loadJavaCfg()).on; }
-function _resetJavaCfg() { _javaCfg = null; }
+function _resetJavaCfg() { _javaCfg = null; _keep('saarthi_run_skip', 0); }
 async function _runnerTest(btn) {   // Settings: one tiny Java program on each saved runner
   const box = document.getElementById('runnerTest'); btn.disabled = true; box.textContent = 'Testing…'; _resetJavaCfg();
   const c = await _loadJavaCfg(), L = !c.url ? [] : c.via === 'fallback' ? [['Backup runner (the main one did not answer)', c]] : [['Main runner', c]].concat(c.fb ? [['Backup runner', Object.assign({}, c, c.fb)]] : []);
@@ -13801,22 +13830,19 @@ async function runCppTests(code, testCases, onProgress) {
   const cfg = await _loadJavaCfg();
   if (!cfg.url) throw new Error('The C++ runner is not set up — ask your admin (Settings → code execution URL).');
   const cases = Array.isArray(testCases) && testCases.length ? testCases : [{ stdin:'', expected:'__none__', description:'run' }];
-  const results = [];
-  for (let i = 0; i < cases.length; i++) {
-    const tc = cases[i]; if (onProgress) onProgress(i + 1, cases.length);
-    const exp = String(tc.expected).replace(/\\n/g,'\n').trim();
+  const nl = x => String(x).replace(/\\n/g,'\n').trim(), tok = x => x.split(/[\s\n]+/).map(y=>y.trim()).filter(Boolean).join('\n');
+  return _runCases(cfg, cases, async tc => {
+    const exp = nl(tc.expected);
     try {
       const r = await _codeRun('cpp', cfg, code, tc.stdin);
-      if (r.compileError) results.push({ description: tc.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: exp });
-      else {
-        const out = String(r.stdout).replace(/\r/g,'').trim();
-        const tok = x => x.split(/[\s\n]+/).map(y=>y.trim()).filter(Boolean).join('\n');
-        results.push({ description: tc.description, passed: out === exp || tok(out) === tok(exp), output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) });
+      if (r.compileError) {
+        const bad = t => ({ description: t.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: nl(t.expected) });
+        return Object.defineProperty(bad(tc), 'noCompile', { value: bad });
       }
-    } catch (e) { if (e && e.runnerDown) throw e; results.push({ description: tc.description, passed:false, error:true, output: 'Could not reach the C++ runner: ' + ((e && e.message) || e), expected: exp }); }
-    if (i < cases.length - 1) await new Promise(r => setTimeout(r, 250));
-  }
-  return results;
+      const out = String(r.stdout).replace(/\r/g,'').trim();
+      return { description: tc.description, passed: out === exp || tok(out) === tok(exp), output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) };
+    } catch (e) { if (e && e.runnerDown) throw e; return { description: tc.description, passed:false, error:true, output: 'Could not reach the C++ runner: ' + ((e && e.message) || e), expected: exp }; }
+  }, onProgress);
 }
 
 // ── DSA questions: one problem, the student picks Python, Java or C++ ──────
@@ -13896,7 +13922,7 @@ function _dsaSwitchLang(lang){
 
 async function _javaRunOnce(cfg, code, stdin) {
   return cfg.protocol === 'judge0'
-    ? _javaRunOnceJudge0(cfg.url, code, stdin, cfg.langId, cfg.quick ? 3 : 0)
+    ? _javaRunOnceJudge0(cfg.url, code, stdin, cfg.langId, cfg.quick ? 4 : 0)
     : _javaRunOncePiston(cfg.url, code, stdin, cfg.quick ? 3 : 0);
 }
 
@@ -13905,35 +13931,22 @@ async function runJavaTests(code, testCases, onProgress) {
   const cfg = await _loadJavaCfg();
   if (!cfg.on) { const e = new Error('__JAVA_DISABLED__'); e.javaDisabled = true; throw e; }
   const cases = Array.isArray(testCases) && testCases.length ? testCases : [{ stdin:'', expected:'__none__', description:'run' }];
-  const results = [];
-  // Compile once to catch syntax errors fast (first case doubles as compile check).
-  for (let i = 0; i < cases.length; i++) {
-    const tc = cases[i];
-    if (onProgress) onProgress(i + 1, cases.length);
+  const nl = x => String(x).replace(/\\n/g,'\n').trim(), tok = x => x.split(/[\s\n]+/).map(y=>y.trim()).filter(Boolean).join('\n');
+  return _runCases(cfg, cases, async tc => {
+    const exp = nl(tc.expected);
     try {
       const r = await _codeRun('java', cfg, code, tc.stdin);
       if (r.compileError) {
-        results.push({ description: tc.description, passed:false, error:true,
-          output: 'Compilation error:\n' + r.compileError,
-          expected: String(tc.expected).replace(/\\n/g,'\n').trim() });
-      } else {
-        const out = String(r.stdout).replace(/\r/g,'').trim();
-        const exp = String(tc.expected).replace(/\\n/g,'\n').trim();
-        const tok = s => s.split(/[\s\n]+/).map(x=>x.trim()).filter(Boolean).join('\n');
-        const passed = out === exp || tok(out) === tok(exp);
-        results.push({ description: tc.description, passed,
-          output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) });
+        const bad = t => ({ description: t.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: nl(t.expected) });
+        return Object.defineProperty(bad(tc), 'noCompile', { value: bad });
       }
+      const out = String(r.stdout).replace(/\r/g,'').trim();
+      return { description: tc.description, passed: out === exp || tok(out) === tok(exp), output: r.stderr && !out ? r.stderr : out, expected: exp, error: !!(r.stderr && !out) };
     } catch (e) {
       if (e && e.runnerDown) throw e;
-      results.push({ description: tc.description, passed:false, error:true,
-        output: 'Could not reach the Java runner: ' + ((e && e.message) || e),
-        expected: String(tc.expected).replace(/\\n/g,'\n').trim() });
+      return { description: tc.description, passed:false, error:true, output: 'Could not reach the Java runner: ' + ((e && e.message) || e), expected: exp };
     }
-    // Gentle pacing for public Piston rate limits (~5 req/s).
-    if (i < cases.length - 1) await new Promise(r => setTimeout(r, 250));
-  }
-  return results;
+  }, onProgress);
 }
 
 // ── Step / partial marking for SQL ──────────────────────────────
