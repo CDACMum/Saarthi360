@@ -13641,17 +13641,30 @@ function _wbReach() {
   })();
   return _wbReachP;
 }
-// Runs the tests of one answer. The first runs alone (it also checks that the code compiles); on Wandbox the others run three
-// at a time, or one at a time while Wandbox says it is busy. Other runners: one by one with a short gap, as before.
+// The same code with the same input is run only once in 10 minutes, so Submit right after Run does not wait again.
+// Kept in memory only. Failures are never kept, and neither are programs that use random numbers or the clock.
+const _runMemo = new Map();
+function _codeRunOnce(lang, cfg, code, stdin) {
+  if (/rand|time|clock|date|uuid|hashcode|thread|chrono|instant/i.test(code)) return _codeRun(lang, cfg, code, stdin);
+  const k = JSON.stringify([lang, code, stdin == null ? '' : String(stdin)]), old = _runMemo.get(k);
+  if (old && Date.now() - old.t < 600000) return old.p;
+  const p = _codeRun(lang, cfg, code, stdin), drop = () => { if (_runMemo.get(k) && _runMemo.get(k).p === p) _runMemo.delete(k); };
+  _runMemo.set(k, { p, t: Date.now() }); if (_runMemo.size > 200) _runMemo.delete(_runMemo.keys().next().value);
+  p.then(r => { if (!r.ok && !r.compileError) drop(); }, drop);
+  return p;
+}
+// Runs the tests of one answer. On Wandbox three run at a time, or one at a time while Wandbox says it is busy.
+// Other runners: one by one with a short gap, as before. If the code does not compile, the remaining tests are not run.
 async function _runCases(cfg, cases, one, onProgress) {
   const out = []; let done = 0;
   const step = async i => { if (onProgress) onProgress(Math.min(done + 1, cases.length), cases.length); out[i] = await one(cases[i]); done++; };
-  await step(0);
-  if (out[0].noCompile) { for (let i = 1; i < cases.length; i++) out[i] = out[0].noCompile(cases[i]); return out; }
-  const wb = (cfg.fb && Date.now() < cfg.skipUntil ? cfg.fb : cfg).protocol === 'wandbox';
-  let next = 1, stop = false;
-  const worker = async w => { while (!stop && next < cases.length && (w === 0 || Date.now() > _wbBusy)) { const i = next++; if (!wb) await new Promise(r => setTimeout(r, 250)); try { await step(i); } catch (e) { stop = true; throw e; } } };
+  const onWb = () => (cfg.fb && Date.now() < cfg.skipUntil ? cfg.fb : cfg).protocol === 'wandbox';
+  let next = 0, stop = false, bad = null;
+  if (!onWb()) { next = 1; await step(0); bad = out[0].noCompile; }   // the first one also finds out which runner answers
+  const wb = onWb();
+  const worker = async w => { while (!stop && !bad && next < cases.length && (w === 0 || Date.now() > _wbBusy)) { const i = next++; if (!wb) await new Promise(r => setTimeout(r, 250)); try { await step(i); bad = bad || out[i].noCompile; } catch (e) { stop = true; throw e; } } };
   await Promise.all((wb ? [0, 1, 2] : [0]).map(worker));
+  if (bad) for (let i = 0; i < cases.length; i++) out[i] = bad(cases[i]);
   return out;
 }
 async function _wandboxRun(lang, code, stdin, _attempt) {
@@ -13834,7 +13847,7 @@ async function runCppTests(code, testCases, onProgress) {
   return _runCases(cfg, cases, async tc => {
     const exp = nl(tc.expected);
     try {
-      const r = await _codeRun('cpp', cfg, code, tc.stdin);
+      const r = await _codeRunOnce('cpp', cfg, code, tc.stdin);
       if (r.compileError) {
         const bad = t => ({ description: t.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: nl(t.expected) });
         return Object.defineProperty(bad(tc), 'noCompile', { value: bad });
@@ -13935,7 +13948,7 @@ async function runJavaTests(code, testCases, onProgress) {
   return _runCases(cfg, cases, async tc => {
     const exp = nl(tc.expected);
     try {
-      const r = await _codeRun('java', cfg, code, tc.stdin);
+      const r = await _codeRunOnce('java', cfg, code, tc.stdin);
       if (r.compileError) {
         const bad = t => ({ description: t.description, passed:false, error:true, output: 'Compilation error:\n' + r.compileError, expected: nl(t.expected) });
         return Object.defineProperty(bad(tc), 'noCompile', { value: bad });
