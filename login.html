@@ -10755,7 +10755,7 @@ async function renderAdminTests() {
   el.innerHTML = '<div class="spinner"></div>';
   await loadStudentsCache();
   let tests = [], attempts = [];
-  try { await _coordEnsure(); const { data } = await SB.from('tests').select('*').order('createdAt', { ascending: false }); tests = coordRows('test', data || []); } catch(e) {}
+  try { await _coordEnsure(); const { data } = await ADB('tests').select('*').order('createdAt', { ascending: false }); tests = coordRows('test', data || []); } catch(e) {}
   try { const { data } = await SB.from('test_attempts').select('testId,status,studentId'); attempts = coordRows('student', data || []); } catch(e) {}
   const subCount = id => attempts.filter(a => a.testId === id && a.status === 'submitted').length;
 
