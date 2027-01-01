@@ -13626,16 +13626,26 @@ async function _codeRun(lang, cfg, code, stdin) {
 }
 const _runSignal = ms => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined;
 // Wandbox saves Java as prog.java, so a top-level class may not be public there.
+let _wbViaServer = false;
 async function _wandboxRun(lang, code, stdin, _attempt) {
   _attempt = _attempt || 0;
   const src = lang === 'java' ? String(code || '').replace(/(^|[;}\/])([ \t]*)public\s+((?:(?:final|abstract|sealed|strictfp)\s+)*(?:class|interface|enum|record)\b)/gm, '$1$2$3') : code;
-  const resp = await fetch(WANDBOX_URL + '/api/compile.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: _runSignal(30000),
-    body: JSON.stringify({ compiler: lang === 'java' ? 'openjdk-jdk-21+35' : 'gcc-13.2.0', code: src, stdin: stdin == null ? '' : String(stdin).replace(/\\n/g, '\n') }) });
+  const input = stdin == null ? '' : String(stdin).replace(/\\n/g, '\n');
+  let resp, d = null;
+  if (!_wbViaServer) try {
+    resp = await fetch(WANDBOX_URL + '/api/compile.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: _runSignal(30000),
+      body: JSON.stringify({ compiler: lang === 'java' ? 'openjdk-jdk-21+35' : 'gcc-13.2.0', code: src, stdin: input }) });
+  } catch (e) { if (e && e.name === 'TimeoutError') throw e; _wbViaServer = true; }   // this network can't reach wandbox.org (e.g. campus DNS): go through our server until the page is reloaded
+  if (_wbViaServer) {
+    try { d = (await CG('wandbox_run', { token: staffToken(), lang, code: src, stdin: input })).run; resp = { ok: true }; }
+    catch (e) { if (!e.status) { _wbViaServer = false; throw e; } if (e.status === 504) { e.name = 'TimeoutError'; throw e; } if (e.status !== 429) throw e; resp = { ok: false, status: 429 }; }
+  }
   if (!resp.ok) {
     if ((resp.status === 429 || resp.status >= 502) && _attempt < 3) { await new Promise(r => setTimeout(r, 1200 * Math.pow(2, _attempt) + Math.floor(Math.random() * 600))); return _wandboxRun(lang, code, stdin, _attempt + 1); }
     throw new Error('Wandbox HTTP ' + resp.status);
   }
-  const d = await resp.json(), good = String(d.status) === '0' && !d.signal, out = d.program_output || '', err = d.program_error || '';
+  if (!d) d = await resp.json();
+  const good = String(d.status) === '0' && !d.signal, out = d.program_output || '', err = d.program_error || '';
   const compileError = !good && !out && !err && /\berror\b/i.test(d.compiler_error || '') ? d.compiler_error : '';
   return { ok: good, stdout: out, stderr: good ? '' : (err || (compileError ? '' : 'The program stopped with an error' + (d.signal ? ' (' + d.signal + ')' : ''))), compileError, message: compileError || err };
 }
@@ -13646,7 +13656,7 @@ async function _runnerTest(btn) {   // Settings: one tiny Java program on each s
   const c = await _loadJavaCfg(), L = !c.url ? [] : c.via === 'fallback' ? [['Backup runner (the main one did not answer)', c]] : [['Main runner', c]].concat(c.fb ? [['Backup runner', Object.assign({}, c, c.fb)]] : []);
   const rows = await Promise.all(L.map(async ([n, x]) => { const t = Date.now(); let ok = false, m = '';
     try { const r = x.protocol === 'wandbox' ? await _wandboxRun('java', 'public class Main{public static void main(String[] a){System.out.println(6*7);}}', '', 3) : await _javaRunOnce(Object.assign({}, x, { quick: true }), 'public class Main{public static void main(String[] a){System.out.println(6*7);}}', ''); ok = String(r.stdout).trim() === '42'; m = ok ? `working, ${((Date.now() - t) / 1000).toFixed(1)} seconds` : 'answered, but the result was wrong'; } catch (e) { m = 'not working: ' + ((e && e.message) || e); }
-    return `<div>${ok ? '✅' : '❌'} <b>${n}</b> (${escHtml(x.protocol === 'wandbox' ? 'wandbox.org' : x.url)}): ${escHtml(m)}</div>`; }));
+    return `<div>${ok ? '✅' : '❌'} <b>${n}</b> (${escHtml(x.protocol === 'wandbox' ? 'wandbox.org' + (_wbViaServer ? ', through the Saarthi server because this network blocks it' : '') : x.url)}): ${escHtml(m)}</div>`; }));
   box.innerHTML = rows.join('') + (!L.length ? 'No runner is saved yet.' : L.length < 2 && c.via !== 'fallback' ? '<div>No backup is saved. If the main runner stops, Java and C++ stop too.</div>' : ''); btn.disabled = false;
 }
 
